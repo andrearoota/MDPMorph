@@ -116,6 +116,14 @@ def mdr_table(rows, mutants) -> dict:
     return out
 
 
+def median_baseline_mdr(table: dict) -> tuple[float, list[str]]:
+    """Median MDR of the baseline MRs used in RQ2 condition (1): all nine except those in
+    config rq2.median_baseline_excludes (MR1.x, which raise FPs on the original agent)."""
+    excluded = set(CONFIG["rq2"]["median_baseline_excludes"])
+    used = [mr for mr in table if mr not in excluded]
+    return float(np.median([table[mr]["mdr_mean"] for mr in used])), used
+
+
 def detected_mutants(rows, mutants) -> dict:
     """Per MR: set of mutants detected on at least one suite."""
     out = {}
