@@ -1,0 +1,26 @@
+# Frozen harness parameters (set before any LLM generation; see STATUS.md for provenance)
+seed: 0                 # base seed for transition-noise and transform streams
+noise_eps: 0.003         # bounded transition noise U(-eps, eps); set by pilot.py
+max_steps: 500
+
+# Baseline MRs (reimplemented from MDPMorph [1]); perturbation magnitude <= 0.02 per dimension
+mr1_3:
+  delta: 0.02           # MR1.1 / MR3.1: s2 = s1 + U(-delta, delta)
+  gamma: [0.02, -0.02, 0.02, -0.02]   # MR1.2 / MR3.2: s2 = s1 + gamma
+  lambda: 1.4           # MR1.3 / MR3.3: s2 = lambda * s1 (|s1| <= 0.05, so |s2 - s1| <= 0.02)
+  k: 20                 # MR3.x compares the last k states (as in the released loops)
+mr2:
+  i: 70                 # sum of source rewards over the first i steps ...
+  j: 10                 # ... must exceed the follow-up's over the first j steps (released loop)
+
+# SGD threshold training (MDPMorph): tau = 0, raise on violation, lower slightly otherwise
+threshold:
+  lr: {MR1.1: 0.001, MR1.2: 0.001, MR1.3: 0.001, MR2: 0.01, MR3.1: 0.1, MR3.2: 0.1, MR3.3: 0.1, MR4: 0.1, MR5: 0.1}
+  lr_llm: 0.01
+  lr_down_ratio: 0.01
+  max_epochs: 50
+
+suites:   # data/test_suites/split.json
+  train: [0, 30]
+  validation: [30, 40]
+  test: [40, 50]

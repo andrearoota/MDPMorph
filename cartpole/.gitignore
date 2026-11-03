@@ -3,4 +3,6 @@ data/*
 !data/train_seed*.log
 !data/original_agent/
 !data/test_suites/
+!data/thresholds/
+!data/pilot.json
 __pycache__/
