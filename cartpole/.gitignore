@@ -1,0 +1,6 @@
+data/*
+!data/status*.csv
+!data/train_seed*.log
+!data/original_agent/
+!data/test_suites/
+__pycache__/
