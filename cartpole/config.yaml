@@ -27,6 +27,7 @@ suites:   # data/test_suites/split.json
 
 # RQ2 comparison (decided 2026-11-03): MR1.x are kept exactly as in [1] (identical first action,
 # no threshold) and their false positives are reported, but because they fire on the original
-# agent they are left out of the median-baseline MDR used in the RQ2 negative criterion.
+# agent they are left out of both RQ2 conditions: the median-baseline MDR (1) and the choice of
+# the strongest baseline MR and the remaining baseline union (2).
 rq2:
-  median_baseline_excludes: [MR1.1, MR1.2, MR1.3]
+  excluded_baselines: [MR1.1, MR1.2, MR1.3]

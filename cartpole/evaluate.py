@@ -116,12 +116,35 @@ def mdr_table(rows, mutants) -> dict:
     return out
 
 
+def rq2_baselines(names) -> list[str]:
+    """Baseline MRs used in both RQ2 conditions: all nine except config rq2.excluded_baselines
+    (MR1.x, which raise FPs on the original agent)."""
+    excluded = set(CONFIG["rq2"]["excluded_baselines"])
+    return [mr for mr in names if mr not in excluded]
+
+
 def median_baseline_mdr(table: dict) -> tuple[float, list[str]]:
-    """Median MDR of the baseline MRs used in RQ2 condition (1): all nine except those in
-    config rq2.median_baseline_excludes (MR1.x, which raise FPs on the original agent)."""
-    excluded = set(CONFIG["rq2"]["median_baseline_excludes"])
-    used = [mr for mr in table if mr not in excluded]
+    """RQ2 condition (1): median held-out MDR of the RQ2 baselines."""
+    used = rq2_baselines(table)
     return float(np.median([table[mr]["mdr_mean"] for mr in used])), used
+
+
+def complement_check(train_detected: dict, test_detected: dict, test_mutants, llm_mrs) -> dict:
+    """RQ2 condition (2). The strongest RQ2 baseline is the one detecting most training mutants
+    (ties: first in name order). Returns it, the held-out mutants missed by the remaining RQ2
+    baselines, and for each LLM MR the missed mutants it detects. Condition (2) holds (negative)
+    iff every llm_catches set is empty."""
+    baselines = sorted(rq2_baselines(train_detected))
+    strongest = max(baselines, key=lambda mr: len(train_detected[mr]))
+    remaining = [mr for mr in baselines if mr != strongest]
+    covered = set().union(*(test_detected.get(mr, set()) for mr in remaining))
+    missed = set(test_mutants) - covered
+    return {
+        "strongest": strongest,
+        "remaining": remaining,
+        "missed_by_remaining": missed,
+        "llm_catches": {mr: test_detected.get(mr, set()) & missed for mr in llm_mrs},
+    }
 
 
 def detected_mutants(rows, mutants) -> dict:
