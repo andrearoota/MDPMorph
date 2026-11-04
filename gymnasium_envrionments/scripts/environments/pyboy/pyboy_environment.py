@@ -8,8 +8,10 @@ from util.configurations import GymEnvironmentConfig
 import sys
 import os
 
-# 添加 pyboy_environment 的上一级目录（CARES_NEW）到模块搜索路径
-sys.path.append(os.path.abspath("F:/UoA exention/Experiment/CARES_NEW/pyboy_environment"))
+# Add the repo root (parent of the pyboy_environment package) to the module search path
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
+)
 from pyboy_environment import suite
 # from . import suite
 

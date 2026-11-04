@@ -64,11 +64,20 @@ def test_sandbox_reports_runtime_errors_and_timeouts(tmp_path):
     """))
     mr = SandboxedMR(str(crash))
     _, errors = run_agent([mr], load_agent("original"), SUITES, eps=0.0, seed=0)
-    assert "ZeroDivisionError" in errors[mr.NAME]
+    assert "ZeroDivisionError" in errors[mr.key]
     mr.close()
 
     hang = tmp_path / "hang.py"
     hang.write_text("def transform(s0, rng):\n    while True: pass\ndef score(a, b):\n    return 0.0\n")
-    mr = SandboxedMR(str(hang), timeout=2)
+    mr = SandboxedMR(str(hang), timeout=2, timeout_per_item=0)
     _, errors = run_agent([mr], load_agent("original"), SUITES, eps=0.0, seed=0)
-    assert "timeout" in errors[mr.NAME]
+    assert "timeout" in errors[mr.key]
+    # The worker was killed: later calls must fail as MRError (recorded), not BrokenPipeError (crash)
+    _, errors = run_agent([mr], load_agent("original"), SUITES, eps=0.0, seed=0)
+    assert "not running" in errors[mr.key]
+
+
+def test_call_timeout_scales_with_batch_size():
+    mr = SandboxedMR(os.path.join(BASELINE_DIR, "mr5.py"), timeout=120, timeout_per_item=0.1)
+    assert mr.call_timeout(100) == 130 and mr.call_timeout(3000) == 420
+    mr.close()

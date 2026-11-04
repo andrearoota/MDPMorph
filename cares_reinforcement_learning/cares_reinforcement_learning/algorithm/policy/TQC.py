@@ -205,6 +205,6 @@ class TQC:
 
     def load_models(self, filepath: str, filename: str) -> None:
 
-        self.actor_net.load_state_dict(torch.load(f"{filepath}/{filename}_actor.pht"))
-        self.critic_net.load_state_dict(torch.load(f"{filepath}/{filename}_critic.pht"))
+        self.actor_net.load_state_dict(torch.load(f"{filepath}/{filename}_actor.pht", map_location=self.device))
+        self.critic_net.load_state_dict(torch.load(f"{filepath}/{filename}_critic.pht", map_location=self.device))
         logging.info("models has been loaded...")

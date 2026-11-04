@@ -1,6 +1,6 @@
 {
  "tau": 0.0,
  "fixed": true,
- "violations_after_sgd": 287,
+ "training_violations": 287,
  "training_fp_rate": 0.09566666666666666
 }

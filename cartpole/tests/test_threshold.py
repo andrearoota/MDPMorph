@@ -13,7 +13,7 @@ def test_no_training_violation_any_scale():
     for scale in (1e-3, 1.0, 1e4):
         scores = rng.lognormal(0, 1, 3000) * scale
         out = train_tau(scores, lr=0.1)
-        assert np.sum(scores > out["tau"]) == 0
+        assert out["converged"] and np.sum(scores > out["tau"]) == 0
         # tau ends just above the largest score: within one up-step
         assert out["tau"] - scores.max() <= 0.1 * out["sigma"] + 1e-12
 

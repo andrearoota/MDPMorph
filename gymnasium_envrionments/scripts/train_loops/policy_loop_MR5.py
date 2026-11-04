@@ -20,7 +20,7 @@ def evaluate_policy_network(
     para = 0
     for file_name in file_names:
         print(f"Running RL experiment with {file_name} in process {os.getpid()}...")
-        file_path = os.path.join("Test_suite", file_name)
+        file_path = file_name
         with open(file_path, "r") as file:
             initial_noises = [list(map(float, line.split())) for line in file]
         
@@ -116,7 +116,7 @@ def evaluate_policy_network(
                     para = para - learning_rate*grad_val
                     # print(distance)
                     if eval_episode_counter %20 == 0:
-                        output_file = os.path.join(r"F:\UoA tool paper\MDPMorph_open_source\Metamorphic\training_threshold", "MR5_threshold_FalsePositive_test_case.csv")
+                        output_file = os.path.join("./Metamorphic/training_threshold", "MR5_threshold_FalsePositive_test_case.csv")
                         with open(output_file, mode='a', newline='') as F:
                             writer = csv.writer(F)
                             writer.writerow([para])
@@ -129,7 +129,7 @@ def evaluate_policy_network(
         
 
         if flag == 0:
-            output_file = os.path.join(r"F:\UoA tool paper\MDPMorph_open_source\Metamorphic\training_threshold", "MR5_threshold_FalsePositive_test_suite.csv")
+            output_file = os.path.join("./Metamorphic/training_threshold", "MR5_threshold_FalsePositive_test_suite.csv")
             with open(output_file, mode='a', newline='') as F:
                 writer = csv.writer(F)
                 writer.writerow([para])

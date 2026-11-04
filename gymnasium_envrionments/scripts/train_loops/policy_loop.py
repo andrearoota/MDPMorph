@@ -17,7 +17,7 @@ def evaluate_policy_network(
     file_names = [f"/home/jil824/CARES_NEW/Metamorphic/test suite/T{i}({i * 10}).txt" for i in range(40, 50)]
     for file_name in file_names:
         print(f"Running RL experiment with {file_name} in process {os.getpid()}...")
-        file_path = os.path.join("Test_suite", file_name)
+        file_path = file_name
         with open(file_path, "r") as file:
             initial_noises = [list(map(float, line.split())) for line in file]
         

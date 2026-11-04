@@ -18,16 +18,34 @@ threshold:
   lr: {MR1.1: 0.001, MR1.2: 0.001, MR1.3: 0.001, MR2: 0.01, MR3.1: 0.1, MR3.2: 0.1, MR3.3: 0.1, MR4: 0.1, MR5: 0.1}
   lr_llm: 0.01
   lr_down_ratio: 0.01
-  max_epochs: 50
+  max_epochs: 1000      # SGD stops once tau has converged with no training violation
+  decay: 0.5            # per-epoch decay of the tightening step
 
 suites:   # data/test_suites/split.json
   train: [0, 30]
   validation: [30, 40]
   test: [40, 50]
 
-# RQ2 comparison (decided 2026-11-03): MR1.x are kept exactly as in [1] (identical first action,
-# no threshold) and their false positives are reported, but because they fire on the original
-# agent they are left out of both RQ2 conditions: the median-baseline MDR (1) and the choice of
-# the strongest baseline MR and the remaining baseline union (2).
+# RQ2 comparison (decided 2026-11-04): all nine baselines, as in the approved proposal. MR1.x
+# (identical first action, no threshold, as in [1]) raise false positives on the original agent;
+# their FP rates are reported with their MDR. List MR names here to leave them out of both RQ2
+# conditions (median-baseline MDR, strongest baseline and remaining union).
 rq2:
-  excluded_baselines: [MR1.1, MR1.2, MR1.3]
+  excluded_baselines: []
+
+# Local-LLM generation (proposal section 5). Model tags pin the quantization; the model digest
+# reported by the server is stored with every candidate.
+llm:
+  backend: ollama                      # ollama (native /api/chat) or llamacpp (llama-server, OpenAI API)
+  host: http://localhost:11434
+  models:
+    2B: qwen3.5:2b-bf16
+    4B: qwen3.5:4b-q8_0
+    9B: qwen3.5:9b-q4_K_M
+  dev_models:                          # pipeline testing only, never part of the results
+    dev7B: qwen2.5:7b-instruct
+  think: true                          # thinking mode on (dev models without thinking ignore it)
+  options: {temperature: 0.6, top_p: 0.95, top_k: 20, num_ctx: 16384, num_predict: 8192}
+  prompts: [P1, P2, P3]
+  runs: 5
+  samples_per_run: 10

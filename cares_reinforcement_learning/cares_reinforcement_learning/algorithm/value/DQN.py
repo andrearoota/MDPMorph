@@ -173,5 +173,5 @@ class DQN:
         logging.info("models has been saved...")
 
     def load_models(self, filepath: str, filename: str) -> None:
-        self.network.load_state_dict(torch.load(f"{filepath}/{filename}_network.pht"))
+        self.network.load_state_dict(torch.load(f"{filepath}/{filename}_network.pht", map_location=self.device))
         logging.info("models has been loaded...")

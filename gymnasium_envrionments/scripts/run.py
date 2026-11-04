@@ -11,6 +11,7 @@ import os
 import sys
 import importlib.util
 import argparse
+import contextlib
 import os
 sys.path.append(os.path.abspath(r"./cares_reinforcement_learning"))
 
@@ -26,17 +27,33 @@ from environments.environment_factory import EnvironmentFactory
 from natsort import natsorted
 from util.configurations import GymEnvironmentConfig
 
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+
+
+@contextlib.contextmanager
+def _cwd(path):
+    """Run a block with `path` as the working directory and restore the previous one afterwards.
+    Only the CLI entry point below uses it: the released train loops open ./Metamorphic/...
+    relative to the repo root. (contextlib.chdir needs Python 3.11; the project uses 3.10.)"""
+    previous = os.getcwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(previous)
+
 logging.basicConfig(level=logging.INFO)
 
 
 def evaluate(data_path, training_config, seed, alg_config, env, agent1, agent2, record, pbe):
 
     model_path = Path(f"{data_path}/{seed}/models/")
-    folders = list(model_path.glob("*"))
+    # Only folders named <anything>_<number> are models under test (skips highest_reward, final, ...)
+    folders = [f for f in model_path.glob("*") if f.is_dir() and f.name.split("_")[-1].isdigit()]
 
     folders = natsorted(folders)
 
-    for folder in folders[:-2]:
+    for folder in folders:
         agent1.load_models(folder, f"{alg_config.algorithm}")
         agent2.load_models(folder, f"{alg_config.algorithm}")
 
@@ -210,7 +227,7 @@ def main():
         task=env_config.task,
         gym=env_config.gym,
         algorithm=alg_config.algorithm,
-        base_dir = '/home/jil824/CARES_NEW/Metamorphic/model_trash/',
+        base_dir = os.path.join(REPO_ROOT, "Metamorphic", "model_trash", ""),
         run_name="",
     )
 
@@ -307,5 +324,16 @@ if __name__ == "__main__":
     spec = importlib.util.spec_from_file_location(module_name, relation_path)
     pbe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pbe)
+
+    # The train loops read/write ./Metamorphic/... relative to the repo root, so make
+    # --data_path absolute (relative to where we were launched) and run main() from the repo root.
+    # --relation_path was already loaded above, relative to the launch directory.
+    for i, arg in enumerate(remaining_args):
+        if arg == "--data_path" and i + 1 < len(remaining_args):
+            remaining_args[i + 1] = os.path.abspath(remaining_args[i + 1])
+        elif arg.startswith("--data_path="):
+            remaining_args[i] = "--data_path=" + os.path.abspath(arg.split("=", 1)[1])
+
     sys.argv = [sys.argv[0]] + remaining_args
-    main()
+    with _cwd(REPO_ROOT):
+        main()

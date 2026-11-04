@@ -421,12 +421,12 @@ class NaSATD3:
         logging.info("models has been saved...")
 
     def load_models(self, filepath: str, filename: str) -> None:
-        self.actor.load_state_dict(torch.load(f"{filepath}/{filename}_actor.pht"))
-        self.critic.load_state_dict(torch.load(f"{filepath}/{filename}_critic.pht"))
+        self.actor.load_state_dict(torch.load(f"{filepath}/{filename}_actor.pht", map_location=self.device))
+        self.critic.load_state_dict(torch.load(f"{filepath}/{filename}_critic.pht", map_location=self.device))
         self.autoencoder.encoder.load_state_dict(
-            torch.load(f"{filepath}/{filename}_encoder.pht")
+            torch.load(f"{filepath}/{filename}_encoder.pht", map_location=self.device)
         )
         self.autoencoder.decoder.load_state_dict(
-            torch.load(f"{filepath}/{filename}_decoder.pht")
+            torch.load(f"{filepath}/{filename}_decoder.pht", map_location=self.device)
         )
         logging.info("models has been loaded...")

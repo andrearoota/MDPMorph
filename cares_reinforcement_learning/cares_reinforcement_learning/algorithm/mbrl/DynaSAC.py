@@ -248,6 +248,6 @@ class DynaSAC:
         logging.info("models has been saved...")
 
     def load_models(self, filepath: str, filename: str) -> None:
-        self.actor_net.load_state_dict(torch.load(f"{filepath}/{filename}_actor.pth"))
-        self.critic_net.load_state_dict(torch.load(f"{filepath}/{filename}_critic.pth"))
+        self.actor_net.load_state_dict(torch.load(f"{filepath}/{filename}_actor.pth", map_location=self.device))
+        self.critic_net.load_state_dict(torch.load(f"{filepath}/{filename}_critic.pth", map_location=self.device))
         logging.info("models has been loaded...")

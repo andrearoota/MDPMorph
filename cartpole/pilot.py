@@ -13,6 +13,7 @@ import sys
 import time
 
 import numpy as np
+import yaml
 
 from common import DATA_DIR, REPO_ROOT, read_suite
 from evaluate import detected_mutants, load_thresholds, violation_rates
@@ -34,16 +35,31 @@ def pick_noise():
         print(f"eps {eps:g}: {frac:.1%} of {len(inits)} training starts reach 500")
         if frac >= 0.95:
             chosen = eps
-    with open(CONFIG_PATH, encoding="utf-8") as f:
-        text = f.read()
-    with open(CONFIG_PATH, "w", encoding="utf-8") as f:
-        f.write(re.sub(r"^noise_eps: .*?(\s+#)", f"noise_eps: {chosen}\\1", text, count=1, flags=re.M))
+    if chosen is None:
+        sys.exit(f"No noise level in {EPS_CANDIDATES} keeps >= 95% of training starts at 500; "
+                 "config.yaml left unchanged. Check the agent before choosing a noise level by hand.")
+    write_noise_eps(CONFIG_PATH, chosen)
     print(f"noise_eps = {chosen} written to config.yaml")
+
+
+def write_noise_eps(path: str, eps: float) -> None:
+    """Set the top-level noise_eps in config.yaml, keeping any trailing comment, and check it took."""
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    new, n = re.subn(r"^noise_eps:[^#\n]*", f"noise_eps: {eps} ", text, count=1, flags=re.M)
+    if n != 1:
+        raise RuntimeError(f"no top-level 'noise_eps:' line in {path}")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(new)
+    with open(path, encoding="utf-8") as f:
+        written = yaml.safe_load(f)["noise_eps"]
+    if written != eps:
+        raise RuntimeError(f"wrote noise_eps but {path} now reads {written!r}")
 
 
 def check_baseline():
     mrs = baseline_mrs()
-    taus = load_thresholds([m.NAME for m in mrs])
+    taus = load_thresholds([m.key for m in mrs])
     report = {}
 
     val = suite_range("validation")
@@ -58,8 +74,8 @@ def check_baseline():
     elapsed = time.time() - t
     det = detected_mutants(violation_rates(scores, taus, suite_range("train")), train_mutants)
     for m in mrs:
-        report[m.NAME]["training_mutants_detected"] = len(det.get(m.NAME, ()))
-        report[m.NAME]["go"] = report[m.NAME]["validation_fp_suites"] == 0 and report[m.NAME]["training_mutants_detected"] > 0
+        report[m.key]["training_mutants_detected"] = len(det.get(m.key, ()))
+        report[m.key]["go"] = report[m.key]["validation_fp_suites"] == 0 and report[m.key]["training_mutants_detected"] > 0
     report["_timing"] = {"train_mutants_x_train_suites_s": elapsed,
                          "estimated_heldout_eval_s": elapsed * 10 / 30}
 

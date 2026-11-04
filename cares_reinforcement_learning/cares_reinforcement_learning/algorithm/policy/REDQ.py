@@ -225,6 +225,6 @@ class REDQ:
         actor_path = f"{filepath}/{filename}_actor.pht"
         ensemble_path = f"{filepath}/{filename}_ensemble.pht"
 
-        self.actor_net.load_state_dict(torch.load(actor_path))
-        self.ensemble_critic.load_state_dict(torch.load(ensemble_path))
+        self.actor_net.load_state_dict(torch.load(actor_path, map_location=self.device))
+        self.ensemble_critic.load_state_dict(torch.load(ensemble_path, map_location=self.device))
         logging.info("models has been loaded...")
