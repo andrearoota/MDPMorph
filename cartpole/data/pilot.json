@@ -21,22 +21,22 @@
  },
  "MR3.1": {
   "validation_fp_suites": 0,
-  "training_mutants_detected": 30,
+  "training_mutants_detected": 31,
   "go": true
  },
  "MR3.2": {
   "validation_fp_suites": 0,
-  "training_mutants_detected": 37,
+  "training_mutants_detected": 38,
   "go": true
  },
  "MR3.3": {
   "validation_fp_suites": 0,
-  "training_mutants_detected": 27,
+  "training_mutants_detected": 31,
   "go": true
  },
  "MR4": {
   "validation_fp_suites": 0,
-  "training_mutants_detected": 30,
+  "training_mutants_detected": 26,
   "go": true
  },
  "MR5": {
@@ -45,7 +45,7 @@
   "go": true
  },
  "_timing": {
-  "train_mutants_x_train_suites_s": 646.5196888446808,
-  "estimated_heldout_eval_s": 215.50656294822693
+  "train_mutants_x_train_suites_s": 454.4045104980469,
+  "estimated_heldout_eval_s": 151.46817016601562
  }
 }
