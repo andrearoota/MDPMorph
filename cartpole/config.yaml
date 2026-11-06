@@ -45,7 +45,7 @@ llm:
   dev_models:                          # pipeline testing only, never part of the results
     dev7B: qwen2.5:7b-instruct
   think: true                          # thinking mode on (dev models without thinking ignore it)
-  options: {temperature: 0.6, top_p: 0.95, top_k: 20, num_ctx: 16384, num_predict: 8192}
+  options: {temperature: 0.6, top_p: 0.95, top_k: 20, presence_penalty: 1.5, num_ctx: 32768, num_predict: 16384}
   prompts: [P1, P2, P3]
   runs: 5
   samples_per_run: 10

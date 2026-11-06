@@ -89,10 +89,12 @@ class TraceCache:
         batches, missing = {}, []
         for s in suite_ids:
             p = self._path(agent_dir, role, s, eps, seed)
-            if os.path.exists(p):
+            try:
                 with np.load(p) as d:  # indexing reads each array into memory, so they outlive the file
                     batches[s] = Batch(d["states"], d["actions"], d["lengths"])
-            else:
+            except FileNotFoundError:
+                missing.append(s)
+            except PermissionError:  # Windows: another worker is replacing it; entries are deterministic
                 missing.append(s)
         if missing:
             keys = case_keys(missing)
@@ -108,7 +110,15 @@ class TraceCache:
                 os.makedirs(os.path.dirname(p), exist_ok=True)
                 tmp = f"{p}.{os.getpid()}.tmp.npz"
                 np.savez(tmp, states=part.states, actions=part.actions, lengths=part.lengths)
-                os.replace(tmp, p)
+                try:
+                    os.replace(tmp, p)
+                except PermissionError:
+                    # Windows refuses to replace a file another worker has open. The entry is
+                    # deterministic, so the copy already there (or about to be) is identical.
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
         return [batches[s].trace(i) for s in suite_ids for i in range(len(batches[s]))]
 
 

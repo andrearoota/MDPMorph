@@ -10,6 +10,8 @@ Each episode is a `Trace` object with these fields:
 - `rewards`: numpy array of shape (T,), the rewards r_0 ... r_{T-1}
 - `length`: the number of steps T
 
+Access the fields as attributes, for example `src.actions[0]` or `fu.length`.
+
 Write a Python module that defines:
 - `NAME`: a short string naming the relation
 - `transform(s0, rng)`: returns the follow-up initial state, a numpy array of shape (4,) with finite values. Use only the given `rng` (a `numpy.random.Generator`) for any randomness.
