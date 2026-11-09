@@ -1,0 +1,33 @@
+{
+ "id": "4B_P3_run4_c4",
+ "model": "4B",
+ "prompt": "P3",
+ "run": 4,
+ "sample": 4,
+ "code_hash": "652ed7e91f0ea0a8",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "threshold",
+ "fail_reason": "SGD did not reach FP = 0 on the training suites in 1000 epochs",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {
+  "executes": 3.9,
+  "deterministic": 5.1
+ },
+ "threshold_info": {
+  "tau": 0.5137485418379927,
+  "sigma": 0.025811280910141253,
+  "epochs": 1000,
+  "converged": false,
+  "training_violations": 2,
+  "max_training_score": 1.0
+ },
+ "valid": false
+}

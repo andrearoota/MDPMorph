@@ -1,0 +1,36 @@
+{
+ "id": "4B_P3_run5_c6",
+ "model": "4B",
+ "prompt": "P3",
+ "run": 5,
+ "sample": 6,
+ "code_hash": "7fffc0fe5024e87f",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": true,
+ "no_val_fp": true,
+ "fail_stage": null,
+ "fail_reason": null,
+ "tau": 0.003750000000000652,
+ "detected_mutant": "NS_12",
+ "mutant_checks": 185,
+ "seconds": {
+  "executes": 3.6,
+  "deterministic": 5.1,
+  "threshold": 17.5,
+  "detects": 800.1,
+  "no_val_fp": 5.3
+ },
+ "threshold_info": {
+  "tau": 0.003750000000000652,
+  "sigma": 1.0,
+  "epochs": 2,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 0.0
+ },
+ "valid": true
+}

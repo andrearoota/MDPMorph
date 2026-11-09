@@ -1,0 +1,24 @@
+{
+ "id": "2B_P3_run4_c6",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 4,
+ "sample": 6,
+ "code_hash": "77e2ce4fcd947b89",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "deterministic",
+ "fail_reason": "follow-up states differ between two identical runs",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {
+  "executes": 5.1
+ },
+ "valid": false
+}

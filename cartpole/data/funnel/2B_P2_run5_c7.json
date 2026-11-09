@@ -1,0 +1,22 @@
+{
+ "id": "2B_P2_run5_c7",
+ "model": "2B",
+ "prompt": "P2",
+ "run": 5,
+ "sample": 7,
+ "code_hash": "41d04dca1836a97e",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "AttributeError: 'numpy.ndarray' object has no attribute 'length'",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

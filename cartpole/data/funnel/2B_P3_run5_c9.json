@@ -1,0 +1,22 @@
+{
+ "id": "2B_P3_run5_c9",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 5,
+ "sample": 9,
+ "code_hash": "aeba083bc98771bb",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "IndexError: invalid index to scalar variable.",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

@@ -1,0 +1,22 @@
+{
+ "id": "4B_P1_run1_c1",
+ "model": "4B",
+ "prompt": "P1",
+ "run": 1,
+ "sample": 1,
+ "code_hash": "dc13ad1804c90833",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "TypeError: object of type 'Trace' has no len()",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

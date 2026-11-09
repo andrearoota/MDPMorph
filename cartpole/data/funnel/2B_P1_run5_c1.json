@@ -1,0 +1,22 @@
+{
+ "id": "2B_P1_run5_c1",
+ "model": "2B",
+ "prompt": "P1",
+ "run": 5,
+ "sample": 1,
+ "code_hash": "436c30a64c17d362",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "AssertionError: Source agent violated physics (angle > 0 but action != 1)",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

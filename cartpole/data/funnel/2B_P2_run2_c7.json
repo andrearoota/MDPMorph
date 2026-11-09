@@ -1,0 +1,22 @@
+{
+ "id": "2B_P2_run2_c7",
+ "model": "2B",
+ "prompt": "P2",
+ "run": 2,
+ "sample": 7,
+ "code_hash": "eebafecf3e10f7bd",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "ValueError: setting an array element with a sequence.",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

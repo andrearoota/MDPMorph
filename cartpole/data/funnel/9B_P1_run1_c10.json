@@ -1,0 +1,22 @@
+{
+ "id": "9B_P1_run1_c10",
+ "model": "9B",
+ "prompt": "P1",
+ "run": 1,
+ "sample": 10,
+ "code_hash": "e8d291f02184194c",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "mr_api.MRError: score returned inf",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

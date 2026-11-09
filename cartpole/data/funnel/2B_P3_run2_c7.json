@@ -1,0 +1,22 @@
+{
+ "id": "2B_P3_run2_c7",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 2,
+ "sample": 7,
+ "code_hash": "68c6f1b549906c17",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "AttributeError: 'Trace' object has no attribute 'cart_position'",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

@@ -1,0 +1,22 @@
+{
+ "id": "2B_P1_run2_c10",
+ "model": "2B",
+ "prompt": "P1",
+ "run": 2,
+ "sample": 10,
+ "code_hash": "a8bab7e25eac08fd",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "AttributeError: 'numpy.random._generator.Generator' object has no attribute 'random_sample'",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

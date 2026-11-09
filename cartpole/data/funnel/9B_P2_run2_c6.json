@@ -1,0 +1,22 @@
+{
+ "id": "9B_P2_run2_c6",
+ "model": "9B",
+ "prompt": "P2",
+ "run": 2,
+ "sample": 6,
+ "code_hash": "34f98b1506aede20",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "TypeError: object of type 'Trace' has no len()",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

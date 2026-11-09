@@ -1,0 +1,22 @@
+{
+ "id": "2B_P2_run1_c1",
+ "model": "2B",
+ "prompt": "P2",
+ "run": 1,
+ "sample": 1,
+ "code_hash": "8c3e075b8ab38cf5",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "TypeError: 'Trace' object is not subscriptable",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

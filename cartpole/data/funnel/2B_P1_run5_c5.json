@@ -1,0 +1,35 @@
+{
+ "id": "2B_P1_run5_c5",
+ "model": "2B",
+ "prompt": "P1",
+ "run": 5,
+ "sample": 5,
+ "code_hash": "4f79dc6cdbe0d3ba",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "detects",
+ "fail_reason": "no training mutant detected",
+ "tau": 1.0006322258937053,
+ "detected_mutant": null,
+ "mutant_checks": 240,
+ "seconds": {
+  "executes": 4.9,
+  "deterministic": 6.9,
+  "threshold": 18.4,
+  "detects": 1089.0
+ },
+ "threshold_info": {
+  "tau": 1.0006322258937053,
+  "sigma": 0.11183122203670233,
+  "epochs": 27,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 1.0
+ },
+ "valid": false
+}

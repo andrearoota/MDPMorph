@@ -1,0 +1,22 @@
+{
+ "id": "2B_P3_run4_c3",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 4,
+ "sample": 3,
+ "code_hash": "fc2955ab3203f0b5",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "OverflowError: high - low range exceeds valid bounds",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

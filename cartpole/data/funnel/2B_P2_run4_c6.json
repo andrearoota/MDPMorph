@@ -1,0 +1,22 @@
+{
+ "id": "2B_P2_run4_c6",
+ "model": "2B",
+ "prompt": "P2",
+ "run": 4,
+ "sample": 6,
+ "code_hash": "d065a17f77fd65b5",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

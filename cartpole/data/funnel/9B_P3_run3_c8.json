@@ -1,0 +1,22 @@
+{
+ "id": "9B_P3_run3_c8",
+ "model": "9B",
+ "prompt": "P3",
+ "run": 3,
+ "sample": 8,
+ "code_hash": "4298f94a9fb8e420",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "ValueError: operands could not be broadcast together with shapes (443,) (427,)",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

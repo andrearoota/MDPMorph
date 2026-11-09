@@ -1,0 +1,35 @@
+{
+ "id": "9B_P3_run1_c7",
+ "model": "9B",
+ "prompt": "P3",
+ "run": 1,
+ "sample": 7,
+ "code_hash": "a2807387b8413a90",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "detects",
+ "fail_reason": "no training mutant detected",
+ "tau": 1.0002103342692974,
+ "detected_mutant": null,
+ "mutant_checks": 240,
+ "seconds": {
+  "executes": 3.6,
+  "deterministic": 5.0,
+  "threshold": 17.0,
+  "detects": 1000.0
+ },
+ "threshold_info": {
+  "tau": 1.0002103342692974,
+  "sigma": 0.16012460425833652,
+  "epochs": 10,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 1.0
+ },
+ "valid": false
+}

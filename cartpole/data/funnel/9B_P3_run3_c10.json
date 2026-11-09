@@ -1,0 +1,36 @@
+{
+ "id": "9B_P3_run3_c10",
+ "model": "9B",
+ "prompt": "P3",
+ "run": 3,
+ "sample": 10,
+ "code_hash": "92e9950b23da5b21",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": true,
+ "no_val_fp": false,
+ "fail_stage": "no_val_fp",
+ "fail_reason": "1 false positives on the validation suites",
+ "tau": 300.0891966651542,
+ "detected_mutant": "NAI_4",
+ "mutant_checks": 58,
+ "seconds": {
+  "executes": 2.9,
+  "deterministic": 3.8,
+  "threshold": 0.9,
+  "detects": 10.9,
+  "no_val_fp": 0.3
+ },
+ "threshold_info": {
+  "tau": 300.0891966651542,
+  "sigma": 21.649666353600516,
+  "epochs": 46,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 300.0
+ },
+ "valid": false
+}

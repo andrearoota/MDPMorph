@@ -1,0 +1,22 @@
+{
+ "id": "2B_P1_run2_c6",
+ "model": "2B",
+ "prompt": "P1",
+ "run": 2,
+ "sample": 6,
+ "code_hash": "c605ccb544361aa8",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

@@ -1,0 +1,22 @@
+{
+ "id": "2B_P1_run4_c5",
+ "model": "2B",
+ "prompt": "P1",
+ "run": 4,
+ "sample": 5,
+ "code_hash": "5918b983123b6eb4",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "mr_api.MRError: transform returned invalid state array([0.02027266])",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

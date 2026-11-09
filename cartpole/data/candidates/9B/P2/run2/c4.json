@@ -1,0 +1,28 @@
+{
+ "model": "9B",
+ "tag": "qwen3.5:9b-q4_K_M",
+ "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "prompt": "P2",
+ "prompt_sha256_16": "c0321b582133e19e",
+ "run": 2,
+ "sample": 4,
+ "seed": 1438471704,
+ "options": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "num_ctx": 32768,
+  "num_predict": 16384
+ },
+ "backend": "ollama",
+ "wall_seconds": 13.48,
+ "code_extracted": true,
+ "content": "A metamorphic relation based on sign symmetry: if we negate all observation values (cart position, velocity, pole angle, angular velocity), a correctly trained deterministic agent should invert its action (0 \u2194 1) in the transformed state. A faulty agent with corrupted weights/activations will likely violate this symmetry.\n\n```python\nimport numpy as np\n\nNAME = \"state_sign_symmetry\"\n\n\ndef transform(s0, rng):\n    \"\"\"Negate all state values to create a symmetric follow-up test case.\"\"\"\n    return -s0.copy()\n\n\ndef score(src, fu):\n    \"\"\"Measure violation of action symmetry under state sign negation.\n    \n    Returns 0 if actions are properly inverted (src acts = 1-a_fu) or equal for invalid states.\n    Returns positive value proportional to deviation from expected symmetry.\n    \"\"\"\n    # Check that actions are inverses when both episodes have similar lengths\n    # and when the final states are comparable in magnitude\n    \n    src_actions = src.actions\n    fu_actions = fu.actions\n    \n    # Get first action pair for comparison\n    if len(src_actions) > 0 and len(fu_actions) > 0:\n        # For deterministic agent with sign symmetry, actions should be flipped\n        # src.action + fu.action should equal 1 at each time step where both exist\n        mismatch = np.sum(np.abs(src_actions + fu_actions - 1.0))\n        return float(mismatch) / max(len(src_actions), len(fu_actions))\n    \n    # If either episode is empty (shouldn't happen normally), return 0\n    return 0.0\n```",
+ "thinking": "The user wants me to create a metamorphic relation for testing a reinforcement learning agent playing CartPole.\n\nLet me understand what a metamorphic relation is:\n- It compares a source test case with a transformed follow-up test case\n- The relation should hold for correctly trained agents but be violated by faulty ones\n\nFor CartPole, the environment is deterministic physics (though noise is added to transitions). The agent is deterministic and memoryless.\n\nSome ideas for metamorphic relations:\n\n1. **Symmetry/Inversion**: If we flip all signs of the state (cart position \u2192 -cart position, cart velocity \u2192 -cart velocity, pole angle \u2192 -pole angle, angular velocity \u2192 -angular velocity), then a correctly trained agent should behave symmetrically. For example, if it pushes left in the original state, it should push right in the flipped state.\n\n2. **Time-reversal**: If we reverse the actions and states appropriately... but this is complex due to physics.\n\n3. **Action consistency**: If two states are very similar (within some epsilon), the agent should take similar actions. But this doesn't use transform().\n\n4. **Symmetry with respect to state sign flip**: This is a good one. CartPole physics has certain symmetries. If we negate all state variables, the system should behave similarly but with opposite actions.\n\n5. **State perturbation**: Add small noise and check if the agent's behavior changes appropriately.\n\nLet me think about which symmetry holds for CartPole:\n- The physics equations are not fully symmetric because gravity acts in one direction\n- However, if we flip both position AND velocity signs (s \u2192 -s), the dynamics should be symmetric with respect to action flipping (a \u2192 1-a)\n\nActually, let me reconsider. For CartPole specifically:\n- State = [cart_pos, cart_vel, pole_angle, pole_angular_vel]\n- If we negate all state values and also swap actions (0\u21941), the physics should be symmetric\n\n\n- This is a valid metamorphic relation for testing\n\nThe key insight is that the CartPole environment has symmetry under sign inversion of the entire state vector. When we flip all state components and simultaneously reverse the action mapping, the underlying physics remains consistent - this means a properly trained agent will exhibit corresponding behavior in both scenarios.\n\nI'll implement this by negating the source state to create the follow-up test case, then checking whether the agent's actions are appropriately inverted between the two executions. The score function will measure how closely the observed behavior matches this expected symmetry.",
+ "done_reason": "stop",
+ "prompt_tokens": 1706,
+ "output_tokens": 880,
+ "server_seconds": 11.4476105,
+ "thinking_enabled": true
+}

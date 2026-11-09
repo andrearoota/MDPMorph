@@ -1,0 +1,28 @@
+{
+ "model": "9B",
+ "tag": "qwen3.5:9b-q4_K_M",
+ "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "prompt": "P3",
+ "prompt_sha256_16": "c1fb137462c585cc",
+ "run": 3,
+ "sample": 7,
+ "seed": 115997372,
+ "options": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "num_ctx": 32768,
+  "num_predict": 16384
+ },
+ "backend": "ollama",
+ "wall_seconds": 12.71,
+ "code_extracted": true,
+ "content": "A metamorphic relation that checks whether slight perturbations of the initial state lead to similar episode lengths. A correctly trained deterministic agent should produce comparable trajectories for nearby starting states, while corrupted weights may cause erratic termination times. This catches instabilities in the policy network that would violate consistent behavior under small input changes.\n\n```python\nimport numpy as np\n\nNAME = \"perturbation_episode_length_consistency\"\n\n\ndef transform(s0, rng):\n    # Perturb the initial state slightly to create a related test case\n    perturbation = rng.normal(loc=0.0, scale=0.02, size=s0.shape)\n    s1 = s0 + perturbation\n    return np.clip(s1, -0.05, 0.05)\n\n\ndef score(src, fu):\n    # Compute how different the episode lengths are\n    # For a well-behaved agent, similar initial states should yield similar lengths\n    length_diff = abs(src.length - fu.length)\n    # Normalize by typical episode length (~500 for successful episodes)\n    normalized_diff = length_diff / 500.0\n    \n    # Also check if either episode terminated very early (< 20 steps), which might indicate corruption\n    early_termination_penalty = (1e9 if src.length < 20 else 0) + (1e9 if fu.length < 20 else 0)\n    \n    return normalized_diff + early_termination_penalty\n```",
+ "thinking": "The task is to create a metamorphic relation for testing a CartPole reinforcement learning agent. Let me think about what makes sense here.\n\nA metamorphic relation should:\n1. Transform the source state s0 into a related follow-up state s0'\n2. Compare the executions (traces) of both states\n3. Return a score that indicates how much the relation is violated\n\nFor CartPole, I need to think about what property a correctly trained agent would satisfy:\n\n1. **Single-step level**: The agent should choose actions consistently for similar states\n2. **Multi-step level**: Similar initial conditions should lead to similar trajectories\n3. **Global level**: Overall behavior patterns\n\nOne good metamorphic relation could be about **state similarity preservation**. If we slightly perturb the initial state, a deterministic agent should produce similar but not identical trajectories due to the environment dynamics. However, this is hard to measure directly.\n\nAnother idea: **Action consistency for near-identical states**. Since the agent is deterministic and has no memory, if two initial states are very close (within some threshold), the first action chosen should be the same or very similar. This would catch issues like weight corruption that might make the policy unstable.\n\nActually, a better idea: **Episode length consistency for perturbed states**. If we perturb the initial state slightly (within the \"stable\" region around 0), the agent should produce episodes of similar lengths. A corrupted network might cause premature termination or different behavior patterns.\n\nLet me think about what would be most useful:\n\n1. **Action consistency**: For very close initial states, the first action should be identical (since the policy is deterministic and continuous-ish). But this might be too strict.\n\n2. **Trajectory similarity**: The number of steps until termination should be similar for perturbed states. This catches issues where the agent suddenly falls or behaves erratically.\n\n3. **State transition consistency**: After one step, the next state should depend only on current state and action (Markov property). But we can't easily test this without knowing f().\n\n\n \nI'll focus on a robust approach that captures the agent's stability. A small perturbation to the initial state should result in comparable episode lengths for a well-trained network. This catches significant behavioral changes that might indicate network corruption or instability.\n\nThe implementation will involve carefully perturbing the initial state within reasonable bounds and comparing how long each episode lasts.",
+ "done_reason": "stop",
+ "prompt_tokens": 1815,
+ "output_tokens": 810,
+ "server_seconds": 10.6599235,
+ "thinking_enabled": true
+}

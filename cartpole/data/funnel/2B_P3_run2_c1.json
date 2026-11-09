@@ -1,0 +1,36 @@
+{
+ "id": "2B_P3_run2_c1",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 2,
+ "sample": 1,
+ "code_hash": "aa487f4377de05a3",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": true,
+ "no_val_fp": true,
+ "fail_stage": null,
+ "fail_reason": null,
+ "tau": 106.04940872116755,
+ "detected_mutant": "LAm_8",
+ "mutant_checks": 19,
+ "seconds": {
+  "executes": 5.3,
+  "deterministic": 6.8,
+  "threshold": 19.5,
+  "detects": 7.0,
+  "no_val_fp": 5.5
+ },
+ "threshold_info": {
+  "tau": 106.04940872116755,
+  "sigma": 7.0236070188725375,
+  "epochs": 333,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 106.0
+ },
+ "valid": true
+}

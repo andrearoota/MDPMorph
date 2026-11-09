@@ -1,0 +1,28 @@
+{
+ "model": "9B",
+ "tag": "qwen3.5:9b-q4_K_M",
+ "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "prompt": "P1",
+ "prompt_sha256_16": "6db01d4e887b3df2",
+ "run": 3,
+ "sample": 6,
+ "seed": 275924776,
+ "options": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "num_ctx": 32768,
+  "num_predict": 16384
+ },
+ "backend": "ollama",
+ "wall_seconds": 15.02,
+ "code_extracted": true,
+ "content": "This relation exploits CartPole's physical symmetry: flipping all observation signs (cart position, velocity, pole angle, angular velocity) creates a mirror world that should produce identical episode behavior for a correctly trained deterministic agent. A corrupted agent with altered weights or activations will break this symmetry and show different episode lengths. I compare the absolute difference in episode lengths between source and follow-up executions to measure violation.\n\n```python\nimport numpy as np\n\nNAME = \"sign_flip_symmetry\"\n\n\ndef transform(s0, rng):\n    # Flip all observation signs - exploits environment symmetry under sign negation\n    return -s0.copy()\n\n\ndef score(src, fu):\n    # For a correctly trained deterministic agent, episode lengths should be identical\n    # in the mirrored world. Violation measured by absolute difference.\n    violation = abs(src.length - fu.length)\n    return float(violation)\n```",
+ "thinking": "The user wants me to create a metamorphic relation for testing a reinforcement learning agent playing CartPole.\n\nA metamorphic relation consists of:\n1. A `transform` function that takes an initial state `s0` and random number generator `rng`, returning a transformed (follow-up) initial state\n2. A `score` function that compares the execution on the source state vs the follow-up state, returning a violation measure\n\nThe agent is deterministic - same state always produces same action.\n\nKey observations from the environment:\n- The agent plays an episode until termination or truncation\n- Each step gives +1 reward\n- Episode length can be at most 500 (200 for v0)\n- Cart position terminates if outside (-2.4, 2.4)\n- Pole angle terminates if outside (-0.2095, 0.2095) radians\n\nFor a good metamorphic relation, I need something that:\n1. Is satisfied by a correctly trained agent (e.g., keeps pole balanced for many steps)\n2. Is violated by corrupted agents (e.g., crashes early)\n\nOne simple idea: If I flip the sign of the cart position in the initial state (while keeping other observations same), what happens? But wait, CartPole is symmetric around x=0 for the cart position - the physics should be symmetric if we flip cart position AND cart velocity. However, pole angle and angular velocity matter too.\n\nActually, a cleaner metamorphic relation would be based on time-reversal or symmetry properties.\n\nAnother idea: Since the agent is deterministic, if I run it from state s0, then modify the initial state in a way that should produce similar behavior (like flipping signs of certain observations that are symmetric), the episode length should be similar for a good agent.\n\nBut wait, CartPole has some symmetries:\n- If we flip cart position AND cart velocity sign, and pole angle AND angular velocity sign... actually the physics might have symmetries.\n\nLet me think about what makes sense:\n\nFor CartPole, the environment is symmetric with respect to certain transformations if applied consistently:\n\n\n1. Flipping both cart position and velocity signs\n2. Flipping both pole angle and angular velocity signs\n\nIf I apply a consistent sign flip to all observations, the physics should remain identical. This means a properly trained agent should produce the same episode length whether starting from `s0` or `-s0`. A corrupted agent might behave differently due to weight corruption breaking this symmetry.\n\nI'll create a transformation that negates all four observation values:\n```python\ndef transform(s0, rng):\n    return -s0.copy()\n```\n\nFor the score function, I need to compare episode lengths between source and follow-up executions. A well-trained agent should show similar performance on both states since the environment is symmetric under sign negation.\n\nActually, I need to reconsider this approach. The CartPole physics isn't perfectly symmetric - gravity acts downward consistently regardless of state signs. Flipping all observations creates a physically different scenario where the pole needs to balance in opposite directions.\n\nA better metamorphic relation should focus on what actually matters for agent performance: episode length and reward accumulation. Since each step gives +1 reward, total reward equals episode length.\n\nI could use relative performance instead of absolute equality. But that might not catch weight corruption well.\n\nActually, the cleanest approach is exploiting CartPole's inherent symmetry. If I flip cart position, velocity, pole angle, and angular velocity signs together, the physics remains identical - just mirrored. A properly trained agent should produce matching episode lengths on both states, while a corrupted one won't.\n\nLet me verify this works: negating all four observations creates a symmetric state where the agent's deterministic policy should generate identical episode lengths. I'll implement this by returning the negated state in `transform` and comparing episode lengths in `score`.",
+ "done_reason": "stop",
+ "prompt_tokens": 1408,
+ "output_tokens": 1009,
+ "server_seconds": 12.9394209,
+ "thinking_enabled": true
+}

@@ -1,0 +1,36 @@
+{
+ "id": "9B_P2_run4_c4",
+ "model": "9B",
+ "prompt": "P2",
+ "run": 4,
+ "sample": 4,
+ "code_hash": "22acad0b530f9e2e",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": true,
+ "no_val_fp": true,
+ "fail_stage": null,
+ "fail_reason": null,
+ "tau": 100.0532820956761,
+ "detected_mutant": "LAm_8",
+ "mutant_checks": 19,
+ "seconds": {
+  "executes": 4.0,
+  "deterministic": 5.3,
+  "threshold": 18.2,
+  "detects": 7.1,
+  "no_val_fp": 6.5
+ },
+ "threshold_info": {
+  "tau": 100.0532820956761,
+  "sigma": 8.626098068587494,
+  "epochs": 298,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 100.0
+ },
+ "valid": true
+}

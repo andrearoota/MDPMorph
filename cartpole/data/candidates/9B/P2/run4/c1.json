@@ -1,0 +1,28 @@
+{
+ "model": "9B",
+ "tag": "qwen3.5:9b-q4_K_M",
+ "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "prompt": "P2",
+ "prompt_sha256_16": "c0321b582133e19e",
+ "run": 4,
+ "sample": 1,
+ "seed": 1663215367,
+ "options": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "num_ctx": 32768,
+  "num_predict": 16384
+ },
+ "backend": "ollama",
+ "wall_seconds": 16.47,
+ "code_extracted": true,
+ "content": "This metamorphic relation tests the inherent sign-symmetry of CartPole: flipping all initial state signs should cause the agent to take opposite actions throughout the episode, since the physics is symmetric under state negation. A correctly trained deterministic policy will consistently choose action `1-a` when started from `-s` versus `a` at `s`. The score measures how many times this expected opposition fails.\n\n```python\nimport numpy as np\n\nNAME = \"state_symmetry\"\n\n\ndef transform(s0, rng):\n    \"\"\"Flip all signs of the state to create a symmetric follow-up test case.\"\"\"\n    return -s0.copy()\n\n\ndef score(src, fu):\n    \"\"\"\n    Measure violation of state-sign symmetry: for opposite states,\n    actions should be opposite (0 vs 1). Return number of action mismatches.\n    \"\"\"\n    src_actions = src.actions\n    fu_actions = fu.actions\n    \n    # Check that each action is the opposite when starting from negated state\n    violations = 0.0\n    for a_src, a_fu in zip(src_actions, fu_actions):\n        if a_src == a_fu:\n            violations += 1.0\n    \n    return float(violations)\n```",
+ "thinking": "The task is to create a metamorphic relation for testing a reinforcement learning agent playing CartPole. Let me think about what kind of relation would be useful here.\n\nA metamorphic relation should:\n1. Take a source state s0 and transform it to a follow-up state s0' using `transform(s0, rng)`\n2. Execute the agent on both states to get traces\n3. Return a violation score that is 0 (or low) for a correctly trained agent\n\nKey properties of CartPole that I can exploit:\n- The environment is deterministic given the same state and action (aside from small noise mentioned in the documentation)\n- The agent is deterministic (same state \u2192 same action)\n- Rewards are +1 per step\n- Episode ends at certain conditions (pole angle > \u00b112\u00b0, cart position > \u00b12.4, or 500 steps)\n\nGood metamorphic relations could be:\n\n1. **Symmetry relation**: If we flip the initial state signs (mirror transformation), the agent should behave symmetrically if it's properly trained. For example, if s = [x, v, \u03b8, \u03c9], then s' = [-x, -v, -\u03b8, -\u03c9] should lead to a mirrored trace.\n\n2. **Action consistency**: The action taken at each state should be consistent when the same state is reached in different episodes.\n\n3. **Reward consistency**: If we start from symmetric states, the total rewards should be related in some way.\n\n4. **State transformation**: Transform the initial state by adding a small perturbation and check that the agent's behavior changes appropriately.\n\nLet me think about what would be most robust and meaningful:\n\n**Symmetry relation**: CartPole has inherent symmetry - if we flip all signs of the state (cart position, velocity, pole angle, angular velocity), the physics should mirror itself. A correctly trained agent should make symmetric decisions in the mirrored environment.\n\nFor example:\n- If at state s, the agent takes action a\n- At state -s (all elements negated), the agent should take action 1-a (opposite action)\n\n\n- The traces should be related by sign flipping\n\nThis is a strong test because if weights are corrupted or activations are wrong, this symmetry might break.\n\nLet me write the code:\n\n```python\nimport numpy as np\n\nNAME = \"state_symmetry\"\n\ndef transform(s0, rng):\n    # Flip all signs of the state to create a symmetric test case\n    return -s0.copy()\n\ndef score(src, fu):\n    # Check if actions are opposite and traces are related by sign flip\n    # For a correct agent: action at s should be opposite of action at -s\n    # Also final states should be mirrored\n    \n    src_actions = src.actions\n    fu_actions = fu.actions\n    \n    # Check that each action is the opposite (0 vs 1)\n    if len(src_actions) != len(fu_actions):\n        return float('inf')\n    \n    violations = 0.0\n    for a_src, a_fu in zip(src_actions, fu_actions):\n        if a_src == a_fu:\n            # Same action taken at opposite states - violation\n            violations += 1\n    \n    # Also check reward sums should be equal (both give +1 per step)\n    src_rewards = src.rewards.sum()\n    fu_rewards = fu.rewards.sum()\n    \n    if abs(src_rewards - fu_rewards) > 0.0:\n        violations += abs(src_rewards - fu_rewards)\n    \n    return violations\n```\n\nI'm realizing the reward comparison needs careful consideration. Both environments award +1 per step, so identical episode lengths should produce matching total rewards. The core test focuses on action symmetry when states are mirrored.\n\nThe key insight is that a properly trained agent should take opposite actions at symmetric state points. I'll refine the scoring to capture this fundamental symmetry violation.",
+ "done_reason": "stop",
+ "prompt_tokens": 1706,
+ "output_tokens": 1087,
+ "server_seconds": 14.4140393,
+ "thinking_enabled": true
+}

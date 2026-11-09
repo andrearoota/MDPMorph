@@ -1,0 +1,22 @@
+{
+ "id": "2B_P3_run2_c6",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 2,
+ "sample": 6,
+ "code_hash": "e1dbcc34865d6122",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

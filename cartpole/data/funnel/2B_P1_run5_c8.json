@@ -1,0 +1,22 @@
+{
+ "id": "2B_P1_run5_c8",
+ "model": "2B",
+ "prompt": "P1",
+ "run": 5,
+ "sample": 8,
+ "code_hash": "f8e887b8a2f975f4",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "IndexError: invalid index to scalar variable.",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

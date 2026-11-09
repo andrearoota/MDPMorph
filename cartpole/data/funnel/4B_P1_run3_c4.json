@@ -1,0 +1,22 @@
+{
+ "id": "4B_P1_run3_c4",
+ "model": "4B",
+ "prompt": "P1",
+ "run": 3,
+ "sample": 4,
+ "code_hash": "6f6f5dd3db4589c1",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "mr_api.MRError: score returned inf",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

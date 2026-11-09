@@ -1,0 +1,36 @@
+{
+ "id": "4B_P1_run1_c8",
+ "model": "4B",
+ "prompt": "P1",
+ "run": 1,
+ "sample": 8,
+ "code_hash": "1418978b80ce093a",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": true,
+ "threshold": true,
+ "detects": true,
+ "no_val_fp": false,
+ "fail_stage": "no_val_fp",
+ "fail_reason": "2 false positives on the validation suites",
+ "tau": 296.05654287267686,
+ "detected_mutant": "LAm_2",
+ "mutant_checks": 55,
+ "seconds": {
+  "executes": 4.1,
+  "deterministic": 5.9,
+  "threshold": 19.1,
+  "detects": 67.1,
+  "no_val_fp": 5.3
+ },
+ "threshold_info": {
+  "tau": 296.05654287267686,
+  "sigma": 21.56004386719924,
+  "epochs": 28,
+  "converged": true,
+  "training_violations": 0,
+  "max_training_score": 296.0
+ },
+ "valid": false
+}

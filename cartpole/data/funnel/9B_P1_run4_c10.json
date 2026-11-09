@@ -1,0 +1,22 @@
+{
+ "id": "9B_P1_run4_c10",
+ "model": "9B",
+ "prompt": "P1",
+ "run": 4,
+ "sample": 10,
+ "code_hash": "1df463f30bdbfb63",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "ValueError: operands could not be broadcast together with shapes (500,) (442,)",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

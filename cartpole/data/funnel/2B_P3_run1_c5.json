@@ -1,0 +1,22 @@
+{
+ "id": "2B_P3_run1_c5",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 1,
+ "sample": 5,
+ "code_hash": "cee8e8601738eef0",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "AttributeError: 'numpy.ndarray' object has no attribute 'rewards'",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

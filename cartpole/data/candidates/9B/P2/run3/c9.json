@@ -1,0 +1,28 @@
+{
+ "model": "9B",
+ "tag": "qwen3.5:9b-q4_K_M",
+ "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+ "prompt": "P2",
+ "prompt_sha256_16": "c0321b582133e19e",
+ "run": 3,
+ "sample": 9,
+ "seed": 571537225,
+ "options": {
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "num_ctx": 32768,
+  "num_predict": 16384
+ },
+ "backend": "ollama",
+ "wall_seconds": 14.02,
+ "code_extracted": true,
+ "content": "This metamorphic relation checks that starting from similar initial states produces comparable episode behaviors\u2014specifically, that nearby observations yield episode lengths with bounded differences. If the agent's weights are corrupted, small state perturbations could cause disproportionately different episode lengths, violating this stability property. The transform adds a tiny offset to each observation component (staying within valid bounds), and the score measures the absolute difference between source and follow-up episode lengths.\n\n```python\nimport numpy as np\n\nNAME = \"episode_length_stability\"\n\n\ndef transform(s0, rng):\n    \"\"\"Return a slightly perturbed initial state.\"\"\"\n    offset = 1e-4 * np.random.uniform(-1, 1, size=4)\n    return s0 + offset\n\n\ndef score(src, fu):\n    \"\"\"Measure how much the episode lengths differ between source and follow-up.\n    \n    For a correctly trained deterministic agent, small perturbations to the \n    initial state should produce similar episode lengths. Large differences \n    indicate potential weight corruption or other faults.\n    \"\"\"\n    return abs(src.length - fu.length)\n```",
+ "thinking": "The user wants me to create a metamorphic relation for testing a CartPole reinforcement learning agent. Let me think about what kind of metamorphic relation would be appropriate here.\n\nKey observations from the environment:\n1. The agent is deterministic - same state always produces same action\n2. The episode ends when pole angle exceeds \u00b112\u00b0 or cart position exceeds \u00b12.4, or after 500 steps\n3. Each step gives reward +1\n4. The physics is deterministic except for small noise in transitions\n\nFor a metamorphic relation, I need to think about what property should be preserved when we transform the initial state. Good candidates:\n\n1. **Time reversal symmetry**: If we reverse an episode and apply appropriate transformations, certain properties might hold. But this is complex.\n\n2. **Action consistency**: In similar states (within some epsilon), the agent should take similar actions. But the policy is deterministic, so this would be about state similarity mapping to action consistency.\n\n3. **Episode length consistency**: For source and follow-up states that are \"similar\" in some way, the episode lengths should have a predictable relationship.\n\n4. **Reward consistency**: If two episodes start from similar states, their total rewards should be similar (within some bound).\n\n5. **State-action consistency**: If we apply a small transformation to the state and run it through both source and follow-up, certain properties about actions or transitions should hold.\n\n6. **Determinism check**: Since the agent is deterministic, if we start from exactly the same state, we should get the same episode. But transform needs to do something meaningful.\n\nLet me think about a good metamorphic relation:\n\n**Idea 1: Action consistency for similar states**\nIf we transform the state by applying a small constant offset (like adding a small value to each observation), and run both episodes, the actions taken should be \"similar\" in some way. But since the policy is deterministic, this might not work well.\n\n**Idea 2: Episode length relationship for transformed states**\n\n\nIf we start from s0 and transform it to s0' by adding a small constant (within bounds), then the episode lengths might be similar or have a predictable relationship. This could detect weight corruption.\n\n**Idea 3: Reward consistency**\nFor similar initial states, total rewards should be close. But this depends on how we define \"similar\".\n\n**Idea 4: Action sequence similarity for nearby states**\nIf two starting states are close, the action sequences should be similar in some metric.\n\n**Idea 5: State transition consistency**\nFor source and follow-up episodes, if we compare s_T (final state) with what it would be from a transformed version...\n\nActually, I think the most practical metamorphic relation for detecting weight corruption is to check that nearby initial states produce similar episode behaviors. Since the agent is deterministic and trained on CartPole, small perturbations to the starting state should result in comparable episode lengths and reward accumulation. If weights are corrupted, this relationship breaks down.\n\nI'll use a simple transformation that adds a small constant offset to each observation component (ensuring it stays within valid bounds), then compare how the episode outcomes differ between source and follow-up runs.",
+ "done_reason": "stop",
+ "prompt_tokens": 1706,
+ "output_tokens": 905,
+ "server_seconds": 11.9474561,
+ "thinking_enabled": true
+}

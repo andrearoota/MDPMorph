@@ -1,0 +1,24 @@
+{
+ "id": "9B_P2_run3_c9",
+ "model": "9B",
+ "prompt": "P2",
+ "run": 3,
+ "sample": 9,
+ "code_hash": "78cff71bd9ac69e5",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": true,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "deterministic",
+ "fail_reason": "follow-up states differ between two identical runs",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {
+  "executes": 4.0
+ },
+ "valid": false
+}

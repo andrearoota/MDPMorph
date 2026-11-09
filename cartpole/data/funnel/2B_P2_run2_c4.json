@@ -1,0 +1,22 @@
+{
+ "id": "2B_P2_run2_c4",
+ "model": "2B",
+ "prompt": "P2",
+ "run": 2,
+ "sample": 4,
+ "code_hash": null,
+ "duplicate_of": null,
+ "extracted": false,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "extracted",
+ "fail_reason": "no code block (done_reason=length)",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

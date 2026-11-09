@@ -1,0 +1,22 @@
+{
+ "id": "2B_P3_run5_c5",
+ "model": "2B",
+ "prompt": "P3",
+ "run": 5,
+ "sample": 5,
+ "code_hash": "c77093d72ab97d0c",
+ "duplicate_of": null,
+ "extracted": true,
+ "executes": false,
+ "deterministic": false,
+ "threshold": false,
+ "detects": false,
+ "no_val_fp": false,
+ "fail_stage": "executes",
+ "fail_reason": "NameError: name 'src_lengths' is not defined",
+ "tau": null,
+ "detected_mutant": null,
+ "mutant_checks": 0,
+ "seconds": {},
+ "valid": false
+}

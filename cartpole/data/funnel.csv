@@ -1,0 +1,451 @@
+id,model,prompt,run,sample,code_hash,duplicate_of,output_tokens,done_reason,extracted,executes,deterministic,threshold,detects,no_val_fp,valid,fail_stage,fail_reason,tau,detected_mutant
+2B_P1_run1_c1,2B,P1,1,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c2,2B,P1,1,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c3,2B,P1,1,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c4,2B,P1,1,4,dfa5fa95b44e8bd2,,5797,stop,True,False,False,False,False,False,False,executes,ImportError: cannot import name 'abs' from 'math' (unknown location),,
+2B_P1_run1_c5,2B,P1,1,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c6,2B,P1,1,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c7,2B,P1,1,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c8,2B,P1,1,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run1_c9,2B,P1,1,9,5736a20473380510,,12258,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0036499999997177,
+2B_P1_run1_c10,2B,P1,1,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c1,2B,P1,2,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c2,2B,P1,2,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c3,2B,P1,2,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c4,2B,P1,2,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c5,2B,P1,2,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c6,2B,P1,2,6,c605ccb544361aa8,,4741,stop,True,False,False,False,False,False,False,executes,"IndexError: only integers, slices (`:`), ellipsis (`...`), numpy.newaxis (`None`) and integer or boolean arrays are valid indices",,
+2B_P1_run2_c7,2B,P1,2,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c8,2B,P1,2,8,b19bb5808fc2a510,,16384,length,True,False,False,False,False,False,False,executes,IndexError: invalid index to scalar variable.,,
+2B_P1_run2_c9,2B,P1,2,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run2_c10,2B,P1,2,10,a8bab7e25eac08fd,,8636,stop,True,False,False,False,False,False,False,executes,AttributeError: 'numpy.random._generator.Generator' object has no attribute 'random_sample',,
+2B_P1_run3_c1,2B,P1,3,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c2,2B,P1,3,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c3,2B,P1,3,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c4,2B,P1,3,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c5,2B,P1,3,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c6,2B,P1,3,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c7,2B,P1,3,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c8,2B,P1,3,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c9,2B,P1,3,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run3_c10,2B,P1,3,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c1,2B,P1,4,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c2,2B,P1,4,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c3,2B,P1,4,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c4,2B,P1,4,4,51915c80909ac8ba,,4612,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (500,) (494,)",,
+2B_P1_run4_c5,2B,P1,4,5,5918b983123b6eb4,,11182,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: transform returned invalid state array([0.02027266]),,
+2B_P1_run4_c6,2B,P1,4,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c7,2B,P1,4,7,d336d219cf04bc21,,11893,stop,True,True,True,True,True,True,True,,,63.2059045847405,LAm_3
+2B_P1_run4_c8,2B,P1,4,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c9,2B,P1,4,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run4_c10,2B,P1,4,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run5_c1,2B,P1,5,1,436c30a64c17d362,,9423,stop,True,False,False,False,False,False,False,executes,AssertionError: Source agent violated physics (angle > 0 but action != 1),,
+2B_P1_run5_c2,2B,P1,5,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run5_c3,2B,P1,5,3,4f782c3b727d159f,,7054,stop,True,True,False,False,False,False,False,deterministic,follow-up states differ between two identical runs,,
+2B_P1_run5_c4,2B,P1,5,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run5_c5,2B,P1,5,5,4f79dc6cdbe0d3ba,,11827,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006322258937053,
+2B_P1_run5_c6,2B,P1,5,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run5_c7,2B,P1,5,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run5_c8,2B,P1,5,8,f8e887b8a2f975f4,,12431,stop,True,False,False,False,False,False,False,executes,IndexError: invalid index to scalar variable.,,
+2B_P1_run5_c9,2B,P1,5,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P1_run5_c10,2B,P1,5,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c1,2B,P2,1,1,8c3e075b8ab38cf5,,13907,stop,True,False,False,False,False,False,False,executes,TypeError: 'Trace' object is not subscriptable,,
+2B_P2_run1_c2,2B,P2,1,2,97b41fea57ffb4b3,,12621,stop,True,True,False,False,False,False,False,deterministic,follow-up states differ between two identical runs,,
+2B_P2_run1_c3,2B,P2,1,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c4,2B,P2,1,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c5,2B,P2,1,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c6,2B,P2,1,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c7,2B,P2,1,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c8,2B,P2,1,8,ece599eb06067870,,15378,stop,True,False,False,False,False,False,False,executes,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),,
+2B_P2_run1_c9,2B,P2,1,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run1_c10,2B,P2,1,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c1,2B,P2,2,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c2,2B,P2,2,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c3,2B,P2,2,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c4,2B,P2,2,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c5,2B,P2,2,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c6,2B,P2,2,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c7,2B,P2,2,7,eebafecf3e10f7bd,,7378,stop,True,False,False,False,False,False,False,executes,ValueError: setting an array element with a sequence.,,
+2B_P2_run2_c8,2B,P2,2,8,ffec28ad894a28ae,,9322,stop,True,True,True,True,True,True,True,,,333.9688225811483,LAm_2
+2B_P2_run2_c9,2B,P2,2,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run2_c10,2B,P2,2,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c1,2B,P2,3,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c2,2B,P2,3,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c3,2B,P2,3,3,36ee71d3d3564496,,8301,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0025646570717652,
+2B_P2_run3_c4,2B,P2,3,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c5,2B,P2,3,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c6,2B,P2,3,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c7,2B,P2,3,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c8,2B,P2,3,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c9,2B,P2,3,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run3_c10,2B,P2,3,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c1,2B,P2,4,1,a43f5f3deb69feb7,,10191,stop,True,True,True,True,False,False,False,detects,no training mutant detected,4.0025997807875076,
+2B_P2_run4_c2,2B,P2,4,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c3,2B,P2,4,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c4,2B,P2,4,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c5,2B,P2,4,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c6,2B,P2,4,6,d065a17f77fd65b5,,16384,length,True,False,False,False,False,False,False,executes,"IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed",,
+2B_P2_run4_c7,2B,P2,4,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c8,2B,P2,4,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run4_c9,2B,P2,4,9,b4c9371c15efdc0e,,5525,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0002141895702537,
+2B_P2_run4_c10,2B,P2,4,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c1,2B,P2,5,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c2,2B,P2,5,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c3,2B,P2,5,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c4,2B,P2,5,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c5,2B,P2,5,5,ce72580bd57061ac,,7496,stop,True,True,True,True,True,True,True,,,126.05619845477038,LAm_8
+2B_P2_run5_c6,2B,P2,5,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c7,2B,P2,5,7,41d04dca1836a97e,,11049,stop,True,False,False,False,False,False,False,executes,AttributeError: 'numpy.ndarray' object has no attribute 'length',,
+2B_P2_run5_c8,2B,P2,5,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c9,2B,P2,5,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P2_run5_c10,2B,P2,5,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c1,2B,P3,1,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c2,2B,P3,1,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c3,2B,P3,1,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c4,2B,P3,1,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c5,2B,P3,1,5,cee8e8601738eef0,,10679,stop,True,False,False,False,False,False,False,executes,AttributeError: 'numpy.ndarray' object has no attribute 'rewards',,
+2B_P3_run1_c6,2B,P3,1,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c7,2B,P3,1,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c8,2B,P3,1,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c9,2B,P3,1,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run1_c10,2B,P3,1,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run2_c1,2B,P3,2,1,aa487f4377de05a3,,6110,stop,True,True,True,True,True,True,True,,,106.04940872116755,LAm_8
+2B_P3_run2_c2,2B,P3,2,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run2_c3,2B,P3,2,3,49d17a91ce5ede3d,,9814,stop,True,True,True,True,True,True,True,,,0.6000175716776197,LAm_3
+2B_P3_run2_c4,2B,P3,2,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run2_c5,2B,P3,2,5,9431e8f760121636,,8142,stop,True,True,False,False,False,False,False,deterministic,follow-up states differ between two identical runs,,
+2B_P3_run2_c6,2B,P3,2,6,e1dbcc34865d6122,,11490,stop,True,False,False,False,False,False,False,executes,ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all(),,
+2B_P3_run2_c7,2B,P3,2,7,68c6f1b549906c17,,8495,stop,True,False,False,False,False,False,False,executes,AttributeError: 'Trace' object has no attribute 'cart_position',,
+2B_P3_run2_c8,2B,P3,2,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run2_c9,2B,P3,2,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run2_c10,2B,P3,2,10,8fd3f3a16c1293d2,,9873,stop,True,False,False,False,False,False,False,executes,AttributeError: 'numpy.random._generator.Generator' object has no attribute 'capsule',,
+2B_P3_run3_c1,2B,P3,3,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c2,2B,P3,3,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c3,2B,P3,3,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c4,2B,P3,3,4,6d568304b112f081,,8518,stop,True,False,False,False,False,False,False,executes,IndexError: tuple index out of range,,
+2B_P3_run3_c5,2B,P3,3,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c6,2B,P3,3,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c7,2B,P3,3,7,cd376af9a87666b4,,7590,stop,True,True,True,True,True,True,True,,,87.31890424344182,AFRm_13
+2B_P3_run3_c8,2B,P3,3,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c9,2B,P3,3,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run3_c10,2B,P3,3,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c1,2B,P3,4,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c2,2B,P3,4,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c3,2B,P3,4,3,fc2955ab3203f0b5,,9385,stop,True,False,False,False,False,False,False,executes,OverflowError: high - low range exceeds valid bounds,,
+2B_P3_run4_c4,2B,P3,4,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c5,2B,P3,4,5,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c6,2B,P3,4,6,77e2ce4fcd947b89,,11673,stop,True,True,False,False,False,False,False,deterministic,follow-up states differ between two identical runs,,
+2B_P3_run4_c7,2B,P3,4,7,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c8,2B,P3,4,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c9,2B,P3,4,9,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run4_c10,2B,P3,4,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c1,2B,P3,5,1,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c2,2B,P3,5,2,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c3,2B,P3,5,3,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c4,2B,P3,5,4,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c5,2B,P3,5,5,c77093d72ab97d0c,,16384,length,True,False,False,False,False,False,False,executes,NameError: name 'src_lengths' is not defined,,
+2B_P3_run5_c6,2B,P3,5,6,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c7,2B,P3,5,7,3c589d58e6f28fe3,,9078,stop,True,True,False,False,False,False,False,deterministic,follow-up states differ between two identical runs,,
+2B_P3_run5_c8,2B,P3,5,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+2B_P3_run5_c9,2B,P3,5,9,aeba083bc98771bb,,11593,stop,True,False,False,False,False,False,False,executes,IndexError: invalid index to scalar variable.,,
+2B_P3_run5_c10,2B,P3,5,10,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+4B_P1_run1_c1,4B,P1,1,1,dc13ad1804c90833,,8847,stop,True,False,False,False,False,False,False,executes,TypeError: object of type 'Trace' has no len(),,
+4B_P1_run1_c2,4B,P1,1,2,8810cbbc3831f10a,,9265,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+4B_P1_run1_c3,4B,P1,1,3,e502ae90c036a3fc,,9050,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.30668294885277,LAm_2
+4B_P1_run1_c4,4B,P1,1,4,790a22f19a2a8b9c,,10993,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,1304.2330619342115,LAm_2
+4B_P1_run1_c5,4B,P1,1,5,019225e948445ae4,,9680,stop,True,True,True,True,True,True,True,,,10000.346687581035,LAm_8
+4B_P1_run1_c6,4B,P1,1,6,95355f151cff4921,,10265,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+4B_P1_run1_c7,4B,P1,1,7,3016466c2e8e3969,,7440,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.0396889158012,LAm_2
+4B_P1_run1_c8,4B,P1,1,8,1418978b80ce093a,,6729,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run1_c9,4B,P1,1,9,fbe6f605bf638c43,,8130,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run1_c10,4B,P1,1,10,6287a75a51f8a1da,,9227,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+4B_P1_run2_c1,4B,P1,2,1,ce5ca39ebea5e2e8,,8896,stop,True,True,True,True,True,True,True,,,338.14163836844716,AFRm_13
+4B_P1_run2_c2,4B,P1,2,2,476ae976d76dac0a,,11372,stop,True,True,True,True,True,True,True,,,1083.3049938702945,LAm_2
+4B_P1_run2_c3,4B,P1,2,3,387262a3c4a5b168,,10545,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P1_run2_c4,4B,P1,2,4,51f76f7503806351,,9778,stop,True,True,True,True,True,True,True,,,10002.471485367492,LAm_8
+4B_P1_run2_c5,4B,P1,2,5,1e702bd065926ce8,,9027,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run2_c6,4B,P1,2,6,53454745b9abcc7d,,9567,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+4B_P1_run2_c7,4B,P1,2,7,818ea2bc1502eb4d,,1251,stop,True,True,True,True,True,True,True,,,0.003750000000000652,LAm_3
+4B_P1_run2_c8,4B,P1,2,8,6407a9c72303a574,,8074,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run2_c9,4B,P1,2,9,62a462cc494f1f15,,10127,stop,True,True,True,True,False,False,False,detects,no training mutant detected,999.0028344424442,
+4B_P1_run2_c10,4B,P1,2,10,8f90b444da455c16,,7928,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P1_run3_c1,4B,P1,3,1,d67d1e9eb280c675,,7476,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run3_c2,4B,P1,3,2,589ae368bcb0cd29,,14221,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+4B_P1_run3_c3,4B,P1,3,3,35c0db07bfc0a97e,,8961,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run3_c4,4B,P1,3,4,6f6f5dd3db4589c1,,7853,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+4B_P1_run3_c5,4B,P1,3,5,3a18993d923812b8,,8320,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run3_c6,4B,P1,3,6,a8ce5f448c18748f,,8919,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run3_c7,4B,P1,3,7,d9f0cbad3647b046,,9593,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,298.1190952133446,LAm_2
+4B_P1_run3_c8,4B,P1,3,8,4941b29fc5f5c637,,9829,stop,True,False,False,False,False,False,False,executes,TypeError: object of type 'Trace' has no len(),,
+4B_P1_run3_c9,4B,P1,3,9,61f172d9da87d578,,10981,stop,True,True,True,True,True,True,True,,,361.15565847870636,LAm_2
+4B_P1_run3_c10,4B,P1,3,10,054af873918402b2,,9546,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P1_run4_c1,4B,P1,4,1,e28534048b805bd3,,10303,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.0396889158012,LAm_2
+4B_P1_run4_c2,4B,P1,4,2,a6ff4a648a930e34,,9842,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run4_c3,4B,P1,4,3,7c8b8986785fbf96,,10443,stop,True,True,True,True,False,False,False,detects,no training mutant detected,500.41774279185563,
+4B_P1_run4_c4,4B,P1,4,4,ebe0b93a4f9e2769,,10643,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run4_c5,4B,P1,4,5,d41436ebad27813a,,9464,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+4B_P1_run4_c6,4B,P1,4,6,e8a65b6ab1897e8c,,8803,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run4_c7,4B,P1,4,7,b8b7c425bb6b5905,,1962,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+4B_P1_run4_c8,4B,P1,4,8,ce17a0a2409f0469,,8730,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+4B_P1_run4_c9,4B,P1,4,9,5b829244b1a09fbe,,10169,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+4B_P1_run4_c10,4B,P1,4,10,5f4277ff9aa31f48,,7449,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run5_c1,4B,P1,5,1,c8506e483aac50b0,,8391,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0036499999997177,
+4B_P1_run5_c2,4B,P1,5,2,78435e332d14b5b9,,6550,stop,True,True,True,True,True,True,True,,,200.1065641913522,LAm_8
+4B_P1_run5_c3,4B,P1,5,3,ac1477153e3bd7da,,8455,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1000.8439405939644,
+4B_P1_run5_c4,4B,P1,5,4,e94fd65b3ca602ae,,9879,stop,True,False,False,False,False,False,False,executes,TypeError: object of type 'Trace' has no len(),,
+4B_P1_run5_c5,4B,P1,5,5,1d9d34041f0816ff,,7981,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P1_run5_c6,4B,P1,5,6,6f917c1ff04ad95e,,11077,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P1_run5_c7,4B,P1,5,7,f6c221c4b46296c5,,10103,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1000210.6412048504,
+4B_P1_run5_c8,4B,P1,5,8,1508812e25b13530,,11546,stop,True,True,True,True,False,False,False,detects,no training mutant detected,999.0028344424442,
+4B_P1_run5_c9,4B,P1,5,9,734bdb1124de3c56,,3759,stop,True,True,True,True,False,False,False,detects,no training mutant detected,2.002140651513148,
+4B_P1_run5_c10,4B,P1,5,10,6f705d3995b9a91b,,8569,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P2_run1_c1,4B,P2,1,1,a44ecc343b763b1f,,10102,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c2,4B,P2,1,2,e552c38552229943,,9452,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c3,4B,P2,1,3,6a866ef6134fb70b,,11873,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0002103342692974,
+4B_P2_run1_c4,4B,P2,1,4,670668652ef2856c,,11333,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c5,4B,P2,1,5,6f9d789fe69daa3d,,11365,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c6,4B,P2,1,6,0041c02e0a3cebd7,,9819,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c7,4B,P2,1,7,c8bd8c850ba5352d,,9631,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P2_run1_c8,4B,P2,1,8,28baf62354a01a3c,,9071,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c9,4B,P2,1,9,1a044ae622a9b25a,,12002,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run1_c10,4B,P2,1,10,617b499de71d9f7e,,9828,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+4B_P2_run2_c1,4B,P2,2,1,972284430e06b186,,7995,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run2_c2,4B,P2,2,2,d769fca3c25d1a1f,,11690,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run2_c3,4B,P2,2,3,48fd0281799cce6f,,12191,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0015531249783065,
+4B_P2_run2_c4,4B,P2,2,4,c76902bd8dda0a0f,,8761,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run2_c5,4B,P2,2,5,252b87f76613d55b,,7639,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run2_c6,4B,P2,2,6,061ee5d4011dc5bd,,12019,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run2_c7,4B,P2,2,7,b2106edbdb356e03,,9171,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.001070325756574,
+4B_P2_run2_c8,4B,P2,2,8,1bfd1b0b11c0f432,,8346,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0009710881790603,
+4B_P2_run2_c9,4B,P2,2,9,d03092a5743da6a6,,10290,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P2_run2_c10,4B,P2,2,10,6fa64749570fc482,,9946,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run3_c1,4B,P2,3,1,4206a032e932c000,,9831,stop,True,True,True,True,True,True,True,,,0.003750000000000652,NS_12
+4B_P2_run3_c2,4B,P2,3,2,f60d53000cb45df5,,9105,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P2_run3_c3,4B,P2,3,3,5014e67526ccc3f0,,15126,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run3_c4,4B,P2,3,4,7db2d9bd28dc8fff,,9587,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P2_run3_c5,4B,P2,3,5,b72d7d628d9d036d,,13249,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run3_c6,4B,P2,3,6,4836a4da783a3f1a,,10372,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run3_c7,4B,P2,3,7,d91b13c7b6888335,,9790,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run3_c8,4B,P2,3,8,87840b10aac276ef,,10485,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run3_c9,4B,P2,3,9,5cbd9ac07f839430,,10751,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0000415232213824,
+4B_P2_run3_c10,4B,P2,3,10,44f3a5167832ef6a,,11659,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P2_run4_c1,4B,P2,4,1,644f954a693a1f33,,7082,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c2,4B,P2,4,2,63c64a3a6dde5fe1,,8862,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c3,4B,P2,4,3,ae5037a5b633b25d,,12418,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0000415232213824,
+4B_P2_run4_c4,4B,P2,4,4,d773b3cc17eedde6,,9309,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c5,4B,P2,4,5,b5577b068b5222f7,,10684,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c6,4B,P2,4,6,cea3cd7c389c7caa,,9738,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.001070325756574,
+4B_P2_run4_c7,4B,P2,4,7,2bafedb19034f028,,8306,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c8,4B,P2,4,8,a015d195084aa73c,,9425,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c9,4B,P2,4,9,dfccf685aee84925,,9515,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run4_c10,4B,P2,4,10,0882fa70febc91ca,,9108,stop,True,True,True,True,True,True,True,,,0.003750000000000652,LAm_2
+4B_P2_run5_c1,4B,P2,5,1,666376cf43333968,,8626,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run5_c2,4B,P2,5,2,ccfb08acff7bb25b,,9166,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P2_run5_c3,4B,P2,5,3,86c778b4079067ce,,8995,stop,True,True,True,False,False,False,False,threshold,SGD did not reach FP = 0 on the training suites in 1000 epochs,,
+4B_P2_run5_c4,4B,P2,5,4,895f489b4a5e1c09,,10307,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run5_c5,4B,P2,5,5,9135a9b12fa3627a,,11208,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run5_c6,4B,P2,5,6,98e12b2d626f64d3,,10808,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P2_run5_c7,4B,P2,5,7,ddf8b5fab56c6f10,,9379,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run5_c8,4B,P2,5,8,8161d7e051a146d5,,1187,stop,True,True,True,True,True,True,True,,,119.03527847621743,LAm_8
+4B_P2_run5_c9,4B,P2,5,9,ec085eb6be68d21f,,9166,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P2_run5_c10,4B,P2,5,10,86eceb08c174f142,,12532,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+4B_P3_run1_c1,4B,P3,1,1,934abf884700e954,,9602,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run1_c2,4B,P3,1,2,e3eda0f900e1d8c7,,10085,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+4B_P3_run1_c3,4B,P3,1,3,96091081883333e5,,9135,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run1_c4,4B,P3,1,4,9ad23773157632a6,,7817,stop,True,True,True,True,True,True,True,,,0.003750000000000652,NS_12
+4B_P3_run1_c5,4B,P3,1,5,1d01f1490091eca4,,10175,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run1_c6,4B,P3,1,6,469ae92f573a8392,,9494,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run1_c7,4B,P3,1,7,f35e97d8415f43f4,,9740,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run1_c8,4B,P3,1,8,,,16384,length,False,False,False,False,False,False,False,extracted,no code block (done_reason=length),,
+4B_P3_run1_c9,4B,P3,1,9,e7b6d2ac480615bb,,9710,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0015531249783065,
+4B_P3_run1_c10,4B,P3,1,10,00454e7021bab7ac,,10738,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run2_c1,4B,P3,2,1,a04911fe3beae7e1,,10959,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0002103342692974,
+4B_P3_run2_c2,4B,P3,2,2,18686cd04114c309,,6929,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+4B_P3_run2_c3,4B,P3,2,3,eccd1d4a26d6248a,,8115,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run2_c4,4B,P3,2,4,2b52f7b17ede86a7,,11180,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P3_run2_c5,4B,P3,2,5,ac1a1efe3b2b0058,,8661,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run2_c6,4B,P3,2,6,2d9b7e419ca311f6,,11762,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run2_c7,4B,P3,2,7,dedb8ddcbdf8a4c3,,9606,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+4B_P3_run2_c8,4B,P3,2,8,ddfbece6d8ec7a7d,,6807,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0014292671322484,
+4B_P3_run2_c9,4B,P3,2,9,b18b8eccd5891c62,,8264,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run2_c10,4B,P3,2,10,2713f0601c8a1198,,10979,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run3_c1,4B,P3,3,1,c0c5fd56198e28d0,,9477,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run3_c2,4B,P3,3,2,a94f38b7b7d763dc,,9430,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+4B_P3_run3_c3,4B,P3,3,3,aa37220abbd7ca55,,9234,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.001070325756574,
+4B_P3_run3_c4,4B,P3,3,4,5b406519c4be7506,,8129,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run3_c5,4B,P3,3,5,0e2e2488a18ab317,,9213,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0002560772919056,
+4B_P3_run3_c6,4B,P3,3,6,baa04904fff59739,,8797,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0039612702505558,
+4B_P3_run3_c7,4B,P3,3,7,a5250221fea8de08,,8188,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run3_c8,4B,P3,3,8,96091081883333e5,4B_P3_run1_c3,12268,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run3_c9,4B,P3,3,9,eee3c4f51c1108be,,10620,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run3_c10,4B,P3,3,10,d505fa5e3ce6a514,,9183,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c1,4B,P3,4,1,5f765127222cd673,,12369,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c2,4B,P3,4,2,1a91132af9a54104,,11304,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c3,4B,P3,4,3,488d6a67802174be,,9396,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c4,4B,P3,4,4,652ed7e91f0ea0a8,,10371,stop,True,True,True,False,False,False,False,threshold,SGD did not reach FP = 0 on the training suites in 1000 epochs,,
+4B_P3_run4_c5,4B,P3,4,5,5305c111010e3ddd,,9870,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c6,4B,P3,4,6,7518c2b4b17e898c,,9398,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c7,4B,P3,4,7,0b4bb8632e962e67,,7655,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c8,4B,P3,4,8,b75016fae6893015,,9865,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c9,4B,P3,4,9,49b3b8c587510c47,,13140,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run4_c10,4B,P3,4,10,3239eb71c15d88ad,,9418,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+4B_P3_run5_c1,4B,P3,5,1,d9da495cae245a43,,9159,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+4B_P3_run5_c2,4B,P3,5,2,8723434ab35f20c7,,10254,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run5_c3,4B,P3,5,3,b01c2c3d1e336a46,,10921,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run5_c4,4B,P3,5,4,d84809123c5bc9c1,,8498,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run5_c5,4B,P3,5,5,af9d5cc9da76140f,,12656,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0000415232213824,
+4B_P3_run5_c6,4B,P3,5,6,7fffc0fe5024e87f,,9457,stop,True,True,True,True,True,True,True,,,0.003750000000000652,NS_12
+4B_P3_run5_c7,4B,P3,5,7,7f93d77a7309c202,,9341,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run5_c8,4B,P3,5,8,608c90cf367c3210,,9308,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run5_c9,4B,P3,5,9,34ace348d3bd73ab,,12701,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+4B_P3_run5_c10,4B,P3,5,10,901a0c2ea4696de4,,11571,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P1_run1_c1,9B,P1,1,1,06643ddcf2b20903,,3260,stop,True,True,True,True,True,True,True,,,0.003750000000000652,NEB_12
+9B_P1_run1_c2,9B,P1,1,2,1bd7038559be0ee9,,1186,stop,True,True,True,True,True,True,True,,,0.19010690929208748,LAm_8
+9B_P1_run1_c3,9B,P1,1,3,1fd0adb6a30b2bbc,,2839,stop,True,True,True,True,True,True,True,,,302.06352610350916,LAm_2
+9B_P1_run1_c4,9B,P1,1,4,a029be63178fb29c,,8306,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P1_run1_c5,9B,P1,1,5,397708b5b6f5ff1e,,2621,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0020665565959637,
+9B_P1_run1_c6,9B,P1,1,6,868117a35c175824,,1081,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P1_run1_c7,9B,P1,1,7,b4bbb4a30614e40c,,2612,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P1_run1_c8,9B,P1,1,8,d895503b44c8e32b,,2887,stop,True,True,True,True,True,True,True,,,0.6043725439780864,LAm_3
+9B_P1_run1_c9,9B,P1,1,9,1eabbe6368c614cd,,1625,stop,True,True,True,True,True,True,True,,,0.23401708925884607,LAm_3
+9B_P1_run1_c10,9B,P1,1,10,e8d291f02184194c,,9732,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+9B_P1_run2_c1,9B,P1,2,1,b229b10f48313833,,969,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.003210079666438,
+9B_P1_run2_c2,9B,P1,2,2,d189bcf729187be1,,7091,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P1_run2_c3,9B,P1,2,3,9f2a570790430a1c,,3476,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P1_run2_c4,9B,P1,2,4,e0011a300ab1abc6,,5526,stop,True,True,True,True,True,True,True,,,0.27021885706669385,LAm_16
+9B_P1_run2_c5,9B,P1,2,5,f16b863507fe185a,,2049,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P1_run2_c6,9B,P1,2,6,2b753c2585de3cf2,,3438,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P1_run2_c7,9B,P1,2,7,c3908efa9454ae8c,,9915,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+9B_P1_run2_c8,9B,P1,2,8,cac8bb4d0bc39800,,703,stop,True,True,True,True,True,True,True,,,338.4711130862682,AFRm_13
+9B_P1_run2_c9,9B,P1,2,9,65541c133bc8143f,,788,stop,True,True,True,True,True,True,True,,,0.6040086596692501,LAm_3
+9B_P1_run2_c10,9B,P1,2,10,b07d76cf8cbadd82,,1192,stop,True,True,True,True,True,True,True,,,0.6123628987118711,LAm_3
+9B_P1_run3_c1,9B,P1,3,1,66bdc4cf864ea395,,3782,stop,True,True,True,True,True,True,True,,,117.04763581807619,LAm_8
+9B_P1_run3_c2,9B,P1,3,2,835bf0d63b817a25,,10340,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P1_run3_c3,9B,P1,3,3,54370acb02c455bc,,790,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (443,) (427,)",,
+9B_P1_run3_c4,9B,P1,3,4,a1d9fdee8bbe457d,,2537,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,96.06441533770922,LAm_8
+9B_P1_run3_c5,9B,P1,3,5,03a214bd235b7549,,3884,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+9B_P1_run3_c6,9B,P1,3,6,c8179787d167398f,,1009,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P1_run3_c7,9B,P1,3,7,07e5daa3aeca7f91,,2976,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P1_run3_c8,9B,P1,3,8,06eee421505657d7,,812,stop,True,True,True,True,True,True,True,,,338.14163836844716,AFRm_13
+9B_P1_run3_c9,9B,P1,3,9,a971b8259bb5610a,,2118,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P1_run3_c10,9B,P1,3,10,f6cbf304cb23a1a3,,2173,stop,True,True,True,True,True,True,True,,,0.6123628987118711,LAm_3
+9B_P1_run4_c1,9B,P1,4,1,9974f96620343949,,6376,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P1_run4_c2,9B,P1,4,2,5d48b0daa018a11b,,2419,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,296.56794220442623,NAI_4
+9B_P1_run4_c3,9B,P1,4,3,b24ac2f964eb52a7,,7802,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+9B_P1_run4_c4,9B,P1,4,4,4d375f7fc68efa31,,1050,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P1_run4_c5,9B,P1,4,5,9b3967723cf2cbcd,,12920,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,99.021860093749,LAm_8
+9B_P1_run4_c6,9B,P1,4,6,973a5dab96e2a02b,,933,stop,True,True,True,True,True,True,True,,,0.6040442298888548,LAm_3
+9B_P1_run4_c7,9B,P1,4,7,b86fcb5b9dc34994,,1098,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0001410895400584,
+9B_P1_run4_c8,9B,P1,4,8,498e3208236b8806,,5825,stop,True,True,True,True,True,True,True,,,0.20402801653431413,NAI_14
+9B_P1_run4_c9,9B,P1,4,9,de30c37493bcc48a,,9261,stop,True,True,True,True,True,True,True,,,100.03607234913157,LAm_8
+9B_P1_run4_c10,9B,P1,4,10,1df463f30bdbfb63,,2555,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (500,) (442,)",,
+9B_P1_run5_c1,9B,P1,5,1,47a2c415bb63a622,,7313,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,298.03038674018563,LAm_2
+9B_P1_run5_c2,9B,P1,5,2,2a6b8b9561a89c8c,,2308,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P1_run5_c3,9B,P1,5,3,a58bf67b0cd0a140,,2171,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P1_run5_c4,9B,P1,5,4,065c1794e04ddc41,,7467,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P1_run5_c5,9B,P1,5,5,05423885483ce22e,,978,stop,True,True,True,True,False,False,False,detects,no training mutant detected,2.000693592136107,
+9B_P1_run5_c6,9B,P1,5,6,8acc0e0295215e2a,,1121,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P1_run5_c7,9B,P1,5,7,40d0f8ca1c0fee4c,,2658,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P1_run5_c8,9B,P1,5,8,fad47a553d02a5a6,,2857,stop,True,True,True,True,True,True,True,,,104.01121414762636,LAm_8
+9B_P1_run5_c9,9B,P1,5,9,e177ac75be8a1a30,,3530,stop,True,True,True,True,True,True,True,,,106.07428672293966,LAm_8
+9B_P1_run5_c10,9B,P1,5,10,84b72a4900061e92,,1760,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0036499999997177,
+9B_P2_run1_c1,9B,P2,1,1,ad9e9a23bf6f7767,,2755,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P2_run1_c2,9B,P2,1,2,2cb54da01f0277d5,,2496,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P2_run1_c3,9B,P2,1,3,851312d545bd29b2,,1521,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+9B_P2_run1_c4,9B,P2,1,4,cb25d992cd0cf73d,,4993,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (443,) (500,)",,
+9B_P2_run1_c5,9B,P2,1,5,1d0097e332e2ab8a,,884,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P2_run1_c6,9B,P2,1,6,7969c261b28fa61f,,4318,stop,True,True,True,True,False,False,False,detects,no training mutant detected,5.005075937730972,
+9B_P2_run1_c7,9B,P2,1,7,1bdb288b337266c8,,3021,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run1_c8,9B,P2,1,8,43aaa83e3472346c,,1213,stop,True,True,True,True,True,True,True,,,0.6081816144544784,NAI_13
+9B_P2_run1_c9,9B,P2,1,9,811011397c302873,,3868,stop,True,True,True,True,True,True,True,,,0.6200408527554461,LAm_3
+9B_P2_run1_c10,9B,P2,1,10,bd8d3554eb543260,,3394,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,0.003750000000000652,LAm_3
+9B_P2_run2_c1,9B,P2,2,1,89194ad7298bb7d5,,2077,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P2_run2_c2,9B,P2,2,2,dbb19b57c35d2787,,1955,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run2_c3,9B,P2,2,3,5042a99f9f795130,,709,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run2_c4,9B,P2,2,4,f637c23316ea1ab5,,880,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (443,) (427,)",,
+9B_P2_run2_c5,9B,P2,2,5,d14af8e4d1aa04fa,,4387,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.003210079666438,
+9B_P2_run2_c6,9B,P2,2,6,34f98b1506aede20,,9812,stop,True,False,False,False,False,False,False,executes,TypeError: object of type 'Trace' has no len(),,
+9B_P2_run2_c7,9B,P2,2,7,18243d5f703b508f,,1215,stop,True,True,True,True,True,True,True,,,344.06172772960286,LAm_2
+9B_P2_run2_c8,9B,P2,2,8,891d0fba183a5d7a,,3136,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P2_run2_c9,9B,P2,2,9,82b997178a6f7095,,8870,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run2_c10,9B,P2,2,10,5d6ed99281c6f532,,2726,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+9B_P2_run3_c1,9B,P2,3,1,0699f4fa318d0f68,,3995,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0000415232213824,
+9B_P2_run3_c2,9B,P2,3,2,6f32a60e24e8809d,,5079,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run3_c3,9B,P2,3,3,5ad11b2b64301090,,4340,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run3_c4,9B,P2,3,4,941e4242c3134e81,,2253,stop,True,True,True,True,True,True,True,,,104.08048057252046,LAm_8
+9B_P2_run3_c5,9B,P2,3,5,419f0638f0de0d0f,,1805,stop,True,True,True,True,True,True,True,,,302.65733410983603,LAm_2
+9B_P2_run3_c6,9B,P2,3,6,88aa82a4372de9c7,,4370,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run3_c7,9B,P2,3,7,cc52f707f2d08eca,,820,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P2_run3_c8,9B,P2,3,8,971883ee13750ff4,,3199,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+9B_P2_run3_c9,9B,P2,3,9,78cff71bd9ac69e5,,905,stop,True,True,False,False,False,False,False,deterministic,follow-up states differ between two identical runs,,
+9B_P2_run3_c10,9B,P2,3,10,f08a86fe96229852,,8713,stop,True,True,True,True,True,True,True,,,330.1981363898422,NAI_4
+9B_P2_run4_c1,9B,P2,4,1,a3daff9aecd8211f,,1087,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P2_run4_c2,9B,P2,4,2,793bcf2d34d43249,,2133,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0032100796664174,
+9B_P2_run4_c3,9B,P2,4,3,b768f78ae122ff84,,2782,stop,True,True,True,True,True,True,True,,,302.06352610350916,LAm_2
+9B_P2_run4_c4,9B,P2,4,4,22acad0b530f9e2e,,1938,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P2_run4_c5,9B,P2,4,5,b4acd749f31faa47,,3998,stop,True,True,True,True,True,True,True,,,95.0534546460337,LAm_8
+9B_P2_run4_c6,9B,P2,4,6,9b444cbd5eebf8f7,,2575,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P2_run4_c7,9B,P2,4,7,14de081dd3de2f8b,,2660,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P2_run4_c8,9B,P2,4,8,c70c6772e883db3e,,3162,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P2_run4_c9,9B,P2,4,9,7236c01fb03585c6,,1061,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P2_run4_c10,9B,P2,4,10,1438313401df8a68,,1056,stop,True,True,True,True,True,True,True,,,0.6162483803879635,LAm_3
+9B_P2_run5_c1,9B,P2,5,1,bb7e960fa5b4bc0e,,3190,stop,True,True,True,True,True,True,True,,,105.0688867130817,LAm_8
+9B_P2_run5_c2,9B,P2,5,2,19b5a73b8b4abe61,,1901,stop,True,False,False,False,False,False,False,executes,mr_api.MRError: score returned inf,,
+9B_P2_run5_c3,9B,P2,5,3,295101e14c399e63,,3223,stop,True,True,True,True,True,True,True,,,102.08412051905802,LAm_8
+9B_P2_run5_c4,9B,P2,5,4,6b8386832ce3c3aa,,1921,stop,True,True,True,True,True,True,True,,,1.0130080783015747,LAm_3
+9B_P2_run5_c5,9B,P2,5,5,caf603a4191c5ad2,,2265,stop,True,True,True,True,True,True,True,,,0.19010690929208748,LAm_8
+9B_P2_run5_c6,9B,P2,5,6,ad5371b69e45e7a5,,837,stop,True,True,True,True,True,True,True,,,0.8012415880403383,LAm_3
+9B_P2_run5_c7,9B,P2,5,7,cc1f5ddb6111025f,,2813,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P2_run5_c8,9B,P2,5,8,d0998aa576b909bc,,2540,stop,True,True,True,True,True,True,True,,,106.05044664149328,LAm_8
+9B_P2_run5_c9,9B,P2,5,9,200e4304a038c3b6,,2623,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P2_run5_c10,9B,P2,5,10,48f16513b68a7cd3,,5557,stop,True,True,True,True,True,True,True,,,95.0534546460337,LAm_8
+9B_P3_run1_c1,9B,P3,1,1,dce5d27bc2981d67,,3453,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.003210079666438,
+9B_P3_run1_c2,9B,P3,1,2,baf25585de281de3,,2321,stop,True,True,True,True,False,False,False,detects,no training mutant detected,0.003750000000000652,
+9B_P3_run1_c3,9B,P3,1,3,d171a5a8ae1f164b,,882,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.003210079666438,
+9B_P3_run1_c4,9B,P3,1,4,d16f982c4401d1e0,,773,stop,True,True,True,True,False,False,False,detects,no training mutant detected,10.006603895319268,
+9B_P3_run1_c5,9B,P3,1,5,5a773e875b4ee7f7,,1063,stop,True,True,True,True,True,True,True,,,310.2366065287743,LAm_2
+9B_P3_run1_c6,9B,P3,1,6,202fdbab463b0f16,,1442,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P3_run1_c7,9B,P3,1,7,a2807387b8413a90,,3892,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0002103342692974,
+9B_P3_run1_c8,9B,P3,1,8,474ac8561e0b1137,,4115,stop,True,True,True,True,True,True,True,,,306.16910303457786,NAI_4
+9B_P3_run1_c9,9B,P3,1,9,11a84d01d8ee6ad7,,708,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P3_run1_c10,9B,P3,1,10,38dbf526273b0af0,,1196,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0005536792605685,
+9B_P3_run2_c1,9B,P3,2,1,48d05635d2e1bfd5,,5452,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P3_run2_c2,9B,P3,2,2,c4004fc97219d395,,4486,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
+9B_P3_run2_c3,9B,P3,2,3,0eec8947a15ff3c4,,1498,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P3_run2_c4,9B,P3,2,4,ee8339fe334693fc,,3130,stop,True,True,True,True,True,True,True,,,306.0443083643874,NAI_4
+9B_P3_run2_c5,9B,P3,2,5,988ca70ab625e5d4,,4425,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0019105345150732,
+9B_P3_run2_c6,9B,P3,2,6,cb50ddbbacfcee22,,1513,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P3_run2_c7,9B,P3,2,7,291735fdaa1708ca,,3407,stop,True,True,True,True,True,True,True,,,0.6040442298888548,LAm_3
+9B_P3_run2_c8,9B,P3,2,8,26c2e1e243540f9d,,4067,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,300.2366215808843,NAI_4
+9B_P3_run2_c9,9B,P3,2,9,5879b81fa0f3ccda,,920,stop,True,True,True,True,True,True,True,,,60.42958606525963,NAI_4
+9B_P3_run2_c10,9B,P3,2,10,4e519f65646743a2,,2234,stop,True,True,True,True,True,True,True,,,153.1261807786424,LAm_8
+9B_P3_run3_c1,9B,P3,3,1,26e4d709e4afd5d8,,4153,stop,True,True,True,True,True,True,True,,,0.6161871589067397,NAI_13
+9B_P3_run3_c2,9B,P3,3,2,108b7ad799334f02,,1350,stop,True,True,True,True,True,True,True,,,0.6041675716581755,NAI_13
+9B_P3_run3_c3,9B,P3,3,3,0a9b6c6806a8b3ed,,841,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P3_run3_c4,9B,P3,3,4,878445328d37f8ac,,11719,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P3_run3_c5,9B,P3,3,5,4bfb2a57d693d5b6,,2125,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P3_run3_c6,9B,P3,3,6,99105d82f3011820,,8188,stop,True,True,True,True,True,True,True,,,0.6123628987118711,LAm_3
+9B_P3_run3_c7,9B,P3,3,7,7c612c5c82a9c4fa,,810,stop,True,True,True,True,True,True,True,,,0.20406433257754356,LAm_3
+9B_P3_run3_c8,9B,P3,3,8,4298f94a9fb8e420,,3527,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (443,) (427,)",,
+9B_P3_run3_c9,9B,P3,3,9,a46db389c2e8ce26,,2613,stop,True,True,True,True,True,True,True,,,3.0022727420172184,AFRm_15
+9B_P3_run3_c10,9B,P3,3,10,92e9950b23da5b21,,4627,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,300.0891966651542,NAI_4
+9B_P3_run4_c1,9B,P3,4,1,8e6f779e3b5f87a2,,2252,stop,True,True,True,True,True,True,True,,,102.08412051905802,LAm_8
+9B_P3_run4_c2,9B,P3,4,2,8cb7b3a5e0c43a08,,5591,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.8004187830765881,LAm_3
+9B_P3_run4_c3,9B,P3,4,3,1628edcd7400cc44,,3367,stop,True,False,False,False,False,False,False,executes,"ValueError: operands could not be broadcast together with shapes (443,) (427,)",,
+9B_P3_run4_c4,9B,P3,4,4,bc07a772721b2bb1,,9672,stop,True,True,True,True,True,True,True,,,119.00891927256579,LAm_8
+9B_P3_run4_c5,9B,P3,4,5,769e49cd791f7cdf,,1565,stop,True,True,True,True,False,False,False,detects,mr_api.MRError: score returned inf,0.003750000000000652,
+9B_P3_run4_c6,9B,P3,4,6,35e9f94cc7548eb6,,844,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P3_run4_c7,9B,P3,4,7,c2dca76a076aa577,,2128,stop,True,True,True,True,True,True,True,,,136.06344596756847,LAm_3
+9B_P3_run4_c8,9B,P3,4,8,0756991f62a63dd7,,1463,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P3_run4_c9,9B,P3,4,9,0ae026ba99adc890,,842,stop,True,True,True,True,True,False,False,no_val_fp,1 false positives on the validation suites,327.60262497172226,AFRm_13
+9B_P3_run4_c10,9B,P3,4,10,11f07501ffa11472,,7879,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P3_run5_c1,9B,P3,5,1,e257803739bc88c1,,3609,stop,True,True,True,True,True,True,True,,,0.003750000000000652,NEB_12
+9B_P3_run5_c2,9B,P3,5,2,bd83d3e76c8c5dd6,,975,stop,True,True,True,True,True,True,True,,,0.6123628987118711,LAm_3
+9B_P3_run5_c3,9B,P3,5,3,4b4cc81159e81c29,,2164,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,0.5922228377873792,LAm_3
+9B_P3_run5_c4,9B,P3,5,4,e36e8ed6655727e2,,3588,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.003210079666438,
+9B_P3_run5_c5,9B,P3,5,5,48f8b1eb3e77f3c9,,2139,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P3_run5_c6,9B,P3,5,6,c4cc011680a8a423,,2437,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,96.06441533770922,LAm_8
+9B_P3_run5_c7,9B,P3,5,7,95a8010fdf25e1f2,,1339,stop,True,True,True,True,True,False,False,no_val_fp,2 false positives on the validation suites,296.05654287267686,LAm_2
+9B_P3_run5_c8,9B,P3,5,8,649702edcc873d6b,,959,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.5006107642153326,
+9B_P3_run5_c9,9B,P3,5,9,b60ee6b63f40ea21,,1468,stop,True,True,True,True,False,False,False,detects,no training mutant detected,1.0006603895318722,
+9B_P3_run5_c10,9B,P3,5,10,08b628db44361671,,2503,stop,True,True,True,True,True,True,True,,,100.0532820956761,LAm_8
