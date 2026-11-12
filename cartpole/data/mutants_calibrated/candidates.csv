@@ -1,0 +1,275 @@
+operator,candidate,params,changed_actions,pct_changed,verdict
+GF,1,{'sigma': 0.02269},167347,11.1649,kept
+GF,2,{'sigma': 0.02269},308033,20.5511,kept
+GF,3,{'sigma': 0.02269},113892,7.5986,kept
+GF,4,{'sigma': 0.02269},197803,13.1969,kept
+GF,5,{'sigma': 0.02269},133199,8.8867,kept
+GF,6,{'sigma': 0.02269},69822,4.6583,kept
+GF,7,{'sigma': 0.02269},163930,10.937,kept
+GF,8,{'sigma': 0.02269},133920,8.9348,kept
+GF,9,{'sigma': 0.02269},116573,7.7774,kept
+GF,10,{'sigma': 0.02269},60167,4.0142,kept
+GF,11,{'sigma': 0.02269},131679,8.7853,kept
+GF,12,{'sigma': 0.02269},318001,21.2162,kept
+GF,13,{'sigma': 0.02269},197026,13.145,kept
+GF,14,{'sigma': 0.02269},176557,11.7794,kept
+GF,15,{'sigma': 0.02269},160672,10.7196,kept
+GF,16,{'sigma': 0.02269},32783,2.1872,kept
+GF,17,{'sigma': 0.02269},69675,4.6485,kept
+GF,18,{'sigma': 0.02269},65134,4.3456,kept
+GF,19,{'sigma': 0.02269},111713,7.4532,kept
+GF,20,{'sigma': 0.02269},165614,11.0493,kept
+WS,1,{'sigma': 0.11562},387624,25.8612,kept
+WS,2,{'sigma': 0.08992},366508,24.4524,kept
+WS,3,{'sigma': 0.03347},210922,14.0722,kept
+WS,4,{'sigma': 0.03058},185109,12.35,kept
+WS,5,{'sigma': 0.14491},338732,22.5993,kept
+WS,6,{'sigma': 0.09073},364437,24.3143,kept
+WS,7,{'sigma': 0.13368},262380,17.5053,kept
+WS,8,{'sigma': 0.15426},390722,26.0679,kept
+WS,9,{'sigma': 0.03214},127680,8.5185,kept
+WS,10,{'sigma': 0.09391},385764,25.7371,kept
+WS,11,{'sigma': 0.13589},333086,22.2226,kept
+WS,12,{'sigma': 0.03055},127499,8.5064,kept
+WS,13,{'sigma': 0.04189},214220,14.2922,kept
+WS,14,{'sigma': 0.06808},192776,12.8615,kept
+WS,15,{'sigma': 0.08693},367170,24.4966,kept
+WS,16,{'sigma': 0.11704},395728,26.4019,kept
+WS,17,{'sigma': 0.12402},367039,24.4879,kept
+WS,18,{'sigma': 0.11929},377210,25.1664,kept
+WS,19,{'sigma': 0.02267},354321,23.6394,kept
+WS,20,{'sigma': 0.05905},236956,15.8091,kept
+NEB,1,{'n_neurons': 36},5468,0.3648,kept
+NEB,2,{'n_neurons': 87},21841,1.4572,kept
+NEB,3,{'n_neurons': 10},0,0.0,no_change
+NEB,4,{'n_neurons': 17},70210,4.6842,kept
+NEB,5,{'n_neurons': 5},26336,1.7571,kept
+NEB,6,{'n_neurons': 80},91381,6.0967,kept
+NEB,7,{'n_neurons': 22},0,0.0,no_change
+NEB,8,{'n_neurons': 12},22824,1.5228,kept
+NEB,9,{'n_neurons': 46},5322,0.3551,kept
+NEB,10,{'n_neurons': 28},63977,4.2684,kept
+NEB,11,{'n_neurons': 16},0,0.0,no_change
+NEB,12,{'n_neurons': 4},0,0.0,no_change
+NEB,13,{'n_neurons': 6},0,0.0,no_change
+NEB,14,{'n_neurons': 5},899,0.06,kept
+NEB,15,{'n_neurons': 8},0,0.0,no_change
+NEB,16,{'n_neurons': 73},103542,6.908,kept
+NEB,17,{'n_neurons': 36},23325,1.5562,kept
+NEB,18,{'n_neurons': 5},0,0.0,no_change
+NEB,19,{'n_neurons': 21},11197,0.747,kept
+NEB,20,{'n_neurons': 12},22762,1.5186,kept
+NEB,21,{'n_neurons': 60},70246,4.6866,kept
+NEB,22,{'n_neurons': 4},0,0.0,no_change
+NEB,23,{'n_neurons': 43},3197,0.2133,kept
+NEB,24,{'n_neurons': 12},0,0.0,no_change
+NEB,25,{'n_neurons': 116},5814,0.3879,kept
+NEB,26,{'n_neurons': 4},408,0.0272,kept
+NEB,27,{'n_neurons': 4},0,0.0,no_change
+NEB,28,{'n_neurons': 104},120566,8.0438,kept
+NEB,29,{'n_neurons': 23},38216,2.5497,kept
+NEB,30,{'n_neurons': 18},0,0.0,no_change
+NEB,31,{'n_neurons': 26},408,0.0272,duplicate_of_NEB_17
+NEB,32,{'n_neurons': 24},24796,1.6543,kept
+NS,1,{'n_pairs': 18},0,0.0,no_change
+NS,2,{'n_pairs': 44},80,0.0053,kept
+NS,3,{'n_pairs': 5},0,0.0,no_change
+NS,4,{'n_pairs': 34},364885,24.3442,kept
+NS,5,{'n_pairs': 15},0,0.0,no_change
+NS,6,{'n_pairs': 15},0,0.0,no_change
+NS,7,{'n_pairs': 8},0,0.0,no_change
+NS,8,{'n_pairs': 47},8117,0.5415,kept
+NS,9,{'n_pairs': 3},0,0.0,no_change
+NS,10,{'n_pairs': 4},0,0.0,no_change
+NS,11,{'n_pairs': 28},8223,0.5486,kept
+NS,12,{'n_pairs': 5},0,0.0,no_change
+NS,13,{'n_pairs': 4},0,0.0,no_change
+NS,14,{'n_pairs': 3},0,0.0,no_change
+NS,15,{'n_pairs': 4},0,0.0,no_change
+NS,16,{'n_pairs': 12},6,0.0004,kept
+NS,17,{'n_pairs': 4},80640,5.3801,kept
+NS,18,{'n_pairs': 51},253479,16.9114,kept
+NS,19,{'n_pairs': 4},25803,1.7215,kept
+NS,20,{'n_pairs': 22},80607,5.3779,kept
+NS,21,{'n_pairs': 56},363996,24.2848,kept
+NS,22,{'n_pairs': 5},0,0.0,no_change
+NS,23,{'n_pairs': 20},364007,24.2856,kept
+NS,24,{'n_pairs': 4},0,0.0,no_change
+NS,25,{'n_pairs': 6},43127,2.8773,kept
+NS,26,{'n_pairs': 2},0,0.0,no_change
+NS,27,{'n_pairs': 5},0,0.0,no_change
+NS,28,{'n_pairs': 36},0,0.0,no_change
+NS,29,{'n_pairs': 3},0,0.0,no_change
+NS,30,{'n_pairs': 3},0,0.0,no_change
+NS,31,{'n_pairs': 21},30307,2.022,kept
+NS,32,{'n_pairs': 4},0,0.0,no_change
+NS,33,{'n_pairs': 5},0,0.0,no_change
+NS,34,{'n_pairs': 3},0,0.0,no_change
+NS,35,{'n_pairs': 37},249847,16.6691,kept
+NS,36,{'n_pairs': 6},0,0.0,no_change
+NS,37,{'n_pairs': 36},12839,0.8566,kept
+NS,38,{'n_pairs': 7},287393,19.1741,kept
+NS,39,{'n_pairs': 4},0,0.0,no_change
+NS,40,{'n_pairs': 30},7,0.0005,kept
+NS,41,{'n_pairs': 13},0,0.0,no_change
+NS,42,{'n_pairs': 59},184299,12.2959,kept
+NS,43,{'n_pairs': 55},210736,14.0597,kept
+NS,44,{'n_pairs': 3},0,0.0,no_change
+NS,45,{'n_pairs': 21},42,0.0028,kept
+NAI,1,{'rows': '367:447'},385999,25.7528,kept
+NAI,2,{'rows': '275:355'},921125,61.455,kept
+NAI,3,{'rows': '220:300'},733296,48.9235,kept
+NAI,4,{'rows': '116:196'},370716,24.7332,kept
+NAI,5,{'rows': '132:212'},369587,24.6579,kept
+NAI,6,{'rows': '17:97'},339276,22.6356,kept
+NAI,7,{'rows': '32:112'},348817,23.2721,kept
+NAI,8,{'rows': '7:87'},377777,25.2043,kept
+NAI,9,{'rows': '75:155'},412658,27.5314,kept
+NAI,10,{'rows': '351:431'},383799,25.606,kept
+NAI,11,{'rows': '280:360'},1013531,67.6201,kept
+NAI,12,{'rows': '394:474'},374843,25.0085,kept
+NAI,13,{'rows': '217:297'},733963,48.968,kept
+NAI,14,{'rows': '262:342'},1114381,74.3485,kept
+NAI,15,{'rows': '419:499'},322207,21.4968,kept
+NAI,16,{'rows': '315:395'},714775,47.6879,kept
+NAI,17,{'rows': '273:353'},773175,51.5842,kept
+NAI,18,{'rows': '234:314'},656247,43.783,kept
+NAI,19,{'rows': '241:321'},694397,46.3283,kept
+NAI,20,{'rows': '403:483'},369253,24.6356,kept
+LD,1,{'rows': '199:321'},213148,14.2207,kept
+LD,2,{'rows': '130:158'},6,0.0004,kept
+LD,3,{'rows': '85:111'},86,0.0057,kept
+LD,4,{'rows': '220:462'},749244,49.9876,kept
+LD,5,{'rows': '388:501'},0,0.0,no_change
+LD,6,{'rows': '303:400'},364814,24.3394,kept
+LD,7,{'rows': '71:326'},213148,14.2207,duplicate_of_LD_1
+LD,8,{'rows': '398:423'},0,0.0,no_change
+LD,9,{'rows': '167:377'},749381,49.9967,constant
+LD,10,{'rows': '12:165'},3513,0.2344,kept
+LD,11,{'rows': '42:81'},1246,0.0831,kept
+LD,12,{'rows': '359:455'},7021,0.4684,kept
+LD,13,{'rows': '221:274'},32261,2.1524,kept
+LD,14,{'rows': '205:232'},0,0.0,no_change
+LD,15,{'rows': '3:37'},2213,0.1476,kept
+LD,16,{'rows': '260:385'},364814,24.3394,duplicate_of_LD_5
+LD,17,{'rows': '304:419'},364814,24.3394,duplicate_of_LD_5
+LD,18,{'rows': '82:380'},749381,49.9967,constant
+LD,19,{'rows': '86:372'},749381,49.9967,constant
+LD,20,{'rows': '265:391'},364814,24.3394,duplicate_of_LD_5
+LD,21,{'rows': '264:402'},364814,24.3394,duplicate_of_LD_5
+LD,22,{'rows': '185:220'},0,0.0,no_change
+LD,23,{'rows': '306:456'},364814,24.3394,duplicate_of_LD_5
+LD,24,{'rows': '241:295'},100961,6.7358,kept
+LD,25,{'rows': '308:392'},364814,24.3394,duplicate_of_LD_5
+LD,26,{'rows': '229:484'},749244,49.9876,duplicate_of_LD_4
+LD,27,{'rows': '304:365'},364814,24.3394,duplicate_of_LD_5
+LD,28,{'rows': '261:317'},137647,9.1834,kept
+LD,29,{'rows': '203:312'},100961,6.7358,duplicate_of_LD_11
+LD,30,{'rows': '151:217'},6,0.0004,duplicate_of_LD_2
+LD,31,{'rows': '75:303'},100961,6.7358,duplicate_of_LD_11
+LD,32,{'rows': '89:207'},92,0.0061,kept
+LD,33,{'rows': '181:212'},0,0.0,no_change
+LD,34,{'rows': '279:456'},364814,24.3394,duplicate_of_LD_5
+LD,35,{'rows': '370:415'},7021,0.4684,duplicate_of_LD_8
+LD,36,{'rows': '424:453'},0,0.0,no_change
+LD,37,{'rows': '261:319'},137647,9.1834,duplicate_of_LD_12
+LD,38,{'rows': '65:142'},86,0.0057,duplicate_of_LD_3
+LD,39,{'rows': '234:415'},749244,49.9876,duplicate_of_LD_4
+LD,40,{'rows': '111:139'},0,0.0,no_change
+LD,41,{'rows': '443:511'},0,0.0,no_change
+LD,42,{'rows': '95:126'},86,0.0057,duplicate_of_LD_3
+LD,43,{'rows': '365:471'},7021,0.4684,duplicate_of_LD_8
+LD,44,{'rows': '113:246'},6,0.0004,duplicate_of_LD_2
+LD,45,{'rows': '357:398'},7021,0.4684,duplicate_of_LD_8
+LD,46,{'rows': '424:486'},0,0.0,no_change
+LD,47,{'rows': '245:277'},32261,2.1524,duplicate_of_LD_9
+LD,48,{'rows': '165:415'},749244,49.9876,duplicate_of_LD_4
+LD,49,{'rows': '207:282'},32261,2.1524,duplicate_of_LD_9
+LD,50,{'rows': '406:493'},0,0.0,no_change
+LD,51,{'rows': '416:488'},0,0.0,no_change
+LD,52,{'rows': '134:430'},749244,49.9876,duplicate_of_LD_4
+LD,53,{'rows': '4:268'},32527,2.1701,kept
+LD,54,{'rows': '160:324'},213148,14.2207,duplicate_of_LD_1
+LD,55,{'rows': '179:265'},31362,2.0924,kept
+LD,56,{'rows': '178:354'},749381,49.9967,constant
+LD,57,{'rows': '124:194'},6,0.0004,duplicate_of_LD_2
+LD,58,{'rows': '269:415'},364814,24.3394,duplicate_of_LD_5
+LD,59,{'rows': '48:301'},100303,6.6919,kept
+LD,60,{'rows': '41:194'},1300,0.0867,kept
+LD,61,{'rows': '175:425'},749244,49.9876,duplicate_of_LD_4
+LD,62,{'rows': '471:497'},0,0.0,no_change
+LD,63,{'rows': '24:238'},3513,0.2344,duplicate_of_LD_6
+LD,64,{'rows': '238:508'},749244,49.9876,duplicate_of_LD_4
+LD,65,{'rows': '246:282'},32261,2.1524,duplicate_of_LD_9
+LD,66,{'rows': '277:505'},364814,24.3394,duplicate_of_LD_5
+LD,67,{'rows': '73:266'},31454,2.0985,kept
+LD,68,{'rows': '224:269'},32261,2.1524,duplicate_of_LD_9
+LD,69,{'rows': '46:229'},1300,0.0867,duplicate_of_LD_17
+LD,70,{'rows': '429:477'},0,0.0,no_change
+LD,71,{'rows': '274:369'},364814,24.3394,duplicate_of_LD_5
+LD,72,{'rows': '115:368'},749381,49.9967,constant
+LD,73,{'rows': '394:422'},0,0.0,no_change
+LD,74,{'rows': '291:406'},364814,24.3394,duplicate_of_LD_5
+LD,75,{'rows': '450:477'},0,0.0,no_change
+LD,76,{'rows': '350:376'},0,0.0,no_change
+LD,77,{'rows': '52:216'},1300,0.0867,duplicate_of_LD_17
+LD,78,{'rows': '133:385'},749244,49.9876,duplicate_of_LD_4
+LD,79,{'rows': '239:268'},32261,2.1524,duplicate_of_LD_9
+LD,80,{'rows': '406:436'},0,0.0,no_change
+LD,81,{'rows': '102:161'},6,0.0004,duplicate_of_LD_2
+LD,82,{'rows': '101:377'},749381,49.9967,constant
+LD,83,{'rows': '313:414'},364814,24.3394,duplicate_of_LD_5
+LD,84,{'rows': '120:166'},6,0.0004,duplicate_of_LD_2
+LD,85,{'rows': '62:289'},32722,2.1831,kept
+LD,86,{'rows': '108:142'},0,0.0,no_change
+LD,87,{'rows': '370:421'},7021,0.4684,duplicate_of_LD_8
+LD,88,{'rows': '242:341'},748570,49.9426,kept
+AFRm,1,{'n_neurons': 100},412100,27.4942,kept
+AFRm,2,{'n_neurons': 100},353941,23.614,kept
+AFRm,3,{'n_neurons': 100},90216,6.019,kept
+AFRm,4,{'n_neurons': 100},315361,21.04,kept
+AFRm,5,{'n_neurons': 100},341767,22.8018,kept
+AFRm,6,{'n_neurons': 100},339440,22.6465,kept
+AFRm,7,{'n_neurons': 100},293017,19.5493,kept
+AFRm,8,{'n_neurons': 100},410719,27.4021,kept
+AFRm,9,{'n_neurons': 100},331627,22.1253,kept
+AFRm,10,{'n_neurons': 100},305905,20.4092,kept
+AFRm,11,{'n_neurons': 100},366277,24.437,kept
+AFRm,12,{'n_neurons': 100},367714,24.5329,kept
+AFRm,13,{'n_neurons': 100},370400,24.7121,kept
+AFRm,14,{'n_neurons': 100},374210,24.9663,kept
+AFRm,15,{'n_neurons': 100},471026,31.4256,kept
+AFRm,16,{'n_neurons': 100},337621,22.5252,kept
+AFRm,17,{'n_neurons': 100},368608,24.5925,kept
+AFRm,18,{'n_neurons': 100},369292,24.6382,kept
+AFRm,19,{'n_neurons': 100},420379,28.0466,kept
+AFRm,20,{'n_neurons': 100},369154,24.629,kept
+LAm,1,{'init': 'pytorch default'},378962,25.2833,kept
+LAm,2,{'init': 'pytorch default'},378184,25.2314,kept
+LAm,3,{'init': 'pytorch default'},1136743,75.8405,kept
+LAm,4,{'init': 'pytorch default'},986742,65.8328,kept
+LAm,5,{'init': 'pytorch default'},1110172,74.0677,kept
+LAm,6,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,7,{'init': 'pytorch default'},775943,51.7688,kept
+LAm,8,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,9,{'init': 'pytorch default'},373827,24.9407,kept
+LAm,10,{'init': 'pytorch default'},742781,49.5564,kept
+LAm,11,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,12,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,13,{'init': 'pytorch default'},356584,23.7903,kept
+LAm,14,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,15,{'init': 'pytorch default'},750780,50.09,kept
+LAm,16,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,17,{'init': 'pytorch default'},1133412,75.6182,kept
+LAm,18,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,19,{'init': 'pytorch default'},749570,50.0093,kept
+LAm,20,{'init': 'pytorch default'},797846,53.2302,kept
+LAm,21,{'init': 'pytorch default'},750004,50.0383,kept
+LAm,22,{'init': 'pytorch default'},734397,48.997,kept
+LAm,23,{'init': 'pytorch default'},1090450,72.7519,kept
+LAm,24,{'init': 'pytorch default'},749480,50.0033,constant
+LAm,25,{'init': 'pytorch default'},413409,27.5815,kept
+LAm,26,{'init': 'pytorch default'},350132,23.3599,kept
+LAm,27,{'init': 'pytorch default'},1125127,75.0655,kept
+LAm,28,{'init': 'pytorch default'},749381,49.9967,constant
+LAm,29,{'init': 'pytorch default'},371497,24.7853,kept

@@ -1,0 +1,161 @@
+operator,index,path,params
+GF,1,GF\mutant_GF_1.pht,{'sigma': 0.02269}
+GF,2,GF\mutant_GF_2.pht,{'sigma': 0.02269}
+GF,3,GF\mutant_GF_3.pht,{'sigma': 0.02269}
+GF,4,GF\mutant_GF_4.pht,{'sigma': 0.02269}
+GF,5,GF\mutant_GF_5.pht,{'sigma': 0.02269}
+GF,6,GF\mutant_GF_6.pht,{'sigma': 0.02269}
+GF,7,GF\mutant_GF_7.pht,{'sigma': 0.02269}
+GF,8,GF\mutant_GF_8.pht,{'sigma': 0.02269}
+GF,9,GF\mutant_GF_9.pht,{'sigma': 0.02269}
+GF,10,GF\mutant_GF_10.pht,{'sigma': 0.02269}
+GF,11,GF\mutant_GF_11.pht,{'sigma': 0.02269}
+GF,12,GF\mutant_GF_12.pht,{'sigma': 0.02269}
+GF,13,GF\mutant_GF_13.pht,{'sigma': 0.02269}
+GF,14,GF\mutant_GF_14.pht,{'sigma': 0.02269}
+GF,15,GF\mutant_GF_15.pht,{'sigma': 0.02269}
+GF,16,GF\mutant_GF_16.pht,{'sigma': 0.02269}
+GF,17,GF\mutant_GF_17.pht,{'sigma': 0.02269}
+GF,18,GF\mutant_GF_18.pht,{'sigma': 0.02269}
+GF,19,GF\mutant_GF_19.pht,{'sigma': 0.02269}
+GF,20,GF\mutant_GF_20.pht,{'sigma': 0.02269}
+WS,1,WS\mutant_WS_1.pht,{'sigma': 0.11562}
+WS,2,WS\mutant_WS_2.pht,{'sigma': 0.08992}
+WS,3,WS\mutant_WS_3.pht,{'sigma': 0.03347}
+WS,4,WS\mutant_WS_4.pht,{'sigma': 0.03058}
+WS,5,WS\mutant_WS_5.pht,{'sigma': 0.14491}
+WS,6,WS\mutant_WS_6.pht,{'sigma': 0.09073}
+WS,7,WS\mutant_WS_7.pht,{'sigma': 0.13368}
+WS,8,WS\mutant_WS_8.pht,{'sigma': 0.15426}
+WS,9,WS\mutant_WS_9.pht,{'sigma': 0.03214}
+WS,10,WS\mutant_WS_10.pht,{'sigma': 0.09391}
+WS,11,WS\mutant_WS_11.pht,{'sigma': 0.13589}
+WS,12,WS\mutant_WS_12.pht,{'sigma': 0.03055}
+WS,13,WS\mutant_WS_13.pht,{'sigma': 0.04189}
+WS,14,WS\mutant_WS_14.pht,{'sigma': 0.06808}
+WS,15,WS\mutant_WS_15.pht,{'sigma': 0.08693}
+WS,16,WS\mutant_WS_16.pht,{'sigma': 0.11704}
+WS,17,WS\mutant_WS_17.pht,{'sigma': 0.12402}
+WS,18,WS\mutant_WS_18.pht,{'sigma': 0.11929}
+WS,19,WS\mutant_WS_19.pht,{'sigma': 0.02267}
+WS,20,WS\mutant_WS_20.pht,{'sigma': 0.05905}
+NEB,1,NEB\mutant_NEB_1.pht,{'n_neurons': 36}
+NEB,2,NEB\mutant_NEB_2.pht,{'n_neurons': 87}
+NEB,3,NEB\mutant_NEB_3.pht,{'n_neurons': 17}
+NEB,4,NEB\mutant_NEB_4.pht,{'n_neurons': 5}
+NEB,5,NEB\mutant_NEB_5.pht,{'n_neurons': 80}
+NEB,6,NEB\mutant_NEB_6.pht,{'n_neurons': 12}
+NEB,7,NEB\mutant_NEB_7.pht,{'n_neurons': 46}
+NEB,8,NEB\mutant_NEB_8.pht,{'n_neurons': 28}
+NEB,9,NEB\mutant_NEB_9.pht,{'n_neurons': 5}
+NEB,10,NEB\mutant_NEB_10.pht,{'n_neurons': 73}
+NEB,11,NEB\mutant_NEB_11.pht,{'n_neurons': 36}
+NEB,12,NEB\mutant_NEB_12.pht,{'n_neurons': 21}
+NEB,13,NEB\mutant_NEB_13.pht,{'n_neurons': 12}
+NEB,14,NEB\mutant_NEB_14.pht,{'n_neurons': 60}
+NEB,15,NEB\mutant_NEB_15.pht,{'n_neurons': 43}
+NEB,16,NEB\mutant_NEB_16.pht,{'n_neurons': 116}
+NEB,17,NEB\mutant_NEB_17.pht,{'n_neurons': 4}
+NEB,18,NEB\mutant_NEB_18.pht,{'n_neurons': 104}
+NEB,19,NEB\mutant_NEB_19.pht,{'n_neurons': 23}
+NEB,20,NEB\mutant_NEB_20.pht,{'n_neurons': 24}
+NS,1,NS\mutant_NS_1.pht,{'n_pairs': 44}
+NS,2,NS\mutant_NS_2.pht,{'n_pairs': 34}
+NS,3,NS\mutant_NS_3.pht,{'n_pairs': 47}
+NS,4,NS\mutant_NS_4.pht,{'n_pairs': 28}
+NS,5,NS\mutant_NS_5.pht,{'n_pairs': 12}
+NS,6,NS\mutant_NS_6.pht,{'n_pairs': 4}
+NS,7,NS\mutant_NS_7.pht,{'n_pairs': 51}
+NS,8,NS\mutant_NS_8.pht,{'n_pairs': 4}
+NS,9,NS\mutant_NS_9.pht,{'n_pairs': 22}
+NS,10,NS\mutant_NS_10.pht,{'n_pairs': 56}
+NS,11,NS\mutant_NS_11.pht,{'n_pairs': 20}
+NS,12,NS\mutant_NS_12.pht,{'n_pairs': 6}
+NS,13,NS\mutant_NS_13.pht,{'n_pairs': 21}
+NS,14,NS\mutant_NS_14.pht,{'n_pairs': 37}
+NS,15,NS\mutant_NS_15.pht,{'n_pairs': 36}
+NS,16,NS\mutant_NS_16.pht,{'n_pairs': 7}
+NS,17,NS\mutant_NS_17.pht,{'n_pairs': 30}
+NS,18,NS\mutant_NS_18.pht,{'n_pairs': 59}
+NS,19,NS\mutant_NS_19.pht,{'n_pairs': 55}
+NS,20,NS\mutant_NS_20.pht,{'n_pairs': 21}
+NAI,1,NAI\mutant_NAI_1.pht,{'rows': '367:447'}
+NAI,2,NAI\mutant_NAI_2.pht,{'rows': '275:355'}
+NAI,3,NAI\mutant_NAI_3.pht,{'rows': '220:300'}
+NAI,4,NAI\mutant_NAI_4.pht,{'rows': '116:196'}
+NAI,5,NAI\mutant_NAI_5.pht,{'rows': '132:212'}
+NAI,6,NAI\mutant_NAI_6.pht,{'rows': '17:97'}
+NAI,7,NAI\mutant_NAI_7.pht,{'rows': '32:112'}
+NAI,8,NAI\mutant_NAI_8.pht,{'rows': '7:87'}
+NAI,9,NAI\mutant_NAI_9.pht,{'rows': '75:155'}
+NAI,10,NAI\mutant_NAI_10.pht,{'rows': '351:431'}
+NAI,11,NAI\mutant_NAI_11.pht,{'rows': '280:360'}
+NAI,12,NAI\mutant_NAI_12.pht,{'rows': '394:474'}
+NAI,13,NAI\mutant_NAI_13.pht,{'rows': '217:297'}
+NAI,14,NAI\mutant_NAI_14.pht,{'rows': '262:342'}
+NAI,15,NAI\mutant_NAI_15.pht,{'rows': '419:499'}
+NAI,16,NAI\mutant_NAI_16.pht,{'rows': '315:395'}
+NAI,17,NAI\mutant_NAI_17.pht,{'rows': '273:353'}
+NAI,18,NAI\mutant_NAI_18.pht,{'rows': '234:314'}
+NAI,19,NAI\mutant_NAI_19.pht,{'rows': '241:321'}
+NAI,20,NAI\mutant_NAI_20.pht,{'rows': '403:483'}
+LD,1,LD\mutant_LD_1.pht,{'rows': '199:321'}
+LD,2,LD\mutant_LD_2.pht,{'rows': '130:158'}
+LD,3,LD\mutant_LD_3.pht,{'rows': '85:111'}
+LD,4,LD\mutant_LD_4.pht,{'rows': '220:462'}
+LD,5,LD\mutant_LD_5.pht,{'rows': '303:400'}
+LD,6,LD\mutant_LD_6.pht,{'rows': '12:165'}
+LD,7,LD\mutant_LD_7.pht,{'rows': '42:81'}
+LD,8,LD\mutant_LD_8.pht,{'rows': '359:455'}
+LD,9,LD\mutant_LD_9.pht,{'rows': '221:274'}
+LD,10,LD\mutant_LD_10.pht,{'rows': '3:37'}
+LD,11,LD\mutant_LD_11.pht,{'rows': '241:295'}
+LD,12,LD\mutant_LD_12.pht,{'rows': '261:317'}
+LD,13,LD\mutant_LD_13.pht,{'rows': '89:207'}
+LD,14,LD\mutant_LD_14.pht,{'rows': '4:268'}
+LD,15,LD\mutant_LD_15.pht,{'rows': '179:265'}
+LD,16,LD\mutant_LD_16.pht,{'rows': '48:301'}
+LD,17,LD\mutant_LD_17.pht,{'rows': '41:194'}
+LD,18,LD\mutant_LD_18.pht,{'rows': '73:266'}
+LD,19,LD\mutant_LD_19.pht,{'rows': '62:289'}
+LD,20,LD\mutant_LD_20.pht,{'rows': '242:341'}
+AFRm,1,AFRm\mutant_AFRm_1.pht,{'n_neurons': 100}
+AFRm,2,AFRm\mutant_AFRm_2.pht,{'n_neurons': 100}
+AFRm,3,AFRm\mutant_AFRm_3.pht,{'n_neurons': 100}
+AFRm,4,AFRm\mutant_AFRm_4.pht,{'n_neurons': 100}
+AFRm,5,AFRm\mutant_AFRm_5.pht,{'n_neurons': 100}
+AFRm,6,AFRm\mutant_AFRm_6.pht,{'n_neurons': 100}
+AFRm,7,AFRm\mutant_AFRm_7.pht,{'n_neurons': 100}
+AFRm,8,AFRm\mutant_AFRm_8.pht,{'n_neurons': 100}
+AFRm,9,AFRm\mutant_AFRm_9.pht,{'n_neurons': 100}
+AFRm,10,AFRm\mutant_AFRm_10.pht,{'n_neurons': 100}
+AFRm,11,AFRm\mutant_AFRm_11.pht,{'n_neurons': 100}
+AFRm,12,AFRm\mutant_AFRm_12.pht,{'n_neurons': 100}
+AFRm,13,AFRm\mutant_AFRm_13.pht,{'n_neurons': 100}
+AFRm,14,AFRm\mutant_AFRm_14.pht,{'n_neurons': 100}
+AFRm,15,AFRm\mutant_AFRm_15.pht,{'n_neurons': 100}
+AFRm,16,AFRm\mutant_AFRm_16.pht,{'n_neurons': 100}
+AFRm,17,AFRm\mutant_AFRm_17.pht,{'n_neurons': 100}
+AFRm,18,AFRm\mutant_AFRm_18.pht,{'n_neurons': 100}
+AFRm,19,AFRm\mutant_AFRm_19.pht,{'n_neurons': 100}
+AFRm,20,AFRm\mutant_AFRm_20.pht,{'n_neurons': 100}
+LAm,1,LAm\mutant_LAm_1.pht,{'init': 'pytorch default'}
+LAm,2,LAm\mutant_LAm_2.pht,{'init': 'pytorch default'}
+LAm,3,LAm\mutant_LAm_3.pht,{'init': 'pytorch default'}
+LAm,4,LAm\mutant_LAm_4.pht,{'init': 'pytorch default'}
+LAm,5,LAm\mutant_LAm_5.pht,{'init': 'pytorch default'}
+LAm,6,LAm\mutant_LAm_6.pht,{'init': 'pytorch default'}
+LAm,7,LAm\mutant_LAm_7.pht,{'init': 'pytorch default'}
+LAm,8,LAm\mutant_LAm_8.pht,{'init': 'pytorch default'}
+LAm,9,LAm\mutant_LAm_9.pht,{'init': 'pytorch default'}
+LAm,10,LAm\mutant_LAm_10.pht,{'init': 'pytorch default'}
+LAm,11,LAm\mutant_LAm_11.pht,{'init': 'pytorch default'}
+LAm,12,LAm\mutant_LAm_12.pht,{'init': 'pytorch default'}
+LAm,13,LAm\mutant_LAm_13.pht,{'init': 'pytorch default'}
+LAm,14,LAm\mutant_LAm_14.pht,{'init': 'pytorch default'}
+LAm,15,LAm\mutant_LAm_15.pht,{'init': 'pytorch default'}
+LAm,16,LAm\mutant_LAm_16.pht,{'init': 'pytorch default'}
+LAm,17,LAm\mutant_LAm_17.pht,{'init': 'pytorch default'}
+LAm,18,LAm\mutant_LAm_18.pht,{'init': 'pytorch default'}
+LAm,19,LAm\mutant_LAm_19.pht,{'init': 'pytorch default'}
+LAm,20,LAm\mutant_LAm_20.pht,{'init': 'pytorch default'}

@@ -1,0 +1,11 @@
+set,n_mrs,mdr_mean,mdr_min,mdr_max,mutants_detected
+nine baselines (RQ2),9,0.975,0.975,0.975,78
+baselines without FP on held-out suites,7,0.5925,0.525,0.7125,65
+all valid LLM MRs,82,0.825,0.6625,0.9875,80
+"LLM MRs, model 2B",6,0.51375,0.45,0.6375,61
+"LLM MRs, model 4B",19,0.5887499999999999,0.4125,0.8625,75
+"LLM MRs, model 9B",57,0.76,0.6125,0.9875,80
+"LLM MRs, prompt P1",30,0.745,0.575,0.9875,80
+"LLM MRs, prompt P2",28,0.6174999999999999,0.4625,0.85,72
+"LLM MRs, prompt P3",24,0.69125,0.575,0.9875,80
+nine baselines + all LLM MRs,91,1.0,1.0,1.0,80

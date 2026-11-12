@@ -9,5 +9,13 @@ data/*
 !data/funnel/
 !data/funnel.csv
 !data/rq1/
+!data/rq2/
+!data/mutants_calibrated/
+data/mutants_calibrated/*
+!data/mutants_calibrated/*.csv
 __pycache__/
 llm/prompts/rendered/
+PROPOSAL_AUDIT.md
+REPORT_NOTES.md
+NEW_MACHINE.md
+STATUS.md

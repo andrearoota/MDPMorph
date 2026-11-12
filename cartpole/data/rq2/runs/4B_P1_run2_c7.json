@@ -1,0 +1,2095 @@
+{
+ "key": "4B_P1_run2_c7",
+ "kind": "llm",
+ "tau": 0.0037500000000006,
+ "name": "Pole angle and angular velocity sign symmetry",
+ "rows": [
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_1",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_8",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "GF_2",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_9",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "WS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_13",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NS_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_15",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.91,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.86,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.91,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.91,
+   "n": 100
+  },
+  {
+   "agent": "NAI_17",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.91,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.86,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.91,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.91,
+   "n": 100
+  },
+  {
+   "agent": "NAI_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_18",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_16",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LD_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LD_20",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_7",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "AFRm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.0,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.98,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.98,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.84,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.97,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.84,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.94,
+   "n": 100
+  },
+  {
+   "agent": "LAm_11",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_4",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_10",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_6",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_12",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.93,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.88,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.92,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.85,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.89,
+   "n": 100
+  },
+  {
+   "agent": "LAm_5",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.9,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 40,
+   "violation_rate": 0.65,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 41,
+   "violation_rate": 0.77,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 42,
+   "violation_rate": 0.66,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 43,
+   "violation_rate": 0.76,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 44,
+   "violation_rate": 0.7,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 45,
+   "violation_rate": 0.68,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 46,
+   "violation_rate": 0.69,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 47,
+   "violation_rate": 0.71,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 48,
+   "violation_rate": 0.69,
+   "n": 100
+  },
+  {
+   "agent": "LAm_19",
+   "mr": "4B_P1_run2_c7",
+   "suite": 49,
+   "violation_rate": 0.73,
+   "n": 100
+  }
+ ],
+ "errors": {
+  "original": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "GF_13": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "GF_18": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "GF_15": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "GF_16": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_11": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_10": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_15": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_20": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_14": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_16": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_18": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "WS_1": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_19": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_17": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_14": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_3": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_7": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_4": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_2": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_18": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_16": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NEB_1": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_7": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_14": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_3": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_5": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_1": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_20": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NS_16": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NAI_8": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NAI_5": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NAI_10": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NAI_3": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NAI_1": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "NAI_12": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LD_2": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LD_3": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LD_9": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LD_13": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LD_17": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LD_12": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_8": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_3": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_6": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_14": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_17": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_16": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "AFRm_12": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LAm_20": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LAm_7": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n",
+  "LAm_1": "Traceback (most recent call last):\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 109, in _worker\n    conn.send((\"ok\", fn(mr, *msg[1:])))\n  File \"C:\\Users\\arota099\\GitHub\\MDPMorph\\cartpole\\analysis\\..\\mr_api.py\", line 91, in apply_score\n    raise MRError(f\"score returned {v}\")\nmr_api.MRError: score returned inf\n"
+ },
+ "fatal": null,
+ "wall_seconds": 397.7,
+ "seconds": 13.73
+}
