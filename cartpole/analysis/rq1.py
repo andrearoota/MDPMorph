@@ -23,9 +23,9 @@ from statsmodels.stats.proportion import proportion_confint
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from common import DATA_DIR  # noqa: E402
+from common import DATA_DIR, STAGES  # noqa: E402
 
-STAGES = ["extracted", "executes", "deterministic", "threshold", "detects", "no_val_fp"]
+CODE_COLS = ("code_A", "code_B", "resolved_code", "note")  # filled in by hand in the coding sheets
 OUT_DIR = os.path.join(DATA_DIR, "rq1")
 
 
@@ -87,15 +87,18 @@ def logit(df: pd.DataFrame) -> str:
     return f"{fit.summary()}\n\nOdds ratios (95% CI, {se}):\n{table.round(4).to_string()}\n"
 
 
+def write_coding_sheet(sheet: pd.DataFrame, path: str):
+    """Write a manual-coding sheet (one row per `id`) with empty CODE_COLS for the two coders, keeping
+    the codes already entered in an existing sheet at `path`."""
+    old = pd.read_csv(path, dtype=str).set_index("id") if os.path.exists(path) else None
+    for col in CODE_COLS:
+        sheet[col] = sheet["id"].map(old[col]).fillna("") if old is not None and col in old else ""
+    sheet.to_csv(path, index=False)
+
+
 def coding_sheet(df: pd.DataFrame, path: str):
     failed = df[~df["valid"]][["id", "model", "prompt", "run", "sample", "fail_stage", "fail_reason"]].copy()
-    for col in ("code_A", "code_B", "resolved_code", "note"):
-        failed[col] = ""
-    if os.path.exists(path):  # keep codes already entered
-        old = pd.read_csv(path, dtype=str).set_index("id")
-        for col in ("code_A", "code_B", "resolved_code", "note"):
-            failed[col] = failed["id"].map(old[col]).fillna("") if col in old else ""
-    failed.to_csv(path, index=False)
+    write_coding_sheet(failed, path)
 
 
 def agreement(path: str) -> str:

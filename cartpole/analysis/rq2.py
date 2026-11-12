@@ -22,9 +22,13 @@ Step 2, analysis, writes to <out>/ (default data/rq2/):
                seconds (transform + score); LLM rows also carry model, prompt, tau, NAME and the candidate evaluated for it
   unions.csv   detection by sets of MRs (nine baselines, FP-free baselines, all LLM MRs, per model and
                prompt, baselines + LLM): MDR of the union per suite, and mutants detected on any suite
-  mutants.csv  per held-out mutant: how many baselines and LLM MRs detect it; hard = no baseline does
+  mutants.csv  per held-out mutant: how many baselines and LLM MRs detect it; hard = at most two baselines
+               do (the proposal's definition); complementarity is reported on them if there are >= 5
   jaccard.csv  per LLM MR: most similar other LLM MR and most similar baseline, by Jaccard similarity of
-               their detected (mutant, suite) pairs; 1.0 means the same detections
+               their detected mutants (the proposal's rule: >= 0.9 is a duplicate), and the same on
+               detected (mutant, suite) pairs as a stricter secondary measure
+  mr_classification.csv  sheet for the manual single-step / multi-step / global classification of each
+               valid LLM MR by both authors (codes already entered are kept on a rerun)
   summary.md   the tables and the two-condition negative rule
 
 A mutant is detected on a suite if any of the suite's pairs violates the MR (as in evaluate.py).
@@ -32,11 +36,9 @@ A mutant is detected on a suite if any of the suite's pairs violates the MR (as 
 
 import argparse
 import json
-import multiprocessing as mp
 import os
 import sys
 import time
-from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -44,13 +46,18 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from common import DATA_DIR  # noqa: E402
-from evaluate import (_safe, baseline_keys, complement_check, detected_mutants, load_thresholds,  # noqa: E402
+from evaluate import (baseline_keys, key_filename, complement_check, detected_mutants, load_thresholds,  # noqa: E402
                       mdr_table, median_baseline_mdr, rq2_baselines, violation_rates)
 from mr_api import MRError, SandboxedMR  # noqa: E402
-from run_mr import BASELINE_DIR, TraceCache, agent_names, load_agent, run, run_agent, suite_range  # noqa: E402
+from rq1 import write_coding_sheet  # noqa: E402
+from run_mr import (CONFIG, TraceCache, agent_names, baseline_mrs, load_agent, run, run_agent,  # noqa: E402
+                    suite_range, worker_pool)
 
 OUT_DIR = os.path.join(DATA_DIR, "rq2")
 MARGIN = 0.1  # condition (1): an LLM MR counts as weaker if its MDR is more than this below the median
+HARD_MAX_BASELINES = 2  # a held-out mutant is hard if at most this many baselines detect it (proposal)
+HARD_MIN_COUNT = 5  # complementarity on hard mutants is reported only with at least this many (proposal)
+DUPLICATE_JACCARD = 0.9  # an LLM MR duplicates another MR at this Jaccard of detected mutants (proposal)
 
 
 # ---------------------------------------------------------------------------------------- evaluation
@@ -67,18 +74,21 @@ def valid_candidates(funnel_csv: str, cand_dir: str) -> pd.DataFrame:
 
 
 def tasks(llm: pd.DataFrame) -> list[dict]:
-    base = [{"key": k, "kind": "baseline", "path": os.path.join(BASELINE_DIR, f"mr{k[2:].replace('.', '_')}.py"),
-             "tau": t} for k, t in load_thresholds(sorted(baseline_keys())).items()]  # all nine are evaluated
+    paths = {m.key: m.path for m in baseline_mrs()}
+    base = [{"key": k, "kind": "baseline", "path": paths[k], "tau": t}
+            for k, t in load_thresholds(sorted(paths)).items()]  # all nine are evaluated
     first = llm[llm["id"] == llm["evaluated_as"]]
     return base + [{"key": r.id, "kind": "llm", "path": r.path, "tau": float(r.tau)} for r in first.itertuples()]
 
 
 def _warm(job):
-    """Simulate and cache one agent's source episodes, so MR workers don't all do it at once."""
-    import torch
-    torch.set_num_threads(1)
-    agent, suites = job
-    run_agent([], load_agent(agent), suites, cache=TraceCache(), agent_key=agent)
+    """Simulate and cache one agent's source episodes, so MR workers don't all do it at once. With
+    `identity`, also its follow-up episodes from unchanged initial states, which MR2, MR4 and MR5 share."""
+    agent, suites, identity = job
+    actor, cache = load_agent(agent), TraceCache()
+    run_agent([], actor, suites, cache=cache, agent_key=agent)
+    if identity:
+        cache.get(agent, actor, suites, "followup", CONFIG["noise_eps"], CONFIG["seed"])
     return agent
 
 
@@ -86,8 +96,7 @@ class Timed:
     """Wraps an MR and adds up the time spent in its own transform and score calls."""
 
     def __init__(self, mr):
-        self.mr, self.key, self.NAME, self.FIXED_TAU = mr, mr.key, mr.NAME, mr.FIXED_TAU
-        self.seconds = 0.0
+        self.mr, self.key, self.seconds = mr, mr.key, 0.0
 
     def _timed(self, fn, *args):
         t = time.perf_counter()
@@ -111,35 +120,29 @@ def evaluate_mr(task: dict) -> dict:
     res = {"key": key, "kind": task["kind"], "tau": tau, "name": None, "rows": [], "errors": {}, "fatal": None}
     cache = TraceCache()
     suites, mutants = suite_range("test"), agent_names("test")
-    mr = None
     try:
         # Baselines run in the sandbox too, so their cost includes the same process overhead as the LLM MRs
-        mr = SandboxedMR(task["path"], key=key)
-        res["name"] = mr.NAME
-        timed = Timed(mr)
-        t = time.time()
-        scores, errors = run([timed], ["original", *mutants], suites, cache=cache)
-        res["wall_seconds"] = round(time.time() - t, 1)
-        res["seconds"] = round(timed.seconds, 2)
-        res["rows"] = violation_rates(scores, {key: tau}, suites)
-        res["errors"] = errors.get(key, {})
-        if task["kind"] == "baseline":
-            train_suites, train_mutants = suite_range("train"), agent_names("train")
-            scores, errors = run([mr], train_mutants, train_suites, cache=cache)
-            det = detected_mutants(violation_rates(scores, {key: tau}, train_suites), train_mutants)
-            res["train_detected"] = sorted(det.get(key, set()))
-            res["train_errors"] = errors.get(key, {})
+        with SandboxedMR(task["path"], key=key) as mr:
+            res["name"] = mr.NAME
+            timed = Timed(mr)
+            t = time.time()
+            scores, errors = run([timed], ["original", *mutants], suites, cache=cache)
+            res["wall_seconds"] = round(time.time() - t, 1)
+            res["seconds"] = round(timed.seconds, 2)
+            res["rows"] = violation_rates(scores, {key: tau}, suites)
+            res["errors"] = errors.get(key, {})
+            if task["kind"] == "baseline":
+                train_suites, train_mutants = suite_range("train"), agent_names("train")
+                scores, errors = run([mr], train_mutants, train_suites, cache=cache)
+                det = detected_mutants(violation_rates(scores, {key: tau}, train_suites), train_mutants)
+                res["train_detected"] = sorted(det.get(key, set()))
+                res["train_errors"] = errors.get(key, {})
     except MRError as e:
         res["fatal"] = str(e)[:300]
-    finally:
-        if mr is not None:
-            mr.close()
     return res
 
 
 def _worker(job):
-    import torch  # one torch thread per worker; parallelism comes from the pool
-    torch.set_num_threads(1)
     task, path = job
     res = evaluate_mr(task)
     with open(path, "w", encoding="utf-8") as f:
@@ -149,16 +152,16 @@ def _worker(job):
 
 def evaluate_all(todo: list[dict], run_dir: str, workers: int):
     os.makedirs(run_dir, exist_ok=True)
-    jobs = [(t, os.path.join(run_dir, _safe(t["key"]) + ".json")) for t in todo]
+    jobs = [(t, os.path.join(run_dir, key_filename(t["key"]))) for t in todo]
     jobs = [j for j in jobs if not os.path.exists(j[1])]
     print(f"{len(todo)} MRs, {len(jobs)} to evaluate", flush=True)
     if not jobs:
         return
-    ctx = mp.get_context("spawn")
-    with ProcessPoolExecutor(workers, mp_context=ctx) as pool:
-        warm = [(a, suite_range("test")) for a in ["original", *agent_names("test")]]
-        if any(j[0]["kind"] == "baseline" for j in jobs):
-            warm += [(a, suite_range("train")) for a in agent_names("train")]
+    baselines = any(j[0]["kind"] == "baseline" for j in jobs)
+    with worker_pool(workers) as pool:
+        warm = [(a, suite_range("test"), baselines) for a in ["original", *agent_names("test")]]
+        if baselines:
+            warm += [(a, suite_range("train"), True) for a in agent_names("train")]
         t = time.time()
         list(pool.map(_warm, warm))
         print(f"source episodes cached in {time.time() - t:.0f}s", flush=True)
@@ -210,15 +213,41 @@ def jaccard(a: np.ndarray, b: np.ndarray) -> float:
 
 
 def nearest(det: dict, llm_keys, base_keys) -> pd.DataFrame:
+    """Per LLM MR: the most similar other LLM MR and baseline by Jaccard similarity of detected mutants
+    (detected = on any suite), and the same on detected (mutant, suite) pairs (`_pairs` columns)."""
+    by_mutant = {k: d.any(axis=1) for k, d in det.items()}
     rows = []
     for k in llm_keys:
-        others = [(jaccard(det[k], det[o]), o) for o in llm_keys if o != k]
-        bases = [(jaccard(det[k], det[b]), b) for b in base_keys]
-        jl, ol = max(others) if others else (None, None)
-        jb, ob = max(bases) if bases else (None, None)
-        rows.append({"mr": k, "nearest_llm": ol, "jaccard_llm": jl, "nearest_baseline": ob, "jaccard_baseline": jb,
-                     "pairs_detected": int(det[k].sum())})
+        row = {"mr": k}
+        for suffix, sets in (("", by_mutant), ("_pairs", det)):
+            for group, keys in (("llm", [o for o in llm_keys if o != k]), ("baseline", base_keys)):
+                j, o = max(((jaccard(sets[k], sets[o]), o) for o in keys), default=(None, None))
+                row[f"nearest_{group}{suffix}"], row[f"jaccard_{group}{suffix}"] = o, j
+        jb = row["jaccard_baseline"]
+        row["duplicates_baseline"] = jb is not None and jb >= DUPLICATE_JACCARD
+        row["mutants_detected"], row["pairs_detected"] = int(by_mutant[k].sum()), int(det[k].sum())
+        rows.append(row)
     return pd.DataFrame(rows)
+
+
+def classification_sheet(llm_rows: pd.DataFrame, det: dict, jac: pd.DataFrame, llm: pd.DataFrame, path: str):
+    """Sheet for the manual classification of each valid LLM MR as single-step, multi-step or global
+    (enter one of: single-step, multi-step, global), by both authors independently (code_A, code_B) and then resolved. Codes already
+    entered are kept when the analysis is rerun. `profile` numbers the groups of MRs with identical
+    held-out detections (1 = largest), so behavioural near-copies can be read together. Agreement:
+    python analysis/rq1.py --agreement <this file>."""
+    groups = llm_rows["evaluated_as"].map(lambda k: det[k].tobytes())
+    rank = {g: i + 1 for i, g in enumerate(groups.value_counts().index)}
+    code_file = dict(zip(llm["id"], llm["path"]))
+    near = jac.set_index("mr")
+    sheet = pd.DataFrame({
+        "id": llm_rows["mr"], "model": llm_rows["model"], "prompt": llm_rows["prompt"], "name": llm_rows["name"],
+        "mdr_mean": llm_rows["mdr_mean"].round(4), "profile": groups.map(rank),
+        "nearest_baseline": llm_rows["evaluated_as"].map(near["nearest_baseline"]),
+        "jaccard_baseline": llm_rows["evaluated_as"].map(near["jaccard_baseline"]).round(3),
+        "file": llm_rows["mr"].map(lambda i: os.path.relpath(code_file[i], os.path.join(DATA_DIR, "..")).replace(os.sep, "/")),
+    }).sort_values(["profile", "id"])
+    write_coding_sheet(sheet, path)
 
 
 def negative_rule(table: dict, train_detected: dict, test_detected: dict, mutants, llm_keys) -> dict:
@@ -240,7 +269,8 @@ def negative_rule(table: dict, train_detected: dict, test_detected: dict, mutant
 def analyse(runs: dict, llm: pd.DataFrame, out: str) -> str:
     suites, mutants = suite_range("test"), agent_names("test")
     base_keys = [k for k, r in runs.items() if r["kind"] == "baseline"]
-    llm_keys = [k for k, r in runs.items() if r["kind"] == "llm" and not r["fatal"] and k in set(llm["evaluated_as"])]
+    evaluated = set(llm["evaluated_as"])
+    llm_keys = [k for k, r in runs.items() if r["kind"] == "llm" and not r["fatal"] and k in evaluated]
     rows = [{**row, "mr": k} for k, r in runs.items() for row in r["rows"]]
     table = mdr_table(rows, mutants) if rows else {}
     det = detection_matrix(rows, base_keys + llm_keys, mutants, suites)
@@ -277,11 +307,12 @@ def analyse(runs: dict, llm: pd.DataFrame, out: str) -> str:
         "baselines": sum(m in test_detected[k] for k in used),
         "llm_mrs": sum(m in test_detected[k] for k in llm_keys),
         "llm_detecting": " ".join(k for k in llm_keys if m in test_detected[k])} for m in mutants])
-    per_mutant["hard"] = per_mutant["baselines"] == 0
+    per_mutant["hard"] = per_mutant["baselines"] <= HARD_MAX_BASELINES
     per_mutant.to_csv(os.path.join(out, "mutants.csv"), index=False)
 
     jac = nearest(det, llm_keys, base_keys)
     jac.to_csv(os.path.join(out, "jaccard.csv"), index=False)
+    classification_sheet(llm_rows, det, jac, llm, os.path.join(out, "mr_classification.csv"))
 
     train_detected = {k: set(runs[k].get("train_detected", [])) for k in base_keys}
     rule = negative_rule(table, train_detected, test_detected, mutants, llm_keys) if used else None
@@ -325,15 +356,30 @@ def summary(per_mr, unions, per_mutant, jac, rule, det, llm_keys, runs) -> str:
             + (" (no valid LLM MR)" if rule["no_valid_llm_mr"] else ""),
         ]
         parts.append("## Negative rule\n\n" + "\n".join(lines))
-    hard = per_mutant[per_mutant["hard"]]
-    parts.append(f"## Hard mutants (missed by all RQ2 baselines on every held-out suite): {len(hard)}\n\n"
+    hard = per_mutant[per_mutant["hard"]].drop(columns=["llm_detecting", "hard"])
+    by_count = ", ".join(f"{n} by {b}" for b, n in hard["baselines"].value_counts().sort_index().items())
+    if len(hard) >= HARD_MIN_COUNT:
+        note = (f"At least {HARD_MIN_COUNT}, so complementarity is also reported on them: "
+                f"{int((hard['llm_mrs'] > 0).sum())} of {len(hard)} are detected by at least one valid LLM MR "
+                f"(fewest: {int(hard['llm_mrs'].min())} LLM MRs, median {hard['llm_mrs'].median():g}).")
+    else:
+        note = f"Fewer than {HARD_MIN_COUNT}, so no conclusion on complementarity is drawn from them."
+    parts.append(f"## Hard mutants (detected by at most {HARD_MAX_BASELINES} RQ2 baselines on the held-out suites): "
+                 f"{len(hard)}" + (f" (detected {by_count} baselines)" if len(hard) else "") + f"\n\n{note}\n\n"
                  + (hard.to_markdown(index=False) if len(hard) else "None."))
     if len(jac):
-        dup_base = jac[jac["jaccard_baseline"] == 1.0]
+        dup = jac[jac["duplicates_baseline"]]
+        dup_pairs = jac[jac["jaccard_baseline_pairs"] >= DUPLICATE_JACCARD]
+        dup_llm = jac[jac["jaccard_llm"] >= DUPLICATE_JACCARD]
+        per_base = ", ".join(f"{n} nearest to {b}" for b, n in dup["nearest_baseline"].value_counts().items())
         parts.append(
-            f"## Duplicates (Jaccard similarity of detected (mutant, suite) pairs)\n\n"
-            f"{len(llm_keys)} distinct LLM code, {profiles} distinct detection profiles; "
-            f"{len(dup_base)} with exactly the detections of a baseline.\n\n" + jac.round(4).to_markdown(index=False))
+            f"## Duplicates (Jaccard similarity >= {DUPLICATE_JACCARD} of detected mutants)\n\n"
+            f"{len(llm_keys)} distinct LLM code, {profiles} distinct detection profiles. "
+            f"**{len(dup)} LLM MRs duplicate a baseline**" + (f" ({per_base})" if len(dup) else "")
+            + f"; {len(dup_llm)} duplicate another LLM MR. On (mutant, suite) pairs, a stricter secondary "
+            f"measure, {len(dup_pairs)} duplicate a baseline"
+            + (f" ({', '.join(dup_pairs['mr'])})" if len(dup_pairs) else "") + ".\n\n"
+            + jac.round(4).to_markdown(index=False))
     cost = per_mr.groupby("kind")["seconds"].describe()[["count", "50%", "min", "max"]].rename(columns={"50%": "median"})
     parts.append("## Execution cost (seconds in transform + score per MR over the held-out evaluation, all in the sandbox)\n\n"
                  + cost.round(1).to_markdown())

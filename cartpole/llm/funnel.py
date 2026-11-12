@@ -27,8 +27,6 @@ import csv
 import glob
 import hashlib
 import json
-import multiprocessing as mp
-from concurrent.futures import ProcessPoolExecutor
 import os
 import sys
 import time
@@ -37,14 +35,15 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from common import DATA_DIR  # noqa: E402
-from mr_api import MRError, SandboxedMR, check_source  # noqa: E402
-from run_mr import CONFIG, FollowupCache, TraceCache, agent_names, load_agent, run_agent, suite_range  # noqa: E402
+from common import DATA_DIR, STAGES  # noqa: E402
+from mr_api import MRError, SandboxedMR  # noqa: E402
+from run_mr import (CONFIG, FollowupCache, TraceCache, agent_names, load_agent, run_agent, suite_range,  # noqa: E402
+                    worker_pool)
 from threshold import train_tau  # noqa: E402
 
 CANDIDATE_DIR = os.path.join(DATA_DIR, "candidates")
 FUNNEL_DIR = os.path.join(DATA_DIR, "funnel")
-STAGES = ["extracted", "executes", "deterministic", "threshold", "detects", "no_val_fp"]
+ID_COLS = ("id", "model", "prompt", "run", "sample", "code_hash", "duplicate_of")  # identify a candidate
 
 
 def normalise(code: str) -> str:
@@ -103,7 +102,7 @@ def mutant_order() -> list[str]:
 def evaluate_candidate(cand: dict) -> dict:
     """Run the funnel on one candidate. Every sandbox process it starts is closed before returning,
     whichever stage fails and whether or not an exception escapes."""
-    res = {k: cand[k] for k in ("id", "model", "prompt", "run", "sample", "code_hash", "duplicate_of")}
+    res = {k: cand[k] for k in ID_COLS}
     res.update({s: False for s in STAGES}, fail_stage=None, fail_reason=None, tau=None,
                detected_mutant=None, mutant_checks=0, seconds={})
     opened: list[SandboxedMR] = []
@@ -142,9 +141,7 @@ def _run_stages(cand: dict, res: dict, opened: list) -> dict:
     seed = CONFIG["seed"]
     t = time.time()
     try:
-        with open(cand["path"], encoding="utf-8") as f:
-            check_source(f.read())
-        mr = _open(cand, opened)
+        mr = _open(cand, opened)  # runs the static check, then loads the module in the sandbox
         fu_first = FollowupCache(seed)
         first = checked(mr, original, [0], "original", fu_first)
     except MRError as e:
@@ -224,13 +221,11 @@ def _run_stages(cand: dict, res: dict, opened: list) -> dict:
 
 
 def _worker(cand):
-    import torch  # one torch thread per worker; parallelism comes from the pool
-    torch.set_num_threads(1)
     out_path = os.path.join(cand["results_dir"], f"{cand['id']}.json")
     try:
         res = evaluate_candidate(cand)
     except Exception as e:  # noqa: BLE001 - a harness error must not stop the whole run
-        res = {k: cand[k] for k in ("id", "model", "prompt", "run", "sample", "code_hash", "duplicate_of")}
+        res = {k: cand[k] for k in ID_COLS}
         res.update({st: False for st in STAGES}, fail_stage="harness_error", fail_reason=f"{type(e).__name__}: {e}"[:300])
     res["valid"] = res["no_val_fp"]
     with open(out_path, "w", encoding="utf-8") as f:
@@ -243,8 +238,7 @@ def write_csv(rows, results, path):
     out = []
     for r in rows:
         src = by_id.get(r["duplicate_of"] or r["id"], {})
-        out.append({**{k: r[k] for k in ("id", "model", "prompt", "run", "sample", "code_hash", "duplicate_of",
-                                          "output_tokens", "done_reason")},
+        out.append({**{k: r[k] for k in (*ID_COLS, "output_tokens", "done_reason")},
                     **{s: src.get(s) for s in STAGES}, "valid": src.get("valid"),
                     "fail_stage": src.get("fail_stage"), "fail_reason": src.get("fail_reason"),
                     "tau": src.get("tau"), "detected_mutant": src.get("detected_mutant")})
@@ -275,8 +269,7 @@ def main():
     run_agent([], load_agent("original"), suite_range("train") + suite_range("validation"),
               cache=TraceCache(), agent_key="original")
 
-    # ProcessPoolExecutor, not mp.Pool: Pool workers are daemonic and can't start the sandbox process
-    with ProcessPoolExecutor(args.workers, mp_context=mp.get_context("spawn")) as pool:
+    with worker_pool(args.workers) as pool:
         for res in pool.map(_worker, todo):
             print(f"{res['id']}: {'VALID' if res['valid'] else 'fail at ' + res['fail_stage']}"
                   f"{'' if res['valid'] else ' - ' + str(res['fail_reason'])}", flush=True)
