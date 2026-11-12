@@ -1,11 +1,6 @@
-import os
-import sys
-
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from threshold import train_tau  # noqa: E402
+from threshold import train_tau
 
 
 def test_no_training_violation_any_scale():

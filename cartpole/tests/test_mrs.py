@@ -1,15 +1,12 @@
 import os
-import sys
 import textwrap
 
 import numpy as np
 import pytest
 import yaml
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from mr_api import MRError, SandboxedMR, check_source  # noqa: E402
-from run_mr import BASELINE_DIR, CONFIG, baseline_mrs, load_agent, run_agent  # noqa: E402
+from mr_api import MRError, SandboxedMR, check_source
+from run_mr import BASELINE_DIR, CONFIG, baseline_mrs, load_agent, run_agent
 
 SUITES = [0]
 

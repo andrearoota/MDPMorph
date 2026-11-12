@@ -1,15 +1,10 @@
 import multiprocessing as mp
-import os
-import sys
 import textwrap
 
 import pytest
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "llm"))
-
-import funnel  # noqa: E402
-from generate import extract_code  # noqa: E402
+import funnel
+from generate import extract_code
 
 CANDIDATES = {
     "syntax": ("def transform(s0, rng) return s0\ndef score(a, b): return 0.0\n", "executes", "syntax"),

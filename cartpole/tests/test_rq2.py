@@ -1,10 +1,5 @@
-import os
-import sys
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-import evaluate  # noqa: E402
-from evaluate import complement_check, median_baseline_mdr  # noqa: E402
+import evaluate
+from evaluate import complement_check, median_baseline_mdr
 
 BASE = ["MR1.1", "MR1.2", "MR1.3", "MR2", "MR3.1", "MR3.2", "MR3.3", "MR4", "MR5"]
 MDR = [0.9, 0.9, 0.9, 0.1, 0.3, 0.4, 0.3, 0.3, 0.5]
@@ -49,7 +44,6 @@ def test_llm_mrs_in_tables_are_not_baselines():
 
 
 def test_rq2_union_jaccard_and_negative_rule():
-    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "analysis"))
     import numpy as np
     import rq2
 

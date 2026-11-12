@@ -1,12 +1,9 @@
 import os
-import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-
-from common import AGENT_DIR, greedy_action, load_actor, make_env  # noqa: E402
-from vec_env import noise_seed, simulate  # noqa: E402
+from common import AGENT_DIR, greedy_action, load_actor, make_env
+from vec_env import noise_seed, simulate
 
 
 def gym_episode(env, actor, init):

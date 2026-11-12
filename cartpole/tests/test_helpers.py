@@ -1,16 +1,12 @@
 import json
 import os
-import sys
 
 import pytest
 import torch
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "llm"))
-
-from generate import write_sample  # noqa: E402
-from pilot import write_noise_eps  # noqa: E402
-from run_mr import TraceCache, fingerprint, load_agent  # noqa: E402
+from generate import write_sample
+from pilot import write_noise_eps
+from run_mr import TraceCache, fingerprint, load_agent
 
 
 def test_trace_cache_keyed_by_weights(tmp_path):
