@@ -10,20 +10,33 @@ MRs, and follow-up episodes are shared by MRs whose transforms give identical st
 
 import csv
 import glob
+import functools
 import hashlib
 import json
+import multiprocessing as mp
 import os
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
+import torch
 import yaml
 
-from common import AGENT_DIR, MUTANT_DIR, REPO_ROOT, SUITE_DIR, load_actor, load_mutant, read_suite
+from common import AGENT_DIR, CALIBRATED_DIR, REPO_ROOT, load_actor, load_mutant, read_suite
 from mr_api import MRError, TrustedMR
 from vec_env import Batch, noise_seed, simulate
 
 CONFIG = yaml.safe_load(open(os.path.join(REPO_ROOT, "cartpole", "config.yaml"), encoding="utf-8"))
 BASELINE_DIR = os.path.join(REPO_ROOT, "cartpole", "baseline_mrs")
-CALIBRATED_DIR = MUTANT_DIR + "_calibrated"
+
+
+def _one_torch_thread():
+    torch.set_num_threads(1)
+
+
+def worker_pool(workers: int) -> ProcessPoolExecutor:
+    """Pool of spawned workers with one torch thread each (parallelism comes from the pool).
+    ProcessPoolExecutor, not mp.Pool: Pool workers are daemonic and can't start the sandbox process."""
+    return ProcessPoolExecutor(workers, mp_context=mp.get_context("spawn"), initializer=_one_torch_thread)
 
 
 def suite_range(name: str) -> list[int]:
@@ -37,12 +50,11 @@ def baseline_mrs() -> list[TrustedMR]:
 
 def agent_names(split: str | None = None) -> list[str]:
     """'original' plus the calibrated mutants, optionally only those of one split (train/test)."""
-    with open(os.path.join(CALIBRATED_DIR, "manifest.csv"), encoding="utf-8") as f:
-        names = [f"{r['operator']}_{r['index']}" for r in csv.DictReader(f)]
     if split is not None:
         with open(os.path.join(CALIBRATED_DIR, "split.json"), encoding="utf-8") as f:
-            names = json.load(f)[split]
-    return names
+            return json.load(f)[split]
+    with open(os.path.join(CALIBRATED_DIR, "manifest.csv"), encoding="utf-8") as f:
+        return [f"{r['operator']}_{r['index']}" for r in csv.DictReader(f)]
 
 
 def load_agent(name: str):
@@ -66,6 +78,7 @@ def fingerprint(actor) -> str:
     return h.hexdigest()[:12]
 
 
+@functools.lru_cache(maxsize=None)
 def suite_fingerprint(suite: int) -> str:
     return hashlib.sha1(np.ascontiguousarray(read_suite(suite)).tobytes()).hexdigest()[:8]
 
@@ -92,9 +105,8 @@ class TraceCache:
             try:
                 with np.load(p) as d:  # indexing reads each array into memory, so they outlive the file
                     batches[s] = Batch(d["states"], d["actions"], d["lengths"])
-            except FileNotFoundError:
-                missing.append(s)
-            except PermissionError:  # Windows: another worker is replacing it; entries are deterministic
+            # PermissionError: on Windows another worker is replacing it; entries are deterministic
+            except (FileNotFoundError, PermissionError):
                 missing.append(s)
         if missing:
             keys = case_keys(missing)
@@ -174,14 +186,14 @@ def run_agent(mrs, actor, suite_ids, eps=None, seed=None, followups: FollowupCac
     return scores, errors
 
 
-def run(mrs, agents, suite_ids, cache: TraceCache | None = None, **kwargs):
+def run(mrs, agents, suite_ids, cache: TraceCache | None = None):
     """({agent: {mr: scores}}, {mr: {agent: error}}) for many agents, sharing the follow-up states
     across agents. An MR that fails on an agent has no scores for it; every failure is returned."""
-    followups = FollowupCache(kwargs.get("seed", CONFIG["seed"]))
+    followups = FollowupCache(CONFIG["seed"])
     out, errors = {}, {}
     for name in agents:
         out[name], err = run_agent(mrs, load_agent(name), suite_ids, followups=followups,
-                                   cache=cache, agent_key=name, **kwargs)
+                                   cache=cache, agent_key=name)
         for mr, e in err.items():
             errors.setdefault(mr, {})[name] = e
     return out, errors

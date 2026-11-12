@@ -1,5 +1,6 @@
 """Shared helpers for the CartPole harness: paths, agent construction, deterministic rollouts."""
 
+import functools
 import os
 import sys
 
@@ -12,6 +13,10 @@ DATA_DIR = os.path.join(REPO_ROOT, "cartpole", "data")
 AGENT_DIR = os.path.join(DATA_DIR, "original_agent")
 SUITE_DIR = os.path.join(DATA_DIR, "test_suites")
 MUTANT_DIR = os.path.join(DATA_DIR, "mutants")
+CALIBRATED_DIR = MUTANT_DIR + "_calibrated"  # the mutant set the study uses (calibrated_mutants.py)
+
+# Funnel stages in order (llm/funnel.py); also the stage columns of data/funnel.csv
+STAGES = ["extracted", "executes", "deterministic", "threshold", "detects", "no_val_fp"]
 
 sys.path.append(os.path.join(REPO_ROOT, "cares_reinforcement_learning"))
 
@@ -111,21 +116,10 @@ def make_env() -> gym.Env:
     return gym.make(TASK)
 
 
-def rollout_from(env: gym.Env, actor: torch.nn.Module, init_state, max_steps: int = 500):
-    """Run one noise-free deterministic episode from a given initial state.
-    Returns (visited states incl. the initial one, episode return)."""
-    env.reset(seed=0)
-    env.unwrapped.state = np.array(init_state, dtype=np.float64)
-    state = np.array(init_state, dtype=np.float32)
-    states, ret = [state], 0.0
-    for _ in range(max_steps):
-        state, reward, terminated, truncated, _ = env.step(greedy_action(actor, state))
-        ret += reward
-        if terminated or truncated:
-            break
-        states.append(state)
-    return states, ret
-
-
+@functools.lru_cache(maxsize=None)
 def read_suite(i: int) -> np.ndarray:
-    return np.loadtxt(os.path.join(SUITE_DIR, f"T{i}.txt"), ndmin=2)
+    """Initial states of suite T<i>, (n_cases, 4). Parsed once per process and returned read-only,
+    because every caller shares the same array."""
+    suite = np.loadtxt(os.path.join(SUITE_DIR, f"T{i}.txt"), ndmin=2)
+    suite.flags.writeable = False
+    return suite

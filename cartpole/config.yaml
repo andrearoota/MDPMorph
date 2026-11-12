@@ -1,7 +1,6 @@
 # Frozen harness parameters (set before any LLM generation; see STATUS.md for provenance)
 seed: 0                 # base seed for transition-noise and transform streams
 noise_eps: 0.003 # bounded transition noise U(-eps, eps); set by pilot.py
-max_steps: 500
 
 # Baseline MRs (reimplemented from MDPMorph [1]); perturbation magnitude <= 0.02 per dimension
 mr1_3:

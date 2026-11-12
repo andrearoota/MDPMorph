@@ -203,6 +203,7 @@ class TrustedMR:
     unique among the nine baselines; give an explicit key for anything else."""
 
     def __init__(self, path: str, key: str | None = None):
+        self.path = path
         self._mr = load_mr(path)
         self.NAME = getattr(self._mr, "NAME", os.path.basename(path))
         self.FIXED_TAU = getattr(self._mr, "FIXED_TAU", None)

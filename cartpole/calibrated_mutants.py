@@ -31,10 +31,10 @@ import numpy as np
 import torch
 
 from cache_states import load_states
-from common import AGENT_DIR, MUTANT_DIR, batch_greedy, load_actor, load_mutant, save_mutant
+from common import AGENT_DIR, CALIBRATED_DIR, batch_greedy, load_actor, load_mutant, save_mutant
 from mutants import B2, HIDDEN, W2, afrm, lam
 
-OUT_DIR = MUTANT_DIR + "_calibrated"
+OUT_DIR = CALIBRATED_DIR
 
 
 def log_uniform_int(rng, lo, hi):

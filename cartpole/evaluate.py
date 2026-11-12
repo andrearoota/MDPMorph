@@ -2,31 +2,26 @@
 
   python evaluate.py split                 # 10 train / 10 held-out mutants per operator (seeded)
   python evaluate.py thresholds            # tau for the nine baselines on the 30 training suites
-  python evaluate.py detect --suites test  # detection on held-out suites x (original + held-out mutants)
 
-A mutant is detected by an MR on a suite if any of the suite's test pairs violates the MR
-(failure rate > 0, as in [1]); MDR on a suite = detected / (total - equivalent), with
-equivalent = 0 because every mutant passed the behaviour check. Results are written as a
-tidy CSV (data/results/<tag>/violations.csv) and in the codebase's per-mutant format
-(data/results/<tag>/<MR>/<agent>_suite<k>.csv with "Violation rate,Input").
+The rest is the library that pilot.py and analysis/rq2.py evaluate with. A mutant is detected by
+an MR on a suite if any of the suite's test pairs violates the MR (failure rate > 0, as in [1]);
+MDR on a suite = detected / (total - equivalent), with equivalent = 0 because every mutant passed
+the behaviour check.
 """
 
 import argparse
-import csv
 import functools
 import json
 import os
 import re
-import time
 
 import numpy as np
 
 from common import DATA_DIR
-from run_mr import CALIBRATED_DIR, CONFIG, agent_names, baseline_mrs, load_agent, run, run_agent, suite_range
+from run_mr import CALIBRATED_DIR, CONFIG, agent_names, baseline_mrs, load_agent, run_agent, suite_range
 from threshold import train_tau
 
 THRESHOLD_DIR = os.path.join(DATA_DIR, "thresholds")
-RESULTS_DIR = os.path.join(DATA_DIR, "results")
 
 
 def make_split(per_half: int = 10, seed: int = 0) -> dict:
@@ -44,18 +39,18 @@ def make_split(per_half: int = 10, seed: int = 0) -> dict:
     return split
 
 
-def _safe(key: str) -> str:
+def safe_filename(key: str) -> str:
     """File or folder name for an MR key (keys can be paths or ids; never create subfolders)."""
     return re.sub(r"[^\w.-]", "_", key)
 
 
-def _key_filename(key: str) -> str:
-    return _safe(key) + ".json"
+def key_filename(key: str) -> str:
+    return safe_filename(key) + ".json"
 
 
-def train_thresholds(mrs, suite_ids=None, lr=None, out_dir=THRESHOLD_DIR) -> dict:
-    """tau per MR from the original agent's scores on the training suites, keyed by mr.key (the
-    unique identifier; NAME is only descriptive and may be missing or duplicated for LLM MRs)."""
+def train_thresholds(mrs, suite_ids=None, lr=None, out_dir=THRESHOLD_DIR) -> tuple[dict, dict]:
+    """({mr.key: tau}, {mr.key: error}) from the original agent's scores on the training suites. The
+    key is the unique identifier; NAME is only descriptive and may be missing or duplicated for LLM MRs."""
     suite_ids = suite_ids or suite_range("train")
     cfg = CONFIG["threshold"]
     scores, errors = run_agent(mrs, load_agent("original"), suite_ids)
@@ -73,7 +68,7 @@ def train_thresholds(mrs, suite_ids=None, lr=None, out_dir=THRESHOLD_DIR) -> dic
             res["lr"] = rate
         res["training_fp_rate"] = float(np.mean(s > res["tau"]))
         taus[mr.key] = res["tau"]
-        with open(os.path.join(out_dir, _key_filename(mr.key)), "w", encoding="utf-8") as f:
+        with open(os.path.join(out_dir, key_filename(mr.key)), "w", encoding="utf-8") as f:
             json.dump(res, f, indent=1)
     return taus, errors
 
@@ -81,7 +76,7 @@ def train_thresholds(mrs, suite_ids=None, lr=None, out_dir=THRESHOLD_DIR) -> dic
 def load_thresholds(keys, in_dir=THRESHOLD_DIR) -> dict:
     out = {}
     for k in keys:
-        with open(os.path.join(in_dir, _key_filename(k)), encoding="utf-8") as f:
+        with open(os.path.join(in_dir, key_filename(k)), encoding="utf-8") as f:
             out[k] = json.load(f)["tau"]
     return out
 
@@ -98,28 +93,15 @@ def violation_rates(scores: dict, taus: dict, suite_ids) -> list[dict]:
     return rows
 
 
-def write_results(rows, tag: str):
-    out = os.path.join(RESULTS_DIR, tag)
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "violations.csv"), "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    for r in rows:  # codebase format, one file per (MR, agent, suite)
-        d = os.path.join(out, _safe(r["mr"]))
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, f"{r['agent']}_suite{r['suite']}.csv"), "w", newline="", encoding="utf-8") as f:
-            csv.writer(f).writerows([["Violation rate", "Input"], [r["violation_rate"], r["n"]]])
-    return out
-
-
 def mdr_table(rows, mutants) -> dict:
     """Per MR: MDR per suite (mean / min / max) and FP rate on the original agent. A (mutant, suite)
     without results (the MR raised on that agent, see run() errors) counts as not detected and is
     reported in `missing`, so it is visible instead of crashing or vanishing."""
+    by_mr = {}
+    for r in rows:
+        by_mr.setdefault(r["mr"], []).append(r)
     out = {}
-    for mr in dict.fromkeys(r["mr"] for r in rows):
-        sub = [r for r in rows if r["mr"] == mr]
+    for mr, sub in by_mr.items():
         suites = sorted({r["suite"] for r in sub})
         det = {(r["agent"], r["suite"]): r["violation_rate"] > 0 for r in sub}
         per_suite = [np.mean([det.get((m, s), False) for m in mutants]) for s in suites]
@@ -179,9 +161,7 @@ def detected_mutants(rows, mutants) -> dict:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=["split", "thresholds", "detect"])
-    parser.add_argument("--suites", default="test", choices=["train", "validation", "test"])
-    parser.add_argument("--mutants", default="test", choices=["train", "test"])
+    parser.add_argument("command", choices=["split", "thresholds"])
     args = parser.parse_args()
 
     if args.command == "split":
@@ -189,36 +169,12 @@ def main():
         print(f"split: {len(split['train'])} train / {len(split['test'])} held-out mutants")
         return
 
-    mrs = baseline_mrs()
-    if args.command == "thresholds":
-        taus, errors = train_thresholds(mrs)
-        for n, t in taus.items():
-            with open(os.path.join(THRESHOLD_DIR, _key_filename(n)), encoding="utf-8") as f:
-                res = json.load(f)
-            print(f"{n:6s} tau {t:10.4f}  training FP rate {res['training_fp_rate']:.4f}  "
-                  f"epochs {res.get('epochs', '-')}  converged {res.get('converged', '-')}")
-        return
-
-    suite_ids = suite_range(args.suites)
-    mutants = agent_names(args.mutants)
-    taus = load_thresholds([m.key for m in mrs])
-    t = time.time()
-    scores, errors = run(mrs, ["original", *mutants], suite_ids)
-    rows = violation_rates(scores, taus, suite_ids)
-    out = write_results(rows, f"baseline_{args.suites}_{args.mutants}")
-    print(f"{len(mutants)} mutants x {len(suite_ids)} suites in {time.time() - t:.0f}s -> {out}")
-    with open(os.path.join(out, "errors.json"), "w", encoding="utf-8") as f:
-        json.dump(errors, f, indent=1)
-    for mr, by_agent in errors.items():
-        print(f"WARNING {mr} failed on {len(by_agent)} agents (first: {next(iter(by_agent))}: "
-              f"{next(iter(by_agent.values()))[:120]}); see errors.json")
-    table = mdr_table(rows, mutants)
-    with open(os.path.join(out, "mdr.json"), "w", encoding="utf-8") as f:
-        json.dump(table, f, indent=1)
-    for mr, v in table.items():
-        print(f"{mr:6s} MDR {v['mdr_mean']:.3f} [{v['mdr_min']:.3f}, {v['mdr_max']:.3f}]  "
-              f"FP rate {v['fp_rate']:.4f} ({v['fp_suites']} suites)"
-              + (f"  {v['missing']} mutant-suite results missing" if v["missing"] else ""))
+    taus, _ = train_thresholds(baseline_mrs())
+    for n, t in taus.items():
+        with open(os.path.join(THRESHOLD_DIR, key_filename(n)), encoding="utf-8") as f:
+            res = json.load(f)
+        print(f"{n:6s} tau {t:10.4f}  training FP rate {res['training_fp_rate']:.4f}  "
+              f"epochs {res.get('epochs', '-')}  converged {res.get('converged', '-')}")
 
 
 if __name__ == "__main__":
