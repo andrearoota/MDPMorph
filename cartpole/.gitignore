@@ -13,6 +13,7 @@ data/*
 !data/mutants_calibrated/
 data/mutants_calibrated/*
 !data/mutants_calibrated/*.csv
+!data/mutants_calibrated/split.json
 __pycache__/
 llm/prompts/rendered/
 PROPOSAL_AUDIT.md
