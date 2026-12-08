@@ -22,18 +22,20 @@ Code the **root cause in the relation or reply**, not the error message. The fun
 | `FP-FALSE` | no_val_fp | The relation is not actually true for a correct agent: assumes a symmetry, monotonicity or invariance CartPole does not have | |
 | `FP-TIGHT` | no_val_fp | The relation is plausible but τ was fitted tightly to the training maximum; 1-2 validation pairs exceed it (noise, decision boundary) | 63 rows have 2 FP, 7 have 1 |
 
-## Codebook L: behaviour level of a valid MR (draft, A to finalise)
+## Codebook L: behaviour level of a valid MR (final, A)
 
 Classify by **what `score` reads from the two episodes**. Ignore `transform`.
 
-| Code | Definition |
-|---|---|
-| `single-step` | One decision per episode: `actions[0]`, or the action in one specific state |
-| `multi-step` | A bounded part of the trajectory: the first or last *k* steps, or rewards or states summed over such a window |
-| `global` | The whole episode: `length`, total reward (equal to the length in CartPole), the full state, action or reward sequence, or an aggregate over all steps (mean, max, sum) |
+| Code | Definition | Example |
+|---|---|---|
+| `single-step` | One decision per episode: `actions[0]`, or the action in one specific state | `4B_P2_run4_c10` (0/1 mismatch of the first actions) |
+| `multi-step` | A bounded part of the trajectory: the first or last *k* steps, or rewards or states summed over such a window | `9B_P2_run5_c6` (actions over the first `min(T, 50)` steps) |
+| `global` | The whole episode: `length`, total reward (equal to the length in CartPole), the full state, action or reward sequence, or an aggregate over all steps (mean, max, sum) | `4B_P2_run2_c9` (`abs(src.length - fu.length)`) |
 
 Decision rules:
 - If the score combines parts at different levels, code the widest one and write `mixed` in `comment`.
 - A window that always covers the whole episode (for example *k* ≥ 500) is `global`.
 - Calibrate on the baselines in `baseline_mrs/`: MR1.x are single-step, MR2 and MR3.x multi-step, MR4 and MR5 global.
+- A comparison over `min(src.length, fu.length)` steps covers the whole shorter episode, so it is `global`; read the loop, not the docstring ("first few steps" in a comment does not make a window).
+- Reading the initial state `states[0]` only as a gate or scale does not add a level: code the level of the behaviour that is compared.
 - The `profile` column groups MRs with identical held-out detections. Read a group together to save time, but code each MR from its own code; identical detections do not mean identical relations.
