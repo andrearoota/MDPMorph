@@ -1,83 +1,83 @@
 id,model,prompt,name,mdr_mean,profile,nearest_baseline,jaccard_baseline,file,code_A,code_B,resolved_code,note
-4B_P1_run1_c5,4B,P1,StateActionSymmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run1/c5.py,,,,
-4B_P1_run2_c3,4B,P1,Symmetric Episode Length,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run2/c3.py,,,,
-4B_P1_run2_c4,4B,P1,Symmetric State Action Inversion,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run2/c4.py,,,,
-4B_P1_run5_c10,4B,P1,State Sign Inversion Symmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run5/c10.py,,,,
-4B_P1_run5_c2,4B,P1,spatial_reflection_symmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run5/c2.py,,,,
-4B_P1_run5_c6,4B,P1,State Symmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run5/c6.py,,,,
-4B_P2_run2_c9,4B,P2,Symmetry of Episode Length under State Inversion,0.3275,1,MR1.2,0.868,data/candidates/4B/P2/run2/c9.py,,,,
-4B_P2_run5_c2,4B,P2,Symmetric State Length Equality,0.3275,1,MR1.2,0.868,data/candidates/4B/P2/run5/c2.py,,,,
-4B_P2_run5_c6,4B,P2,CartPoleSymmetricEpisodeLength,0.3275,1,MR1.2,0.868,data/candidates/4B/P2/run5/c6.py,,,,
-4B_P3_run1_c2,4B,P3,Symmetric State Episode Length,0.3275,1,MR1.2,0.868,data/candidates/4B/P3/run1/c2.py,,,,
-9B_P1_run3_c6,9B,P1,sign_flip_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P1/run3/c6.py,,,,
-9B_P1_run3_c7,9B,P1,state_negation_length_consistency,0.3275,1,MR1.2,0.868,data/candidates/9B/P1/run3/c7.py,,,,
-9B_P1_run4_c9,9B,P1,CartPoleSymmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P1/run4/c9.py,,,,
-9B_P2_run1_c1,9B,P2,state_sign_flip_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run1/c1.py,,,,
-9B_P2_run4_c4,9B,P2,state_reflection_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run4/c4.py,,,,
-9B_P2_run4_c7,9B,P2,sign_flip_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run4/c7.py,,,,
-9B_P2_run5_c9,9B,P2,sign_flip_episode_length_consistency,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run5/c9.py,,,,
-9B_P3_run2_c2,9B,P3,state_negation_length_consistency,0.3275,1,MR1.2,0.868,data/candidates/9B/P3/run2/c2.py,,,,
-9B_P3_run5_c10,9B,P3,state_negation_episode_length,0.3275,1,MR1.2,0.868,data/candidates/9B/P3/run5/c10.py,,,,
-4B_P2_run3_c1,4B,P2,Policy Stability under Small State Perturbation,0.0,2,MR5,0.0,data/candidates/4B/P2/run3/c1.py,,,,
-4B_P3_run1_c4,4B,P3,Policy Stability under Small Perturbation,0.0,2,MR5,0.0,data/candidates/4B/P3/run1/c4.py,,,,
-4B_P3_run5_c6,4B,P3,Local Action Stability,0.0,2,MR5,0.0,data/candidates/4B/P3/run5/c6.py,,,,
-9B_P1_run1_c1,9B,P1,action_consistency_under_perturbation,0.0,2,MR5,0.0,data/candidates/9B/P1/run1/c1.py,,,,
-9B_P3_run5_c1,9B,P3,small_perturbation_action_consistency,0.0,2,MR5,0.0,data/candidates/9B/P3/run5/c1.py,,,,
-9B_P1_run1_c2,9B,P1,symmetric_state_length,0.3462,3,MR1.2,0.926,data/candidates/9B/P1/run1/c2.py,,,,
-9B_P2_run4_c5,9B,P2,cart_pole_symmetry_consistency,0.3462,3,MR1.2,0.926,data/candidates/9B/P2/run4/c5.py,,,,
-9B_P2_run5_c10,9B,P2,symmetric_state_episode_length_consistency,0.3462,3,MR1.2,0.926,data/candidates/9B/P2/run5/c10.py,,,,
-9B_P2_run5_c5,9B,P2,spatial_reflection_episode_length,0.3462,3,MR1.2,0.926,data/candidates/9B/P2/run5/c5.py,,,,
-9B_P1_run2_c10,9B,P1,action_similarity_under_small_perturbation,0.2425,4,MR4,0.414,data/candidates/9B/P1/run2/c10.py,,,,
-9B_P1_run3_c10,9B,P1,nearby_state_action_smoothness,0.2425,4,MR4,0.414,data/candidates/9B/P1/run3/c10.py,,,,
-9B_P3_run3_c6,9B,P3,action_consistency_with_state_perturbation,0.2425,4,MR4,0.414,data/candidates/9B/P3/run3/c6.py,,,,
-9B_P3_run5_c2,9B,P3,action_consistency_nearby_states,0.2425,4,MR4,0.414,data/candidates/9B/P3/run5/c2.py,,,,
-9B_P2_run5_c3,9B,P2,episode_length_continuity,0.32,5,MR1.2,0.926,data/candidates/9B/P2/run5/c3.py,,,,
-9B_P3_run2_c10,9B,P3,nearby_state_reward_consistency,0.32,5,MR1.2,0.926,data/candidates/9B/P3/run2/c10.py,,,,
-9B_P3_run4_c1,9B,P3,episode_length_consistency,0.32,5,MR1.2,0.926,data/candidates/9B/P3/run4/c1.py,,,,
-9B_P1_run4_c6,9B,P1,spatial_symmetry,0.4475,6,MR1.3,0.652,data/candidates/9B/P1/run4/c6.py,,,,
-9B_P3_run2_c7,9B,P3,reflection_action_symmetry,0.4475,6,MR1.3,0.652,data/candidates/9B/P3/run2/c7.py,,,,
-4B_P1_run2_c1,4B,P1,Symmetric Action Policy,0.02,7,MR3.1,0.217,data/candidates/4B/P1/run2/c1.py,,,,
-9B_P1_run3_c8,9B,P1,state_symmetry_consistency,0.02,7,MR3.1,0.217,data/candidates/9B/P1/run3/c8.py,,,,
-9B_P1_run1_c3,9B,P1,state_mirroring_symmetry,0.1675,8,MR1.3,0.571,data/candidates/9B/P1/run1/c3.py,,,,
-9B_P2_run4_c3,9B,P2,symmetry_action_flip,0.1675,8,MR1.3,0.571,data/candidates/9B/P2/run4/c3.py,,,,
-9B_P2_run5_c8,9B,P2,reward_consistency,0.245,9,MR5,0.912,data/candidates/9B/P2/run5/c8.py,,,,
-9B_P2_run3_c4,9B,P2,reward_consistency,0.2325,10,MR5,0.794,data/candidates/9B/P2/run3/c4.py,,,,
-9B_P2_run3_c5,9B,P2,symmetry_action_flip,0.16,11,MR1.3,0.554,data/candidates/9B/P2/run3/c5.py,,,,
-9B_P2_run3_c10,9B,P2,cart_position_symmetry,0.1475,12,MR5,0.465,data/candidates/9B/P2/run3/c10.py,,,,
-9B_P2_run4_c10,9B,P2,action_consistency_under_cart_position_perturbation,0.2013,13,MR3.1,0.433,data/candidates/9B/P2/run4/c10.py,,,,
-9B_P2_run5_c1,9B,P2,episode_length_stability,0.2375,14,MR5,0.941,data/candidates/9B/P2/run5/c1.py,,,,
-9B_P2_run5_c4,9B,P2,perturbation_stability,0.395,15,MR1.1,1.0,data/candidates/9B/P2/run5/c4.py,,,,
-9B_P2_run5_c6,9B,P2,cart_position_shift_consistency,0.01,16,MR2,0.091,data/candidates/9B/P2/run5/c6.py,,,,
-2B_P1_run4_c7,2B,P1,reduce_pole_angle_magnitude,0.4037,17,MR5,0.54,data/candidates/2B/P1/run4/c7.py,,,,
-9B_P2_run1_c9,9B,P2,CartPositionPerturbation,0.1825,18,MR3.3,0.44,data/candidates/9B/P2/run1/c9.py,,,,
-9B_P3_run1_c5,9B,P3,pole_angle_symmetry,0.14,19,MR5,0.639,data/candidates/9B/P3/run1/c5.py,,,,
-9B_P3_run1_c8,9B,P3,policy_smoothness,0.0425,20,MR4,0.421,data/candidates/9B/P3/run1/c8.py,,,,
-9B_P3_run2_c4,9B,P3,perturbation_action_consistency,0.0288,21,MR3.1,0.318,data/candidates/9B/P3/run2/c4.py,,,,
-9B_P3_run2_c9,9B,P3,small_perturbation_action_consistency,0.0562,22,MR3.3,0.455,data/candidates/9B/P3/run2/c9.py,,,,
-9B_P3_run3_c1,9B,P3,action_consistency_nearby_states,0.1738,23,MR3.3,0.435,data/candidates/9B/P3/run3/c1.py,,,,
-9B_P3_run3_c2,9B,P3,small_perturbation_action_consistency,0.1962,24,MR4,0.429,data/candidates/9B/P3/run3/c2.py,,,,
-9B_P3_run3_c7,9B,P3,perturbation_episode_length_consistency,0.4025,25,MR5,0.542,data/candidates/9B/P3/run3/c7.py,,,,
-9B_P3_run3_c9,9B,P3,policy_stability_under_small_perturbation,0.0425,26,MR1.3,0.14,data/candidates/9B/P3/run3/c9.py,,,,
-9B_P3_run4_c4,9B,P3,cart_position_symmetry,0.21,27,MR5,0.758,data/candidates/9B/P3/run4/c4.py,,,,
-9B_P2_run2_c7,9B,P2,state_negation_action_reversal,0.21,28,MR3.2,0.75,data/candidates/9B/P2/run2/c7.py,,,,
-9B_P1_run4_c8,9B,P1,perturbation_episode_length_consistency,0.3688,29,MR1.1,0.971,data/candidates/9B/P1/run4/c8.py,,,,
-9B_P2_run1_c8,9B,P2,action_consistency_under_small_state_perturbation,0.1912,30,MR3.3,0.522,data/candidates/9B/P2/run1/c8.py,,,,
-9B_P1_run5_c9,9B,P1,perturbation_length_consistency,0.2638,31,MR5,0.75,data/candidates/9B/P1/run5/c9.py,,,,
-2B_P2_run5_c5,2B,P2,TrajectoryRobustness,0.2175,32,MR3.2,0.759,data/candidates/2B/P2/run5/c5.py,,,,
-2B_P3_run2_c1,2B,P3,step_length_consistency,0.2075,33,MR5,0.882,data/candidates/2B/P3/run2/c1.py,,,,
-2B_P3_run2_c3,2B,P3,trajectory_consistency,0.2225,34,MR1.3,0.448,data/candidates/2B/P3/run2/c3.py,,,,
-2B_P3_run3_c7,2B,P3,RobustnessToInitialPerturbation,0.0675,35,MR3.1,0.321,data/candidates/2B/P3/run3/c7.py,,,,
-4B_P1_run2_c2,4B,P1,Symmetry of state inversion,0.1738,36,MR1.2,0.691,data/candidates/4B/P1/run2/c2.py,,,,
-4B_P1_run2_c7,4B,P1,Pole angle and angular velocity sign symmetry,0.1375,37,MR2,1.0,data/candidates/4B/P1/run2/c7.py,,,,
-4B_P1_run3_c9,4B,P1,CartPole Symmetry,0.1375,38,MR3.2,0.613,data/candidates/4B/P1/run3/c9.py,,,,
-4B_P2_run4_c10,4B,P2,Initial Action Stability,0.02,39,MR1.2,0.235,data/candidates/4B/P2/run4/c10.py,,,,
-4B_P2_run5_c8,4B,P2,action_consistency_symmetry,0.21,40,MR3.2,0.769,data/candidates/4B/P2/run5/c8.py,,,,
-9B_P1_run1_c8,9B,P1,symmetry_action_consistency,0.3562,41,MR1.3,0.652,data/candidates/9B/P1/run1/c8.py,,,,
-9B_P1_run1_c9,9B,P1,small_perturbation_episode_length,0.295,42,MR5,0.756,data/candidates/9B/P1/run1/c9.py,,,,
-9B_P1_run2_c4,9B,P1,cart_position_symmetry,0.2425,43,MR5,0.714,data/candidates/9B/P1/run2/c4.py,,,,
-9B_P1_run2_c8,9B,P1,symmetry_action_consistency,0.0175,44,MR3.1,0.217,data/candidates/9B/P1/run2/c8.py,,,,
-9B_P1_run2_c9,9B,P1,small_state_perturbation,0.2663,45,MR3.3,0.467,data/candidates/9B/P1/run2/c9.py,,,,
-9B_P1_run3_c1,9B,P1,perturbation_reward_stability,0.2362,46,MR5,0.769,data/candidates/9B/P1/run3/c1.py,,,,
-2B_P2_run2_c8,2B,P2,trajectory_consistency,0.0763,47,MR3.3,0.588,data/candidates/2B/P2/run2/c8.py,,,,
-9B_P1_run5_c8,9B,P1,reward_consistency,0.2362,48,MR5,0.912,data/candidates/9B/P1/run5/c8.py,,,,
-9B_P3_run4_c7,9B,P3,action_stability_under_small_perturbation,0.0425,49,MR1.3,0.482,data/candidates/9B/P3/run4/c7.py,,,,
+4B_P1_run1_c5,4B,P1,StateActionSymmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run1/c5.py,global,global,global,A: length difference plus per-step mirrored states and actions over whole episode B: mixed: whole-episode parts
+4B_P1_run2_c3,4B,P1,Symmetric Episode Length,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run2/c3.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P1_run2_c4,4B,P1,Symmetric State Action Inversion,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run2/c4.py,global,global,global,A: length difference else full action and reward sequences B: mixed: whole-episode parts
+4B_P1_run5_c10,4B,P1,State Sign Inversion Symmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run5/c10.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P1_run5_c2,4B,P1,spatial_reflection_symmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run5/c2.py,global,global,global,A: length difference plus total reward difference B: whole-episode length/reward/action/state aggregate
+4B_P1_run5_c6,4B,P1,State Symmetry,0.3275,1,MR1.2,0.868,data/candidates/4B/P1/run5/c6.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P2_run2_c9,4B,P2,Symmetry of Episode Length under State Inversion,0.3275,1,MR1.2,0.868,data/candidates/4B/P2/run2/c9.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P2_run5_c2,4B,P2,Symmetric State Length Equality,0.3275,1,MR1.2,0.868,data/candidates/4B/P2/run5/c2.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P2_run5_c6,4B,P2,CartPoleSymmetricEpisodeLength,0.3275,1,MR1.2,0.868,data/candidates/4B/P2/run5/c6.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P3_run1_c2,4B,P3,Symmetric State Episode Length,0.3275,1,MR1.2,0.868,data/candidates/4B/P3/run1/c2.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P1_run3_c6,9B,P1,sign_flip_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P1/run3/c6.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P1_run3_c7,9B,P1,state_negation_length_consistency,0.3275,1,MR1.2,0.868,data/candidates/9B/P1/run3/c7.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P1_run4_c9,9B,P1,CartPoleSymmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P1/run4/c9.py,global,global,global,A: mixed: first-action mirror check plus episode length difference B: mixed: first action plus episode length
+9B_P2_run1_c1,9B,P2,state_sign_flip_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run1/c1.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run4_c4,9B,P2,state_reflection_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run4/c4.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run4_c7,9B,P2,sign_flip_symmetry,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run4/c7.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c9,9B,P2,sign_flip_episode_length_consistency,0.3275,1,MR1.2,0.868,data/candidates/9B/P2/run5/c9.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P3_run2_c2,9B,P3,state_negation_length_consistency,0.3275,1,MR1.2,0.868,data/candidates/9B/P3/run2/c2.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P3_run5_c10,9B,P3,state_negation_episode_length,0.3275,1,MR1.2,0.868,data/candidates/9B/P3/run5/c10.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+4B_P2_run3_c1,4B,P2,Policy Stability under Small State Perturbation,0.0,2,MR5,0.0,data/candidates/4B/P2/run3/c1.py,single-step,single-step,single-step,A: first action mismatch 0/1 B: first-action comparison only
+4B_P3_run1_c4,4B,P3,Policy Stability under Small Perturbation,0.0,2,MR5,0.0,data/candidates/4B/P3/run1/c4.py,single-step,single-step,single-step,A: first action mismatch 0/1 B: first-action comparison only
+4B_P3_run5_c6,4B,P3,Local Action Stability,0.0,2,MR5,0.0,data/candidates/4B/P3/run5/c6.py,single-step,single-step,single-step,A: first action mismatch 0/1 B: first-action comparison only
+9B_P1_run1_c1,9B,P1,action_consistency_under_perturbation,0.0,2,MR5,0.0,data/candidates/9B/P1/run1/c1.py,single-step,single-step,single-step,A: first action mismatch gated on identical initial states B: first-action comparison only
+9B_P3_run5_c1,9B,P3,small_perturbation_action_consistency,0.0,2,MR5,0.0,data/candidates/9B/P3/run5/c1.py,single-step,single-step,single-step,A: absolute difference of first actions B: first-action comparison only
+9B_P1_run1_c2,9B,P1,symmetric_state_length,0.3462,3,MR1.2,0.926,data/candidates/9B/P1/run1/c2.py,global,global,global,A: episode length difference normalised by 500 B: whole-episode length/reward/action/state aggregate
+9B_P2_run4_c5,9B,P2,cart_pole_symmetry_consistency,0.3462,3,MR1.2,0.926,data/candidates/9B/P2/run4/c5.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c10,9B,P2,symmetric_state_episode_length_consistency,0.3462,3,MR1.2,0.926,data/candidates/9B/P2/run5/c10.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c5,9B,P2,spatial_reflection_episode_length,0.3462,3,MR1.2,0.926,data/candidates/9B/P2/run5/c5.py,global,global,global,A: episode length difference normalised by 500 B: whole-episode length/reward/action/state aggregate
+9B_P1_run2_c10,9B,P1,action_similarity_under_small_perturbation,0.2425,4,MR4,0.414,data/candidates/9B/P1/run2/c10.py,global,global,global,A: mean action difference over min length of episodes B: whole-episode length/reward/action/state aggregate
+9B_P1_run3_c10,9B,P1,nearby_state_action_smoothness,0.2425,4,MR4,0.414,data/candidates/9B/P1/run3/c10.py,global,global,global,A: mean action difference over min length of episodes B: whole-episode length/reward/action/state aggregate
+9B_P3_run3_c6,9B,P3,action_consistency_with_state_perturbation,0.2425,4,MR4,0.414,data/candidates/9B/P3/run3/c6.py,global,global,global,A: action mismatch rate over min length of episodes B: whole-episode length/reward/action/state aggregate
+9B_P3_run5_c2,9B,P3,action_consistency_nearby_states,0.2425,4,MR4,0.414,data/candidates/9B/P3/run5/c2.py,global,global,global,A: action disagreement rate over min length of episodes B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c3,9B,P2,episode_length_continuity,0.32,5,MR1.2,0.926,data/candidates/9B/P2/run5/c3.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P3_run2_c10,9B,P3,nearby_state_reward_consistency,0.32,5,MR1.2,0.926,data/candidates/9B/P3/run2/c10.py,global,global,global,A: total reward difference plus length difference B: mixed: whole-episode parts
+9B_P3_run4_c1,9B,P3,episode_length_consistency,0.32,5,MR1.2,0.926,data/candidates/9B/P3/run4/c1.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P1_run4_c6,9B,P1,spatial_symmetry,0.4475,6,MR1.3,0.652,data/candidates/9B/P1/run4/c6.py,global,global,global,A: mirrored action mismatch rate over min length B: whole-episode length/reward/action/state aggregate
+9B_P3_run2_c7,9B,P3,reflection_action_symmetry,0.4475,6,MR1.3,0.652,data/candidates/9B/P3/run2/c7.py,global,global,global,A: equal-action rate over min length (mirror check) B: whole-episode length/reward/action/state aggregate
+4B_P1_run2_c1,4B,P1,Symmetric Action Policy,0.02,7,MR3.1,0.217,data/candidates/4B/P1/run2/c1.py,global,global,global,A: count of action mismatches over min length B: whole-episode length/reward/action/state aggregate
+9B_P1_run3_c8,9B,P1,state_symmetry_consistency,0.02,7,MR3.1,0.217,data/candidates/9B/P1/run3/c8.py,global,global,global,A: count of action mismatches over min length B: whole-episode length/reward/action/state aggregate
+9B_P1_run1_c3,9B,P1,state_mirroring_symmetry,0.1675,8,MR1.3,0.571,data/candidates/9B/P1/run1/c3.py,global,global,global,A: count of non-flipped actions over min length B: whole-episode length/reward/action/state aggregate
+9B_P2_run4_c3,9B,P2,symmetry_action_flip,0.1675,8,MR1.3,0.571,data/candidates/9B/P2/run4/c3.py,global,global,global,A: count of non-flipped actions over min length B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c8,9B,P2,reward_consistency,0.245,9,MR5,0.912,data/candidates/9B/P2/run5/c8.py,global,global,global,A: total reward difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run3_c4,9B,P2,reward_consistency,0.2325,10,MR5,0.794,data/candidates/9B/P2/run3/c4.py,global,global,global,A: total reward difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run3_c5,9B,P2,symmetry_action_flip,0.16,11,MR1.3,0.554,data/candidates/9B/P2/run3/c5.py,global,global,global,A: count of equal actions over full sequences B: whole-episode length/reward/action/state aggregate
+9B_P2_run3_c10,9B,P2,cart_position_symmetry,0.1475,12,MR5,0.465,data/candidates/9B/P2/run3/c10.py,global,global,global,A: count of non-flipped actions over min length B: whole-episode length/reward/action/state aggregate
+9B_P2_run4_c10,9B,P2,action_consistency_under_cart_position_perturbation,0.2013,13,MR3.1,0.433,data/candidates/9B/P2/run4/c10.py,global,global,global,A: mean action difference over min length B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c1,9B,P2,episode_length_stability,0.2375,14,MR5,0.941,data/candidates/9B/P2/run5/c1.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run5_c4,9B,P2,perturbation_stability,0.395,15,MR1.1,1.0,data/candidates/9B/P2/run5/c4.py,global,global,global,A: length diff plus action divergence plus reward diff normalised B: mixed: whole-episode parts
+9B_P2_run5_c6,9B,P2,cart_position_shift_consistency,0.01,16,MR2,0.091,data/candidates/9B/P2/run5/c6.py,multi-step,multi-step,multi-step,A: action mismatch rate over first 50 steps B: actions over first 50 or 5 steps window
+2B_P1_run4_c7,2B,P1,reduce_pole_angle_magnitude,0.4037,17,MR5,0.54,data/candidates/2B/P1/run4/c7.py,global,global,global,A: per-step pole angle comparison across all source states B: whole-episode length/reward/action/state aggregate
+9B_P2_run1_c9,9B,P2,CartPositionPerturbation,0.1825,18,MR3.3,0.44,data/candidates/9B/P2/run1/c9.py,global,global,global,A: mean action difference over min length B: whole-episode length/reward/action/state aggregate
+9B_P3_run1_c5,9B,P3,pole_angle_symmetry,0.14,19,MR5,0.639,data/candidates/9B/P3/run1/c5.py,global,global,global,A: action matches at mirrored pole angles over min length B: whole-episode length/reward/action/state aggregate
+9B_P3_run1_c8,9B,P3,policy_smoothness,0.0425,20,MR4,0.421,data/candidates/9B/P3/run1/c8.py,global,global,global,A: action differences over min length plus length difference B: mixed: whole-episode parts
+9B_P3_run2_c4,9B,P3,perturbation_action_consistency,0.0288,21,MR3.1,0.318,data/candidates/9B/P3/run2/c4.py,global,global,global,A: action differences over min length plus capped length difference B: mixed: whole-episode parts
+9B_P3_run2_c9,9B,P3,small_perturbation_action_consistency,0.0562,22,MR3.3,0.455,data/candidates/9B/P3/run2/c9.py,global,global,global,A: actions summed over min length; 5 only caps divisor B: sum over all min-length steps despite first-5 comment
+9B_P3_run3_c1,9B,P3,action_consistency_nearby_states,0.1738,23,MR3.3,0.435,data/candidates/9B/P3/run3/c1.py,global,global,global,A: action mismatch rate over min length B: whole-episode length/reward/action/state aggregate
+9B_P3_run3_c2,9B,P3,small_perturbation_action_consistency,0.1962,24,MR4,0.429,data/candidates/9B/P3/run3/c2.py,global,global,global,A: action mismatch rate over min length B: whole-episode length/reward/action/state aggregate
+9B_P3_run3_c7,9B,P3,perturbation_episode_length_consistency,0.4025,25,MR5,0.542,data/candidates/9B/P3/run3/c7.py,global,global,global,A: normalised length difference plus short-episode penalty B: whole-episode length/reward/action/state aggregate
+9B_P3_run3_c9,9B,P3,policy_stability_under_small_perturbation,0.0425,26,MR1.3,0.14,data/candidates/9B/P3/run3/c9.py,multi-step,multi-step,multi-step,A: action mismatches over first 5 steps B: actions over first 50 or 5 steps window
+9B_P3_run4_c4,9B,P3,cart_position_symmetry,0.21,27,MR5,0.758,data/candidates/9B/P3/run4/c4.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P2_run2_c7,9B,P2,state_negation_action_reversal,0.21,28,MR3.2,0.75,data/candidates/9B/P2/run2/c7.py,global,global,global,A: length difference plus action mismatches over min length B: mixed: whole-episode parts
+9B_P1_run4_c8,9B,P1,perturbation_episode_length_consistency,0.3688,29,MR1.1,0.971,data/candidates/9B/P1/run4/c8.py,global,global,global,A: length difference relative to longer episode B: whole-episode length/reward/action/state aggregate
+9B_P2_run1_c8,9B,P2,action_consistency_under_small_state_perturbation,0.1912,30,MR3.3,0.522,data/candidates/9B/P2/run1/c8.py,global,global,global,A: action mismatch rate over min length B: whole-episode length/reward/action/state aggregate
+9B_P1_run5_c9,9B,P1,perturbation_length_consistency,0.2638,31,MR5,0.75,data/candidates/9B/P1/run5/c9.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+2B_P2_run5_c5,2B,P2,TrajectoryRobustness,0.2175,32,MR3.2,0.759,data/candidates/2B/P2/run5/c5.py,global,global,global,A: length difference else total reward difference B: mixed: whole-episode parts
+2B_P3_run2_c1,2B,P3,step_length_consistency,0.2075,33,MR5,0.882,data/candidates/2B/P3/run2/c1.py,global,global,global,A: one-sided episode length difference B: whole-episode length/reward/action/state aggregate
+2B_P3_run2_c3,2B,P3,trajectory_consistency,0.2225,34,MR1.3,0.448,data/candidates/2B/P3/run2/c3.py,global,global,global,A: action mismatch rate over min length B: whole-episode length/reward/action/state aggregate
+2B_P3_run3_c7,2B,P3,RobustnessToInitialPerturbation,0.0675,35,MR3.1,0.321,data/candidates/2B/P3/run3/c7.py,global,global,global,A: length check then full action and reward sequence distances B: mixed: whole-episode parts
+4B_P1_run2_c2,4B,P1,Symmetry of state inversion,0.1738,36,MR1.2,0.691,data/candidates/4B/P1/run2/c2.py,global,global,global,A: length difference plus mirrored states and actions over min length B: whole-episode length/reward/action/state aggregate
+4B_P1_run2_c7,4B,P1,Pole angle and angular velocity sign symmetry,0.1375,37,MR2,1.0,data/candidates/4B/P1/run2/c7.py,global,global,global,A: episode length difference with length-based gates B: whole-episode length/reward/action/state aggregate
+4B_P1_run3_c9,4B,P1,CartPole Symmetry,0.1375,38,MR3.2,0.613,data/candidates/4B/P1/run3/c9.py,global,global,global,A: action mismatches over min length plus length penalty B: mixed: whole-episode parts
+4B_P2_run4_c10,4B,P2,Initial Action Stability,0.02,39,MR1.2,0.235,data/candidates/4B/P2/run4/c10.py,single-step,single-step,single-step,A: first action mismatch 0/1 B: first-action comparison only
+4B_P2_run5_c8,4B,P2,action_consistency_symmetry,0.21,40,MR3.2,0.769,data/candidates/4B/P2/run5/c8.py,global,global,global,A: action mismatches over both full sequences or length difference B: whole-episode length/reward/action/state aggregate
+9B_P1_run1_c8,9B,P1,symmetry_action_consistency,0.3562,41,MR1.3,0.652,data/candidates/9B/P1/run1/c8.py,global,global,global,A: non-flipped actions over full sequences per source length B: whole-episode length/reward/action/state aggregate
+9B_P1_run1_c9,9B,P1,small_perturbation_episode_length,0.295,42,MR5,0.756,data/candidates/9B/P1/run1/c9.py,global,global,global,A: length difference relative to source length B: whole-episode length/reward/action/state aggregate
+9B_P1_run2_c4,9B,P1,cart_position_symmetry,0.2425,43,MR5,0.714,data/candidates/9B/P1/run2/c4.py,global,global,global,A: length difference relative to mean length B: whole-episode length/reward/action/state aggregate
+9B_P1_run2_c8,9B,P1,symmetry_action_consistency,0.0175,44,MR3.1,0.217,data/candidates/9B/P1/run2/c8.py,global,global,global,A: count of differing actions over full sequences B: whole-episode length/reward/action/state aggregate
+9B_P1_run2_c9,9B,P1,small_state_perturbation,0.2663,45,MR3.3,0.467,data/candidates/9B/P1/run2/c9.py,global,global,global,A: action mismatch rate over min length despite first-steps docstring B: whole-episode length/reward/action/state aggregate
+9B_P1_run3_c1,9B,P1,perturbation_reward_stability,0.2362,46,MR5,0.769,data/candidates/9B/P1/run3/c1.py,global,global,global,A: total reward difference B: whole-episode length/reward/action/state aggregate
+2B_P2_run2_c8,2B,P2,trajectory_consistency,0.0763,47,MR3.3,0.588,data/candidates/2B/P2/run2/c8.py,global,global,global,A: absolute episode length difference B: whole-episode length/reward/action/state aggregate
+9B_P1_run5_c8,9B,P1,reward_consistency,0.2362,48,MR5,0.912,data/candidates/9B/P1/run5/c8.py,global,global,global,A: total reward difference B: whole-episode length/reward/action/state aggregate
+9B_P3_run4_c7,9B,P3,action_stability_under_small_perturbation,0.0425,49,MR1.3,0.482,data/candidates/9B/P3/run4/c7.py,single-step,single-step,single-step,A: first action difference scaled by initial state distance B: first-action comparison only

@@ -1,8 +1,8 @@
 # Codebooks for the two manual codings
 
-Codebook F is Sogol's Step 1 revision; codebook L is Andrea's. Both are frozen after the pilot review (Step 1 of `CODING_PROTOCOL.md`). Code the `code` column with these names exactly.
+Codebook F is Sogol's Step 1 revision; codebook L is Andrea's. Both are **frozen**: no code may be added or redefined before resolution (Step 3 of `CODING_PROTOCOL.md`). The two-coder pilot was not run; the codebooks were frozen before the second, independent LLM-assisted coding pass. Code the `code` column with these names exactly.
 
-## Codebook F: why an invalid candidate failed (B)
+## Codebook F: why an invalid candidate failed (frozen)
 
 Code the root cause in the relation or reply, not merely the error message. The funnel stage is a guide, not an absolute restriction. Assign one primary code for the observed failure; do not code unrelated latent defects that would arise only at a later stage.
 
@@ -30,7 +30,7 @@ Code the root cause in the relation or reply, not merely the error message. The 
 - FP-FALSE versus FP-TIGHT requires particular calibration because the supplied CSV contains aggregate failure counts, not per-pair traces. Treat ambiguous examples as provisional and discuss the general rule during pilot review.
 - NC-LONG has no confirmed example in the reviewed sample. Keep it provisionally; reconsider only after inspecting evidence and agreeing during pilot review.
 
-## Codebook L: behaviour level of a valid MR (final, A)
+## Codebook L: behaviour level of a valid MR (frozen)
 
 Classify by **what `score` reads from the two episodes**. Ignore `transform`.
 
