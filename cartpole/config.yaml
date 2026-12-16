@@ -1,16 +1,6 @@
-# Frozen harness parameters (set before any LLM generation; see STATUS.md for provenance)
+# Harness parameters, fixed before any LLM generation. Baseline MR parameters live in baseline_mrs/.
 seed: 0                 # base seed for transition-noise and transform streams
 noise_eps: 0.003 # bounded transition noise U(-eps, eps); set by pilot.py
-
-# Baseline MRs (reimplemented from MDPMorph [1]); perturbation magnitude <= 0.02 per dimension
-mr1_3:
-  delta: 0.02           # MR1.1 / MR3.1: s2 = s1 + U(-delta, delta)
-  gamma: [0.02, -0.02, 0.02, -0.02]   # MR1.2 / MR3.2: s2 = s1 + gamma
-  lambda: 1.4           # MR1.3 / MR3.3: s2 = lambda * s1 (|s1| <= 0.05, so |s2 - s1| <= 0.02)
-  k: 20                 # MR3.x compares the last k states (as in the released loops)
-mr2:
-  i: 70                 # sum of source rewards over the first i steps ...
-  j: 10                 # ... must exceed the follow-up's over the first j steps (released loop)
 
 # SGD threshold training (MDPMorph): tau = 0, raise on violation, lower slightly otherwise
 threshold:
@@ -25,15 +15,13 @@ suites:   # data/test_suites/split.json
   validation: [30, 40]
   test: [40, 50]
 
-# RQ2 comparison (decided 2026-11-04): all nine baselines, as in the approved proposal. MR1.x
-# (identical first action, no threshold, as in [1]) raise false positives on the original agent;
-# their FP rates are reported with their MDR. List MR names here to leave them out of both RQ2
+# RQ2 compares against all nine baselines. List MR names here to leave them out of both RQ2
 # conditions (median-baseline MDR, strongest baseline and remaining union).
 rq2:
   excluded_baselines: []
 
-# Local-LLM generation (proposal section 5). Model tags pin the quantization; the model digest
-# reported by the server is stored with every candidate.
+# Local-LLM generation. Model tags pin the quantization; the model digest reported by the server
+# is stored with every candidate.
 llm:
   backend: ollama                      # ollama (native /api/chat) or llamacpp (llama-server, OpenAI API)
   host: http://localhost:11434

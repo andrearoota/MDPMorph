@@ -120,8 +120,7 @@ def baseline_keys() -> frozenset:
 
 def rq2_baselines(names) -> list[str]:
     """Baseline MRs used in both RQ2 conditions: the nine baselines among `names` (tables may also
-    hold LLM MRs), minus any listed in config rq2.excluded_baselines (empty: the approved proposal
-    compares against all nine)."""
+    hold LLM MRs), minus any listed in config rq2.excluded_baselines (empty by default)."""
     excluded = set(CONFIG["rq2"]["excluded_baselines"])
     return [mr for mr in names if mr in baseline_keys() and mr not in excluded]
 

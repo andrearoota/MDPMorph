@@ -1,25 +1,14 @@
-"""SGD threshold training (MDPMorph Step 1), on the original agent's training-suite scores.
+"""SGD threshold training (MDPMorph Step 1) on the original agent's training-suite scores.
 
-[1]: "initializes the threshold of the MR to zero and then iteratively adjusts it ...
-increasing it upon MR violations to relax constraints, and slightly decreasing it otherwise
-to tighten them, using a small learning rate (from 0.001 to 0.1)". Figure 1 of the proposal
-requires FP = 0 on the training suites. One SGD procedure does both, with steps in units of the
-MR's score spread (sigma) so it works for any score scale (LLM MRs included):
+Steps are in units of the scores' spread (sigma), so any score scale works:
 
   per epoch e = 1, 2, ..., per score in a seeded shuffled order:
       d > tau  ->  tau += lr * sigma                                   (relax on a violation)
       else     ->  tau -= lr * lr_down_ratio * sigma * decay**(e - 1)  (tighten slightly)
-  stop when an epoch ends with no training score above tau and tau moved by < 1e-3 sigma
-  during it (converged, as in [1]).
 
-The tightening step decays every epoch (a standard learning-rate schedule), so tau settles just
-above the largest training score instead of hovering at a ~1% violation rate. If max_epochs is
-reached first, converged is False and the caller treats the MR as failing threshold training.
-(The released loops use para -= lr * (para - d), which moves tau towards d but never past it, so
-the largest training score would always remain a violation.)
-
-Scores never change between epochs (episodes are deterministic given the seeds), so they are
-computed once and reused.
+It stops when an epoch ends with no training score above tau and tau moved by < 1e-3 sigma.
+The decaying tightening step lets tau settle just above the largest training score. If
+max_epochs is reached first, converged is False.
 """
 
 import numpy as np

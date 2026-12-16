@@ -1,4 +1,4 @@
-"""RQ1 (validity) analysis from data/funnel.csv (proposal section 6, plan C2).
+"""RQ1 (validity) analysis from data/funnel.csv.
 
   python analysis/rq1.py [--funnel data/funnel.csv]
   python analysis/rq1.py --agreement data/rq1/failure_coding.csv   # after both authors coded

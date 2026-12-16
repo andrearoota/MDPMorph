@@ -1,4 +1,4 @@
-"""Validity funnel for candidate MRs (proposal Figure 1, plan B4).
+"""Validity funnel for candidate MRs.
 
   python llm/funnel.py [--candidates data/candidates] [--workers 4]
 

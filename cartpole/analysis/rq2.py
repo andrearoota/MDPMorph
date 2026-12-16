@@ -1,37 +1,15 @@
-"""RQ2 (effectiveness) of the valid LLM MRs against the nine MDPMorph baselines.
+"""RQ2 (effectiveness): valid LLM MRs against the nine MDPMorph baselines.
 
-  python analysis/rq2.py [--funnel data/funnel.csv] [--candidates data/candidates] [--workers 20]
+  python analysis/rq2.py [--funnel data/funnel.csv] [--candidates data/candidates] [--workers N]
 
-Step 1, evaluation (resumable: one JSON per MR in <out>/runs/, existing ones are kept). Every valid
-LLM MR runs with the tau the funnel trained, every baseline with its tau from data/thresholds/, on
-the 10 held-out suites x (original agent + 80 held-out mutants). The baselines also run on the 30
-training suites x 80 training mutants, because condition (2) picks the baseline strongest on training
-mutants. LLM MRs are evaluated once per distinct code (identical code in two configurations gets the
-same results).
+Step 1 evaluates every MR (resumable: one JSON per MR in <out>/runs/) on the held-out suites x
+(original agent + held-out mutants); baselines also run on the training mutants, which pick the
+strongest baseline for condition (2). `seconds` is the time spent in the MR's own transform and
+score calls, all MRs in the same sandbox; episode simulation is shared and left out.
 
-Execution cost (`seconds`) is the time spent in the MR's own transform and score calls over the
-held-out evaluation. Every MR, baselines included, runs in the same sandbox, so the process overhead
-is the same for all. Episode simulation is left out: it depends on the agent, not on the MR, and is
-shared through the trace cache, so timing it would only show which MR filled the cache first.
-`wall_seconds` (with simulation) stays in the run JSONs. Workers run in parallel, so times are
-comparable with each other, not absolute.
-
-Step 2, analysis, writes to <out>/ (default data/rq2/):
-  per_mr.csv   one row per baseline and per valid LLM candidate: MDR on the held-out suites (mean, min,
-               max over suites), FP rate and FP suites on the original agent, held-out mutants detected,
-               seconds (transform + score); LLM rows also carry model, prompt, tau, NAME and the candidate evaluated for it
-  unions.csv   detection by sets of MRs (nine baselines, FP-free baselines, all LLM MRs, per model and
-               prompt, baselines + LLM): MDR of the union per suite, and mutants detected on any suite
-  mutants.csv  per held-out mutant: how many baselines and LLM MRs detect it; hard = at most two baselines
-               do (the proposal's definition); complementarity is reported on them if there are >= 5
-  jaccard.csv  per LLM MR: most similar other LLM MR and most similar baseline, by Jaccard similarity of
-               their detected mutants (the proposal's rule: >= 0.9 is a duplicate), and the same on
-               detected (mutant, suite) pairs as a stricter secondary measure
-  mr_classification.csv  sheet for the manual single-step / multi-step / global classification of each
-               valid LLM MR by both authors (codes already entered are kept on a rerun)
-  summary.md   the tables and the two-condition negative rule
-
-A mutant is detected on a suite if any of the suite's pairs violates the MR (as in evaluate.py).
+Step 2 writes per_mr.csv, unions.csv, mutants.csv, jaccard.csv, mr_classification.csv and
+summary.md to <out>/ (default data/rq2/). A mutant is detected on a suite if any of the suite's
+pairs violates the MR.
 """
 
 import argparse
@@ -46,7 +24,7 @@ import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from common import DATA_DIR  # noqa: E402
-from evaluate import (baseline_keys, key_filename, complement_check, detected_mutants, load_thresholds,  # noqa: E402
+from evaluate import (key_filename, complement_check, detected_mutants, load_thresholds,  # noqa: E402
                       mdr_table, median_baseline_mdr, rq2_baselines, violation_rates)
 from mr_api import MRError, SandboxedMR  # noqa: E402
 from rq1 import write_coding_sheet  # noqa: E402
@@ -55,9 +33,9 @@ from run_mr import (CONFIG, TraceCache, agent_names, baseline_mrs, load_agent, r
 
 OUT_DIR = os.path.join(DATA_DIR, "rq2")
 MARGIN = 0.1  # condition (1): an LLM MR counts as weaker if its MDR is more than this below the median
-HARD_MAX_BASELINES = 2  # a held-out mutant is hard if at most this many baselines detect it (proposal)
-HARD_MIN_COUNT = 5  # complementarity on hard mutants is reported only with at least this many (proposal)
-DUPLICATE_JACCARD = 0.9  # an LLM MR duplicates another MR at this Jaccard of detected mutants (proposal)
+HARD_MAX_BASELINES = 2  # a held-out mutant is hard if at most this many baselines detect it
+HARD_MIN_COUNT = 5  # complementarity on hard mutants is reported only with at least this many
+DUPLICATE_JACCARD = 0.9  # an LLM MR duplicates another MR at this Jaccard of detected mutants
 
 
 # ---------------------------------------------------------------------------------------- evaluation
@@ -253,9 +231,10 @@ def classification_sheet(llm_rows: pd.DataFrame, det: dict, jac: pd.DataFrame, l
 def negative_rule(table: dict, train_detected: dict, test_detected: dict, mutants, llm_keys) -> dict:
     """The RQ2 answer is negative if (1) every valid LLM MR's MDR is more than MARGIN below the median
     baseline MDR and (2) no valid LLM MR detects a held-out mutant missed by all baselines but the
-    strongest on training mutants; also negative if there is no valid LLM MR."""
+    strongest on training mutants; also negative if there is no valid LLM MR. An LLM MR that failed on
+    every agent has no entry in `table`: it detects nothing, so its MDR is 0."""
     median, used = median_baseline_mdr(table)
-    not_weaker = [k for k in llm_keys if table[k]["mdr_mean"] >= median - MARGIN]
+    not_weaker = [k for k in llm_keys if table.get(k, {}).get("mdr_mean", 0.0) >= median - MARGIN]
     comp = complement_check(train_detected, test_detected, mutants, llm_keys)
     catches = {k: sorted(v) for k, v in comp["llm_catches"].items() if v}
     cond1, cond2 = not not_weaker, not catches

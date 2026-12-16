@@ -30,6 +30,12 @@ from vec_env import Trace
 ALLOWED_IMPORTS = {"numpy", "math"}
 FORBIDDEN_NAMES = {"open", "exec", "eval", "compile", "__import__", "input", "globals", "locals", "vars",
                    "getattr", "setattr", "delattr", "breakpoint", "exit", "quit"}
+# numpy functions, methods and submodules that read or write files or reach outside numpy. Blocked
+# as attribute names and as `from numpy import ...` names, whatever object they are taken from.
+FORBIDDEN_ATTRS = {"load", "loadtxt", "genfromtxt", "recfromtxt", "recfromcsv", "fromfile", "fromregex",
+                   "save", "savez", "savez_compressed", "savetxt", "tofile", "dump", "dumps", "memmap",
+                   "open_memmap", "DataSource", "lib", "ctypeslib", "ctypes", "rec", "testing", "distutils",
+                   "f2py", "info", "source", "show_config", "who"}
 
 
 class MRError(Exception):
@@ -44,17 +50,21 @@ def check_source(code: str) -> None:
         raise MRError(f"syntax: {e}") from e
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            mods = [a.name.split(".")[0] for a in node.names]
+            mods = [a.name for a in node.names]
         elif isinstance(node, ast.ImportFrom):
-            mods = [(node.module or "").split(".")[0]]
+            mods = [f"{node.module or ''}.{a.name}" for a in node.names]
         else:
             mods = []
-        bad = [m for m in mods if m not in ALLOWED_IMPORTS]
-        if bad:
-            raise MRError(f"forbidden import: {bad[0]}")
+        for m in mods:
+            parts = m.split(".")
+            if parts[0] not in ALLOWED_IMPORTS:
+                raise MRError(f"forbidden import: {parts[0]}")
+            bad = [p for p in parts[1:] if p in FORBIDDEN_ATTRS or p.startswith("__")]
+            if bad:
+                raise MRError(f"forbidden import: {m}")
         if isinstance(node, ast.Name) and node.id in FORBIDDEN_NAMES:
             raise MRError(f"forbidden name: {node.id}")
-        if isinstance(node, ast.Attribute) and node.attr.startswith("__"):
+        if isinstance(node, ast.Attribute) and (node.attr.startswith("__") or node.attr in FORBIDDEN_ATTRS):
             raise MRError(f"forbidden attribute: {node.attr}")
     defined = {n.name for n in tree.body if isinstance(n, ast.FunctionDef)}
     missing = {"transform", "score"} - defined

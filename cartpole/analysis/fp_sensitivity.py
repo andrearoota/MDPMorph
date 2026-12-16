@@ -1,13 +1,10 @@
-"""Sensitivity of the RQ2 results to held-out false positives (review issues M2 and M3).
+"""Sensitivity of the RQ2 results to held-out false positives.
 
   python analysis/fp_sensitivity.py
 
-The pre-registered analysis (rq2.py) counts a mutant as detected on a suite if any pair of that suite
-violates the MR, even when the same MR also violates on the original agent in that suite. Here, for
-every MR (LLM and baseline), the suites where it violates on the original agent are masked: nothing
-counts as detected there, and the MR's MDR is the mean over its remaining suites. Reads the run JSONs
-in data/rq2/runs/ (no evaluation) and data/rq2/mr_classification.csv; prints the numbers cited in the
-report next to the pre-registered ones.
+For every MR, the suites where it violates on the original agent are masked: nothing counts as
+detected there, and its MDR is the mean over the remaining suites. Reads data/rq2/runs/ and
+data/rq2/mr_classification.csv (no evaluation) and prints each number before and after masking.
 """
 
 import os
@@ -65,8 +62,9 @@ def main():
     print(f"  nine baselines: {n_mut(det, base)} -> {n_mut(masked, base)}; FP-free baselines: {n_mut(det, fp_free_base)}")
     sheet = pd.read_csv(os.path.join(DATA_DIR, "rq2", "mr_classification.csv"), dtype=str)
     ev = dict(zip(llm["id"], llm["evaluated_as"]))
-    group = sorted({ev[i] for i in sheet.loc[sheet["profile"] == "1", "id"]})
-    print(f"  19-MR group (profile 1, {len(group)} distinct evaluations): each {n_mut(det, group[:1])} -> "
+    group_ids = sheet.loc[sheet["profile"] == "1", "id"]
+    group = sorted({ev[i] for i in group_ids})
+    print(f"  {len(group_ids)}-MR group (profile 1, {len(group)} distinct evaluations): each {n_mut(det, group[:1])} -> "
           f"{sorted({n_mut(masked, [k]) for k in group})}")
     by_model = llm.groupby("model")["evaluated_as"].apply(lambda s: sorted(set(s) & set(llm_keys)))
     for model, keys in by_model.items():

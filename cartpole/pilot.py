@@ -1,4 +1,4 @@
-"""Week-2 pilot and go/no-go (plan A7).
+"""Pilot run and go/no-go check.
 
   python pilot.py noise     # pick eps: largest candidate with >= 95% of training starts at 500
   python pilot.py baseline  # after thresholds: FP on validation suites, training-mutant detection

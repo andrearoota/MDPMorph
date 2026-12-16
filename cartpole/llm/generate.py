@@ -1,4 +1,4 @@
-"""Sample candidate MRs from local LLMs (proposal section 5, plan B1-B3).
+"""Sample candidate MRs from local LLMs.
 
   python llm/generate.py --models 2B 4B 9B --prompts P1 P2 P3 --runs 1 2 3 4 5
   python llm/generate.py --models dev7B --prompts P1 --runs 0 --samples 2   # pipeline smoke test
@@ -78,7 +78,7 @@ class Ollama:
             r = requests.post(f"{self.host}/api/chat", json=body, timeout=3600)
         r.raise_for_status()
         j = r.json()
-        return {"content": j["message"].get("content", ""), "thinking": j["message"].get("thinking"),
+        return {"content": j["message"].get("content") or "", "thinking": j["message"].get("thinking"),
                 "done_reason": j.get("done_reason"), "prompt_tokens": j.get("prompt_eval_count"),
                 "output_tokens": j.get("eval_count"), "server_seconds": (j.get("total_duration") or 0) / 1e9,
                 "thinking_enabled": "think" in body}
@@ -91,7 +91,7 @@ class LlamaCpp:
         self.host = host.rstrip("/")
 
     def digest(self, model: str) -> str | None:
-        return None  # record the GGUF sha256 in llm/models.lock instead
+        return None  # llama-server does not report a model digest
 
     def chat(self, model, prompt, options, seed, think):
         body = {"model": model, "messages": [{"role": "user", "content": prompt}], "seed": seed,
@@ -102,7 +102,8 @@ class LlamaCpp:
         r.raise_for_status()
         j = r.json()
         msg = j["choices"][0]["message"]
-        return {"content": msg.get("content", ""), "thinking": msg.get("reasoning_content"),
+        # content is null when the reply is all reasoning (e.g. max_tokens reached while thinking)
+        return {"content": msg.get("content") or "", "thinking": msg.get("reasoning_content"),
                 "done_reason": j["choices"][0].get("finish_reason"),
                 "prompt_tokens": j.get("usage", {}).get("prompt_tokens"),
                 "output_tokens": j.get("usage", {}).get("completion_tokens"), "server_seconds": None,

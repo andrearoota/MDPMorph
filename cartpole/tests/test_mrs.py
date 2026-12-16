@@ -3,7 +3,6 @@ import textwrap
 
 import numpy as np
 import pytest
-import yaml
 
 from mr_api import MRError, SandboxedMR, check_source
 from run_mr import BASELINE_DIR, CONFIG, baseline_mrs, load_agent, run_agent
@@ -11,15 +10,15 @@ from run_mr import BASELINE_DIR, CONFIG, baseline_mrs, load_agent, run_agent
 SUITES = [0]
 
 
-def test_baselines_load_and_match_config():
+def test_baselines_load_with_expected_parameters():
     mrs = {m.NAME: m._mr for m in baseline_mrs()}
     assert sorted(mrs) == ["MR1.1", "MR1.2", "MR1.3", "MR2", "MR3.1", "MR3.2", "MR3.3", "MR4", "MR5"]
-    c = CONFIG["mr1_3"]
-    assert mrs["MR1.1"].DELTA == mrs["MR3.1"].DELTA == c["delta"]
-    assert np.array_equal(mrs["MR1.2"].GAMMA, c["gamma"]) and np.array_equal(mrs["MR3.2"].GAMMA, c["gamma"])
-    assert mrs["MR1.3"].LAMBDA == mrs["MR3.3"].LAMBDA == c["lambda"]
-    assert mrs["MR3.1"].K == c["k"]
-    assert (mrs["MR2"].I, mrs["MR2"].J) == (CONFIG["mr2"]["i"], CONFIG["mr2"]["j"])
+    gamma = [0.02, -0.02, 0.02, -0.02]
+    assert mrs["MR1.1"].DELTA == mrs["MR3.1"].DELTA == 0.02
+    assert np.array_equal(mrs["MR1.2"].GAMMA, gamma) and np.array_equal(mrs["MR3.2"].GAMMA, gamma)
+    assert mrs["MR1.3"].LAMBDA == mrs["MR3.3"].LAMBDA == 1.4
+    assert mrs["MR3.1"].K == mrs["MR3.2"].K == mrs["MR3.3"].K == 20
+    assert (mrs["MR2"].I, mrs["MR2"].J) == (70, 10)
 
 
 def test_identity_mrs_zero_without_noise_nonzero_with_noise():
@@ -43,6 +42,14 @@ def test_baselines_load_through_sandbox():
     ("import os\ndef transform(s0, rng): return s0\ndef score(a, b): return 0.0", "forbidden import"),
     ("def transform(s0, rng): return open('x')\ndef score(a, b): return 0.0", "forbidden name"),
     ("def transform(s0, rng): return s0.__class__\ndef score(a, b): return 0.0", "forbidden attribute"),
+    ("import numpy as np\ndef transform(s0, rng): np.save('x', s0); return s0\ndef score(a, b): return 0.0",
+     "forbidden attribute: save"),
+    ("import numpy as np\ndef transform(s0, rng): return np.load('x')\ndef score(a, b): return 0.0",
+     "forbidden attribute: load"),
+    ("def transform(s0, rng): s0.tofile('x'); return s0\ndef score(a, b): return 0.0", "forbidden attribute: tofile"),
+    ("from numpy import fromfile\ndef transform(s0, rng): return s0\ndef score(a, b): return 0.0",
+     "forbidden import: numpy.fromfile"),
+    ("import numpy.lib.npyio\ndef transform(s0, rng): return s0\ndef score(a, b): return 0.0", "forbidden import"),
     ("def transform(s0, rng): return s0", "missing function"),
     ("def transform(s0, rng) return s0", "syntax"),
 ])

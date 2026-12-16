@@ -70,6 +70,10 @@ def test_no_code_block_fails_extraction():
     assert res["fail_stage"] == "extracted"
 
 
+def test_extract_code_empty_reply():
+    assert extract_code("") is None
+
+
 def test_extract_code_skips_inline_thinking():
     reply = "<think>```python\nwrong = 1\n```</think>Here it is.\n```python\nright = 2\n```\n"
     assert extract_code(reply) == "right = 2\n"

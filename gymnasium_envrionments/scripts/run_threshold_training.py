@@ -11,7 +11,6 @@ import os
 import sys
 import importlib.util
 import argparse
-import contextlib
 import os
 sys.path.append(os.path.abspath(r"./cares_reinforcement_learning"))
 
@@ -26,21 +25,7 @@ from cares_reinforcement_learning.util import helpers as hlp
 from environments.environment_factory import EnvironmentFactory
 from natsort import natsorted
 from util.configurations import GymEnvironmentConfig
-
-REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
-
-
-@contextlib.contextmanager
-def _cwd(path):
-    """Run a block with `path` as the working directory and restore the previous one afterwards.
-    Only the CLI entry point below uses it: the released train loops open ./Metamorphic/...
-    relative to the repo root. (contextlib.chdir needs Python 3.11; the project uses 3.10.)"""
-    previous = os.getcwd()
-    os.chdir(path)
-    try:
-        yield
-    finally:
-        os.chdir(previous)
+from util.repo_launch import REPO_ROOT, absolute_data_path, cwd
 
 logging.basicConfig(level=logging.INFO)
 
@@ -329,15 +314,7 @@ if __name__ == "__main__":
     pbe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(pbe)
 
-    # The train loops read/write ./Metamorphic/... relative to the repo root, so make
-    # --data_path absolute (relative to where we were launched) and run main() from the repo root.
-    # --relation_path was already loaded above, relative to the launch directory.
-    for i, arg in enumerate(remaining_args):
-        if arg == "--data_path" and i + 1 < len(remaining_args):
-            remaining_args[i + 1] = os.path.abspath(remaining_args[i + 1])
-        elif arg.startswith("--data_path="):
-            remaining_args[i] = "--data_path=" + os.path.abspath(arg.split("=", 1)[1])
-
-    sys.argv = [sys.argv[0]] + remaining_args
-    with _cwd(REPO_ROOT):
+    # --relation_path was loaded above, relative to the launch directory
+    sys.argv = [sys.argv[0]] + absolute_data_path(remaining_args)
+    with cwd(REPO_ROOT):
         main()

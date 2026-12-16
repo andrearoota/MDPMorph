@@ -66,6 +66,9 @@ def test_rq2_union_jaccard_and_negative_rule():
     r = rq2.negative_rule(table, TRAIN, {k: v for k, v in TEST.items() if k != "LLM_a"}, MUTANTS, ["LLM_b"])
     assert r["condition1_holds"] and r["condition2_holds"] and r["negative"]
     assert rq2.negative_rule(table, TRAIN, TEST, MUTANTS, [])["negative"]
+    # LLM_c failed on every agent: no table entry, MDR 0, so it is weaker and catches nothing
+    r = rq2.negative_rule(table, TRAIN, TEST, MUTANTS, ["LLM_b", "LLM_c"])
+    assert r["condition1_holds"] and r["llm_catches_missed"] == {}
 
 
 def test_mdr_table_reports_missing_results():
