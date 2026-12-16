@@ -30,3 +30,6 @@ Metamorphic/Test_outcome/*
 Metamorphic/training_threshold/*
 !Metamorphic/training_threshold/.gitkeep
 gymnasium_envrionments/scripts/model/*/*/models/mutant_*/
+
+# Report
+report/

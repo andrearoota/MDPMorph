@@ -88,14 +88,25 @@ def mdr():
         fp = r.fp_rate > 0
         ax.scatter([bx], [r.mdr_mean], s=14, marker="D", zorder=3,
                    facecolor="white" if fp else BASELINE, edgecolor=BASELINE, linewidth=0.8)
-    # Labels, spread to avoid overlaps in the dense low range.
+    # Labels, spread symmetrically around their points so the dense low range does not overlap:
+    # adjacent labels closer than GAP push each other apart by the same amount, until none overlap.
+    gap = 0.052
     ys = base.mdr_mean.to_numpy()
     label_y = ys.copy()
-    for k in range(1, len(label_y)):
-        label_y[k] = min(label_y[k], label_y[k - 1] - 0.036)
+    for _ in range(500):
+        moved = False
+        for k in range(1, len(label_y)):
+            short = gap - (label_y[k - 1] - label_y[k])
+            if short > 1e-9:
+                label_y[k - 1] += short / 2
+                label_y[k] -= short / 2
+                moved = True
+        if not moved:
+            break
     for (_, r), ly in zip(base.iterrows(), label_y):
-        ax.annotate(r.mr, (bx, r.mdr_mean), xytext=(bx + 0.28, ly), fontsize=6, color=MUTED,
-                    va="center", arrowprops=dict(arrowstyle="-", color=GRID, lw=0.5))
+        ax.annotate(r.mr, (bx, r.mdr_mean), xytext=(bx + 0.32, ly), fontsize=6, color=MUTED, va="center",
+                    bbox=dict(boxstyle="square,pad=0.1", facecolor="white", edgecolor="none"),
+                    arrowprops=dict(arrowstyle="-", color=MUTED, lw=0.4, shrinkA=0, shrinkB=3))
     ax.axhline(median, color=MUTED, lw=0.8, ls="--", zorder=2)
     ax.text(2.3, median + 0.012, f"median {median:.4f}", fontsize=6, color=MUTED)
     ax.axhline(median - margin, color=MUTED, lw=0.6, ls=":", zorder=2)
